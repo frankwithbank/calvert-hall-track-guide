@@ -11,6 +11,7 @@
 :root[data-theme=dark]{--bg:#0e0e0f;--sub:#1a1a1c;--text:#f2f2f2;--text2:#b0b0b0;--text3:#7a7a7a;--bdef:#34343a;--bstrong:#5a5a62;--fill:#2c2c30;--blue:#6e9bff;--yellow:#f0b429;--btn:#f2f2f2;--btntext:#111}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden;max-width:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5}
 .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:28px;line-height:1.2;margin:0 0 6px}
@@ -49,7 +50,19 @@ select,input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--bd
 .item:hover{background:var(--fill)}
 .item.on{background:var(--fill);font-weight:600}
 .item .n{color:var(--text3);margin-right:8px}
-.studio{display:grid;grid-template-columns:1fr;gap:22px;margin-top:10px}
+.studio{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:10px}
+#player,#exListWrap,#segGrid{scroll-margin-top:10px}
+.backnav{display:none;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+.backnav .btn{font-size:14px;padding:6px 12px}
+#segTitle{scroll-margin-top:10px}
+.daygrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.seggrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.stills{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+table{max-width:100%}
+img,canvas{max-width:100%}
+.tblwrap{max-width:100%;overflow-x:auto}
+@media(max-width:899px){.backnav{display:flex}}
+@media(max-width:430px){.wrap{padding:16px 12px 48px}.btn{padding:8px 12px}}
 @media(min-width:900px){.studio{grid-template-columns:280px 1fr}}
 .list{display:flex;flex-direction:column;gap:2px;min-width:0}
 .nav{display:flex;gap:8px;margin-top:10px}
@@ -105,10 +118,11 @@ dt{color:var(--text2)}dd{margin:0}
   <h2 id="segTitle"></h2>
   <div class="muted" id="segCap"></div>
   <div class="studio">
-    <div class="list"><div id="exList" class="list"></div>
+    <div class="list" id="exListWrap"><div id="exList" class="list"></div>
       <div class="nav"><button class="btn" id="prev">Prev</button><button class="btn" id="next">Next</button></div>
     </div>
-    <div>
+    <div id="player">
+      <div class="backnav"><button class="btn" id="backEx">↑ Back to exercises</button><button class="btn" id="backSeg">↑ All segments</button></div>
       <h3 id="exTitle"></h3>
       <div class="muted" id="exDose"></div>
       <div class="seg" id="variants" style="margin-top:10px"></div>
@@ -1954,7 +1968,7 @@ const todayDay = () => {
   }
   function buildList() {
     var s = curSeg(); var box = $("exList"); box.innerHTML = "";
-    s.ids.forEach(function (id, n) { var b = el("button", "item" + (n === state.idx ? " on" : "")); var sp = el("span", "n", String(n + 1)); b.appendChild(sp); b.appendChild(document.createTextNode(EX[id].n)); b.onclick = function () { state.idx = n; refresh(); }; box.appendChild(b); });
+    s.ids.forEach(function (id, n) { var b = el("button", "item" + (n === state.idx ? " on" : "")); var sp = el("span", "n", String(n + 1)); b.appendChild(sp); b.appendChild(document.createTextNode(EX[id].n)); b.onclick = function () { state.idx = n; refresh(); scrollToEl("player"); }; box.appendChild(b); });
     $("segTitle").textContent = (SEGS.indexOf(s) + 1) + ". " + s.name; $("segCap").textContent = s.badge + " · " + s.dose;
   }
   function step(dir) {
@@ -2027,7 +2041,10 @@ const todayDay = () => {
     var tb = $("mist"); tb.innerHTML = ""; e.x.forEach(function (m) { var tr = el("tr"); tr.appendChild(el("td", "", m[0])); tr.appendChild(el("td", "", m[1])); tb.appendChild(tr); });
     cxs = { side: centerFor(e, "side"), front: centerFor(e, "front") }; buildVideo();
   }
-  function jump(sid, n) { state.seg = sid; state.idx = n; refresh(); setTimeout(function () { $("segTitle").scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); }
+  function scrollToEl(id) { setTimeout(function () { var t = $(id); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); }
+  function jump(sid, n) { state.seg = sid; state.idx = n; refresh(); scrollToEl("player"); }
+  $("backEx").onclick = function () { scrollToEl("exListWrap"); };
+  $("backSeg").onclick = function () { scrollToEl("segGrid"); };
   function buildDays() {
     var tabs = $("dayTabs"); tabs.innerHTML = "";
     DAYS6.forEach(function (d) { var b = el("button", "btn" + (state.planDay === d ? " on" : ""), d); b.onclick = function () { state.planDay = d; buildDays(); }; tabs.appendChild(b); });
