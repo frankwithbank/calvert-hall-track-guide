@@ -107,6 +107,7 @@ dt{color:var(--text2)}dd{margin:0}
     <div>
       <h3 id="exTitle"></h3>
       <div class="muted" id="exDose"></div>
+      <div class="seg" id="variants" style="margin-top:10px"></div>
       <div class="seg" id="views" style="margin-top:10px"></div>
       <div class="views" id="canvases"></div>
       <div class="ctrl">
@@ -380,9 +381,9 @@ const EX = {
   boxJumps: ex("Box jump series", "boxJump", "box", "full", "Glutes, quads and calves working together. Trains explosive power and soft landings.", "Swing the arms back as the hips load|Explode up and pull the knees to land on top of the box|Land soft in a half squat, stand tall, then step down", "Landing hard and loud>Land quietly with knees bent and over the toes|Jumping back down off the box>Step down to save the Achilles and knees|Box too high so you land in a deep squat>Pick a height you land on in a half squat", { d: "3 sets (reps per series aren't written down anywhere)" }),
   jumpShrug: ex("Jump shrug", "jumpShrug", "barbell", "full", "Glutes, hamstrings, quads, calves and traps. Trains fast hip, knee and ankle extension together.", "Bar at mid-thigh, hips back, arms long|Jump straight up and shrug the shoulders to the ears|Land softly with knees bent", "Pulling with the arms>Arms stay long like ropes; the legs move the bar|Leaning back at the top>Jump straight up, bar close to the body"),
   inclineDB: ex("Incline DB press", "incline", "incline", "chest", "Upper chest, front shoulders and triceps.", "Bench at about 30–45°, feet flat, shoulder blades pinched|Lower the dumbbells to the upper chest, elbows at about 45°|Press up and slightly in over the chest", "Elbows flared out at 90°>Tuck them to about 45°|Bouncing the weights at the bottom>Pause briefly, then press|Low back arching off the bench>Glutes on the bench, ribs down"),
-  jumpSquat: ex("Jump squat", "jumpSquat", "none", "quads", "Quads, glutes and calves. Explosive leg power.", "Squat to about half depth, arms back|Explode up, arms driving overhead|Land softly in a half squat and reset", "Landing stiff-legged>Land quietly with ankles, knees and hips bent|Knees caving in>Push the knees out on the load and the landing"),
-  dbFlys: ex("DB flys", "fly", "bench", "chest", "Chest and front shoulders.", "Lie flat, dumbbells over the chest, elbows slightly bent|Open the arms wide in an arc until you feel a chest stretch|Hug them back together over the chest", "Bending the elbows so it becomes a press>Lock in a soft bend and keep it|Going too heavy and too deep>Light weight; stop when the arms are level with the body"),
-  sideStepUp: ex("Side step-up", "stepUp", "box", "glutes", "Glute medius and quads. Strength for side-to-side hip control.", "Stand beside the box, near foot on top|Drive up through the box foot to stand tall|Lower the other foot slowly to the floor", "Pushing off the bottom foot>Lift the floor toes; the box leg does all the work|Knee caving in>Knee over toes the whole way|Dropping down fast>2-3 seconds down", { v: "Drawn from the side; the athlete stands beside the box." }),
+  jumpSquat: ex("Jump squat", "jumpSquat", "none", "quads", "Quads, glutes and calves. Explosive leg power for sprinting, bounding and jumping. Can be done three ways: bodyweight, dumbbells, or a barbell on the back.", "Dip to about half squat depth, then explode straight up as high as you can|Bodyweight: swing the arms back on the dip and drive them up on the jump|Dumbbells: hold them firmly at your sides beside the thighs and hips, and don't let them swing forward|Barbell: keep it pinned tight across the upper back and traps through the dip, jump and landing so it never bounces", "Landing stiff-legged or loud>Land quietly on the balls of the feet and absorb with ankles, knees and hips bent|Knees caving in>Push the knees out over the toes on the dip and the landing|Dumbbells swinging forward or barbell bouncing on the traps>Grip tight and keep the load close to the body; lower the weight if you can't"),
+  dbFlys: ex("DB flys", "fly", "bench", "chest", "Chest and front shoulders. The squeeze comes from the chest pulling the upper arms together.", "Lie flat on the bench, feet planted, dumbbells pressed up directly over mid-chest with a soft bend in the elbows|Open the arms out to the sides in a wide arc, keeping that soft elbow bend, until the elbows reach chest level|Squeeze at the elbows: think about driving your elbows and inner arms together, hugging a barrel, to bring the dumbbells back over mid-chest|Keep the dumbbells over mid-chest the whole rep; never let them drift back toward your head", "Letting the dumbbells drift back toward the head or overhead>Keep them stacked straight over mid-chest from start to finish|Just lifting the hands back up>Squeeze at the elbows; bring the elbows and inner arms together and the hands follow|Bending the elbows more as you lift, turning it into a press>Lock in the same soft bend for the whole rep|Going too heavy and dropping too deep>Use a lighter weight and stop when the elbows reach chest level"),
+  sideStepUp: ex("Side step-up", "stepUp", "box", "glutes", "Glute medius, glute max and quads of the working leg, with the hip and core resisting the pull of an offset load.", "Stand beside the box holding one dumbbell in the opposite hand from the leg that steps up, arm hanging naturally|Place the whole foot on the box and drive up through that heel until the standing leg is tall and straight|At the top, drive the trail knee up high, thigh to parallel or slightly above, toes pulled up|Lower the trail foot back down slowly and with control", "Lifting the trail knee only a little at the top>Drive it up to hip height or slightly above, toes up|Holding the dumbbell on the same side as the working leg, or using two>One dumbbell, in the opposite hand from the lead leg, to challenge hip and core stability|Pushing off the floor with the bottom foot>Let the leg on the box do the work|Knee caving in or dropping down fast>Keep the knee over the toes and take 2-3 seconds to lower"),
   lyingTricep: ex("Lying overhead tricep press", "tricep", "bench", "arms", "Triceps.", "Lie flat, dumbbells straight over the shoulders|Bend only at the elbows to lower behind the head|Extend back to straight arms", "Elbows flaring out>Keep elbows pointing up and in|Upper arms moving>Upper arms stay still; only the forearms move"),
   trapDL: ex("Trap bar deadlift", "trapDL", "trapbar", "glutes", "Glutes, hamstrings, quads and back. Total-body strength with less strain on the low back.", "Stand in the center, hips back, grip the handles, chest up|Push the floor away and stand tall|Squeeze the glutes at the top; don't lean back", "Rounding the back>Chest up, brace before lifting|Hips rising first>Chest and hips rise together|Leaning back at the top>Stand tall and squeeze the glutes"),
   runnersArms: ex("Runners arms", "runArms", "dumbbells", "shoulders", "Shoulders, upper back and the arm swing that balances the legs.", "Light dumbbells, elbows at about 90°|Swing from the shoulder, cheek to back pocket|Shoulders relaxed and down", "Arms crossing the body>Swing straight forward and back|Shrugging and tensing up>Relax the shoulders and hands"),
@@ -608,6 +609,12 @@ function centerFor(e, view) {
   return p.proj ? 0 : centerOf(p.mo, e.p === "step" ? 14 : 0);
 }
 function stills(e) {
+  const r2 = RIGS2[e.m];
+  if (r2)
+    return r2.labels.map((l, i) => ({ p: i / r2.labels.length, label: l, view: e.m === "pushUp" ? "front" : undefined }));
+  const rg = rigFor(e.m);
+  if (rg)
+    return rg.side.k.map((k, i) => ({ p: i / rg.side.k.length, label: k[0], view: e.m === "fly" ? "front" : undefined }));
   if (CUSTOM[e.m])
     return CUSTOM[e.m].side.k.map((k, i) => ({ p: i / CUSTOM[e.m].side.k.length, label: k[0] }));
   const mo = M[e.m] ?? M.stand;
@@ -632,6 +639,14 @@ function render(cv, view, e, t, cx0, th, g) {
   }
   if (CUSTOM[e.m]) {
     drawCustom(cv, view, e, t, th, g);
+    return;
+  }
+  if (RIGS[e.m]) {
+    drawRig(cv, view, e, t, th, g);
+    return;
+  }
+  if (RIGS2[e.m] && (view === "front" || e.m === "stepUp")) {
+    drawRig2(cv, view, e, t, th, g);
     return;
   }
   const c = cv.getContext("2d");
@@ -1073,6 +1088,401 @@ function drawCustom(cv, view, e, t, th, g) {
     c.globalAlpha = 1;
   }
 }
+let VARIANT = "bw";
+const FLY_L = ["Start over mid-chest (soft elbows)", "Open wide in arc to chest level", "Squeeze at the elbows (hug a barrel)", "Finish over mid-chest (never overhead)"];
+const flyS = (hy) => sideP({ hip: [-5, 52], sh: [30, 52], hd: [50, 55], nk: [-30, 80], na: [-42, 45], nt: [-30, 42], fk: [-32, 78], fa: [-44, 45], ft: [-32, 42], ne: [30, 26], nh: [30, hy], fe: [29, 27], fh: [29, hy] });
+const FLY_S = [{ l: FLY_L[0], p: flyS(104) }, { l: FLY_L[1], p: flyS(66) }, { l: FLY_L[2], p: flyS(86), a: 1 }, { l: FLY_L[3], p: flyS(104) }];
+const flyF = (hx, hy, ex, ey) => ({ hip: [0, 125], sh: [0, 170], hd: [0, 193], hn: [9, 125], hf: [-9, 125], sn: [16, 170], sf: [-16, 170], nk: [24, 125], na: [34, 125], nt: [44, 125], fk: [-24, 125], fa: [-34, 125], ft: [-44, 125], ne: [ex, ey], nh: [hx, hy], fe: [-ex, ey], fh: [-hx, hy] });
+const FLY_F = [{ l: "", p: flyF(8, 146, 22, 158) }, { l: "", p: flyF(74, 170, 46, 170) }, { l: "", p: flyF(42, 156, 34, 162), a: 1 }, { l: "", p: flyF(8, 146, 22, 158) }];
+const JS_L = {
+  bw: ["Stand tall, arms relaxed", "Dip: hips back, arms swing back", "Explode up, arms drive up", "Land soft, absorb"],
+  db: ["Stand tall, dumbbells at sides", "Dip: hips back, dumbbells tight at sides", "Explode up, dumbbells stay at sides", "Land soft, dumbbells steady"],
+  bb: ["Stand tall, bar on upper back", "Dip: hips back, bar pinned to traps", "Explode up, bar stays tight", "Land soft, bar never bounces"]
+};
+const jsSide = (ph, v, lift) => {
+  const dip = ph === 1 || ph === 3;
+  const air = ph === 2;
+  const hipY = dip ? 56 : 86, hipX = dip ? -14 : 0;
+  const shX = dip ? 8 : 0, shY = hipY + (dip ? 44 : 52);
+  const o = { hip: [hipX, hipY], sh: [shX, shY], hd: [shX + (dip ? 5 : 1), shY + 16] };
+  if (dip) {
+    o.nk = [16, 32];
+    o.na = [2, 2];
+    o.nt = [15, 0];
+    o.fk = [14, 32];
+    o.fa = [0, 2];
+    o.ft = [13, 0];
+  } else if (air) {
+    o.nk = [8, 46];
+    o.na = [2, 12];
+    o.nt = [8, 4];
+    o.fk = [6, 46];
+    o.fa = [0, 12];
+    o.ft = [6, 4];
+  } else {
+    o.nk = [1, 44];
+    o.na = [0, 2];
+    o.nt = [13, 0];
+    o.fk = [-1, 44];
+    o.fa = [-2, 2];
+    o.ft = [11, 0];
+  }
+  const arm = (e, h) => {
+    o.ne = e;
+    o.nh = h;
+    o.fe = [e[0] - 2, e[1]];
+    o.fh = [h[0] - 2, h[1]];
+  };
+  if (v === "bw") {
+    if (ph === 0)
+      arm([shX - 1, shY - 29], [shX + 1, shY - 56]);
+    else if (ph === 1)
+      arm([shX - 20, shY - 24], [shX - 44, shY - 30]);
+    else if (ph === 2)
+      arm([shX + 2, shY + 26], [shX + 2, shY + 54]);
+    else
+      arm([shX + 18, shY - 22], [shX + 40, shY - 18]);
+  } else if (v === "db") {
+    arm([shX - 1, shY - 29], [shX + (dip ? 8 : 1), shY - 55]);
+  } else {
+    arm([shX + 10, shY - 22], [shX - 2, shY - 4]);
+  }
+  for (const k of ["hip", "sh", "hd", "nk", "na", "nt", "fk", "fa", "ft", "ne", "nh", "fe", "fh"])
+    o[k] = [o[k][0], o[k][1] + lift];
+  return sideP(o);
+};
+const jsFront = (ph, v, lift) => {
+  const dip = ph === 1 || ph === 3;
+  const air = ph === 2;
+  const hipY = dip ? 58 : 86;
+  const p = { hip: [0, hipY], sh: [0, hipY + 52], hd: [0, hipY + 68], hn: [9, hipY], hf: [-9, hipY], sn: [17, hipY + 52], sf: [-17, hipY + 52] };
+  const leg = (s, k, a, t) => {
+    p[s > 0 ? "nk" : "fk"] = k;
+    p[s > 0 ? "na" : "fa"] = a;
+    p[s > 0 ? "nt" : "ft"] = t;
+  };
+  if (dip) {
+    leg(1, [24, 34], [17, 2], [23, 0]);
+    leg(-1, [-24, 34], [-17, 2], [-23, 0]);
+  } else if (air) {
+    leg(1, [13, 48], [12, 14], [18, 6]);
+    leg(-1, [-13, 48], [-12, 14], [-18, 6]);
+  } else {
+    leg(1, [12, 44], [13, 2], [19, 0]);
+    leg(-1, [-12, 44], [-13, 2], [-19, 0]);
+  }
+  const shY = hipY + 52;
+  const arm = (e, h) => {
+    p.ne = [e[0], e[1]];
+    p.fe = [-e[0], e[1]];
+    p.nh = [h[0], h[1]];
+    p.fh = [-h[0], h[1]];
+  };
+  if (v === "bw") {
+    if (ph === 0)
+      arm([21, shY - 29], [23, shY - 56]);
+    else if (ph === 1)
+      arm([27, shY - 22], [34, shY - 46]);
+    else if (ph === 2)
+      arm([24, shY + 26], [22, shY + 54]);
+    else
+      arm([30, shY - 14], [50, shY - 8]);
+  } else if (v === "db")
+    arm([24, shY - 29], [27, shY - 55]);
+  else
+    arm([27, shY - 12], [32, shY + 2]);
+  for (const k of KEYS)
+    p[k] = [p[k][0], p[k][1] + lift];
+  return p;
+};
+const jsRig = (v) => ({ kind: "jump", side: rig([0, 1, 2, 3].map((ph) => ({ l: JS_L[v][ph], p: jsSide(ph, v, ph === 2 ? 26 : 0) })), 2.2), front: rig([0, 1, 2, 3].map((ph) => ({ l: "", p: jsFront(ph, v, ph === 2 ? 26 : 0) })), 2.2) });
+const RIGS = {
+  fly: { kind: "fly", side: rig(FLY_S, 3.6), front: rig(FLY_F, 3.6) },
+  jumpSquat: jsRig("bw")
+};
+const rigFor = (m) => m === "jumpSquat" ? jsRig(JS_L[VARIANT] ? VARIANT : "bw") : RIGS[m];
+function drawRig(cv, view, e, t, th, g) {
+  const { W, H, GY, SC } = g;
+  const front = view === "front";
+  const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
+  if (cv.width !== Math.round(W * dpr)) {
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+  }
+  const c = cv.getContext("2d");
+  if (!c)
+    return;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.fillStyle = th.bg.subtle;
+  c.fillRect(0, 0, W, H);
+  const rg = rigFor(e.m);
+  const rk = front ? rg.front : rg.side;
+  const { v, a } = lerpC(rk.k, t);
+  const p = unflat(v);
+  const X = (x) => W / 2 + x * SC;
+  const Y = (y) => GY - y * SC;
+  const ink = th.text.primary, hi = th.dataviz.categorical[0], acc = th.dataviz.categorical[1], soft = th.text.tertiary, pf = th.fill.secondary;
+  const lw = (w) => w * Math.max(0.8, SC);
+  const line = (s, q, w, col) => {
+    c.strokeStyle = col;
+    c.lineWidth = lw(w);
+    c.lineCap = "round";
+    c.beginPath();
+    c.moveTo(X(s[0]), Y(s[1]));
+    c.lineTo(X(q[0]), Y(q[1]));
+    c.stroke();
+  };
+  const circ = (q, r, fill) => {
+    c.beginPath();
+    c.arc(X(q[0]), Y(q[1]), r * SC, 0, Math.PI * 2);
+    c.fillStyle = fill;
+    c.fill();
+  };
+  const rect = (x1, x2, y1, y2, fill) => {
+    c.fillStyle = fill;
+    c.fillRect(X(x1), Y(y2), (x2 - x1) * SC, (y2 - y1) * SC);
+  };
+  c.strokeStyle = th.border.strong;
+  c.lineWidth = 2;
+  c.beginPath();
+  c.moveTo(0, GY);
+  c.lineTo(W, GY);
+  c.stroke();
+  const db = (h, horiz) => {
+    if (horiz) {
+      line([h[0] - 7, h[1]], [h[0] + 7, h[1]], 4, soft);
+      circ([h[0] - 7, h[1]], 4.5, soft);
+      circ([h[0] + 7, h[1]], 4.5, soft);
+    } else {
+      line([h[0], h[1] - 7], [h[0], h[1] + 7], 4, soft);
+      circ([h[0], h[1] - 7], 4.5, soft);
+      circ([h[0], h[1] + 7], 4.5, soft);
+    }
+  };
+  if (rg.kind === "fly") {
+    if (front)
+      rect(-22, 22, 104, 228, pf);
+    else {
+      rect(-58, 46, 0, 42, pf);
+      rect(-52, -46, 0, 5, pf);
+    }
+  }
+  const limb = (s, m, q, col) => {
+    line(s, m, 7, col);
+    line(m, q, 7, col);
+  };
+  c.globalAlpha = front ? 1 : 0.35;
+  limb(p.sf, p.fe, p.fh, ink);
+  limb(p.hf, p.fk, p.fa, ink);
+  line(p.fa, p.ft, 5, ink);
+  c.globalAlpha = 1;
+  if (front) {
+    line(p.hn, p.hf, 8, ink);
+    line(p.sn, p.sf, 8, ink);
+  }
+  line(p.hip, p.sh, 9, ink);
+  circ(p.hd, 10, ink);
+  limb(p.hn, p.nk, p.na, ink);
+  line(p.na, p.nt, 5, ink);
+  limb(p.sn, p.ne, p.nh, ink);
+  const pulse = 0.55 + 0.45 * Math.sin(t * Math.PI * 4);
+  c.globalAlpha = pulse;
+  if (rg.kind === "fly") {
+    const m = [(p.hip[0] + p.sh[0] * 2) / 3, (p.hip[1] + p.sh[1] * 2) / 3];
+    line(m, p.sh, front ? 9 : 6, hi);
+  } else {
+    line(p.hn, p.nk, 5, hi);
+    line(p.hf, p.fk, 5, hi);
+    circ(p.hn, 7, hi);
+    if (front)
+      circ(p.hf, 7, hi);
+  }
+  c.globalAlpha = 1;
+  if (rg.kind === "fly") {
+    db(p.nh, !front);
+    if (front || true)
+      db(p.fh, !front);
+  } else if (VARIANT === "db") {
+    db(p.nh, false);
+    db(p.fh, false);
+  } else if (VARIANT === "bb") {
+    if (front) {
+      const y = p.sh[1] + 3;
+      line([-52, y], [52, y], 3, soft);
+      line([-49, y - 16], [-49, y + 16], 6, soft);
+      line([49, y - 16], [49, y + 16], 6, soft);
+    } else {
+      circ([p.sh[0] - 3, p.sh[1] + 3], 9, pf);
+      c.strokeStyle = soft;
+      c.lineWidth = 2;
+      c.beginPath();
+      c.arc(X(p.sh[0] - 3), Y(p.sh[1] + 3), 9 * SC, 0, Math.PI * 2);
+      c.stroke();
+    }
+  }
+  if (rg.kind === "fly" && front && a > 0.05) {
+    c.globalAlpha = Math.min(1, a * 1.3);
+    c.strokeStyle = acc;
+    c.fillStyle = acc;
+    c.lineWidth = lw(2.5);
+    for (const s of [1, -1]) {
+      const el = s > 0 ? p.ne : p.fe;
+      const y = el[1] + 16;
+      const x0 = s * (Math.abs(el[0]) + 4), x1 = s * (Math.abs(el[0]) - 22);
+      line([x0, y], [x1, y], 2.5, acc);
+      c.beginPath();
+      c.moveTo(X(x1 - s * 7), Y(y));
+      c.lineTo(X(x1 + s * 2), Y(y + 5));
+      c.lineTo(X(x1 + s * 2), Y(y - 5));
+      c.closePath();
+      c.fill();
+    }
+    c.globalAlpha = 1;
+  }
+}
+const puF = (down) => {
+  const hy = down ? 17 : 34, hdy = hy + 11;
+  const ex = down ? 43 : 30, ey = down ? 13 : 20;
+  return {
+    hip: [0, 8],
+    sh: [0, hy],
+    hd: [0, hdy],
+    hn: [6, 8],
+    hf: [-6, 8],
+    sn: [17, hy],
+    sf: [-17, hy],
+    nk: [9, 6],
+    na: [10, 4],
+    nt: [15, 3],
+    fk: [-9, 6],
+    fa: [-10, 4],
+    ft: [-15, 3],
+    ne: [ex, ey],
+    nh: [30, 2],
+    fe: [-ex, ey],
+    fh: [-30, 2]
+  };
+};
+const SU_S = [
+  { l: "Stand beside the box, dumbbell in the opposite hand", p: sideP({ hip: [-34, 86], sh: [-34, 138], hd: [-33, 154], nk: [-32, 44], na: [-34, 2], nt: [-21, 0], fk: [-36, 44], fa: [-38, 2], ft: [-25, 0], ne: [-33, 109], nh: [-32, 82], fe: [-24, 110], fh: [-18, 84] }) },
+  { l: "Step onto the box", p: sideP({ hip: [-20, 88], sh: [-18, 140], hd: [-17, 156], nk: [22, 74], na: [24, 36], nt: [37, 34], fk: [-22, 46], fa: [-26, 2], ft: [-13, 0], ne: [-17, 111], nh: [-16, 84], fe: [-8, 112], fh: [-2, 86] }) },
+  { l: "Stand tall on the box, drive the trail knee up high", p: sideP({ hip: [22, 118], sh: [22, 170], hd: [23, 186], nk: [22, 74], na: [24, 36], nt: [37, 34], fk: [64, 120], fa: [66, 80], ft: [76, 86], ne: [23, 141], nh: [24, 114], fe: [32, 142], fh: [38, 116] }) },
+  { l: "Lower the trail foot with control", p: sideP({ hip: [-20, 88], sh: [-18, 140], hd: [-17, 156], nk: [22, 74], na: [24, 36], nt: [37, 34], fk: [-22, 46], fa: [-26, 2], ft: [-13, 0], ne: [-17, 111], nh: [-16, 84], fe: [-8, 112], fh: [-2, 86] }) }
+];
+const SU_F = [
+  { l: "", p: { hip: [-36, 86], sh: [-36, 138], hd: [-36, 154], hn: [-28, 86], hf: [-44, 86], sn: [-19, 138], sf: [-53, 138], nk: [-28, 44], na: [-28, 2], nt: [-22, 0], fk: [-44, 44], fa: [-44, 2], ft: [-50, 0], ne: [-15, 109], nh: [-14, 82], fe: [-57, 109], fh: [-58, 82] } },
+  { l: "", p: { hip: [-24, 88], sh: [-24, 140], hd: [-24, 156], hn: [-16, 88], hf: [-32, 88], sn: [-7, 140], sf: [-41, 140], nk: [18, 80], na: [18, 36], nt: [24, 34], fk: [-34, 46], fa: [-36, 2], ft: [-42, 0], ne: [-3, 111], nh: [-2, 84], fe: [-45, 111], fh: [-46, 84] } },
+  { l: "", p: { hip: [18, 120], sh: [18, 172], hd: [18, 188], hn: [26, 120], hf: [10, 120], sn: [35, 172], sf: [1, 172], nk: [26, 76], na: [26, 36], nt: [32, 34], fk: [4, 160], fa: [0, 118], ft: [8, 124], ne: [39, 143], nh: [40, 116], fe: [-3, 143], fh: [-4, 116] } },
+  { l: "", p: { hip: [-24, 88], sh: [-24, 140], hd: [-24, 156], hn: [-16, 88], hf: [-32, 88], sn: [-7, 140], sf: [-41, 140], nk: [18, 80], na: [18, 36], nt: [24, 34], fk: [-34, 46], fa: [-36, 2], ft: [-42, 0], ne: [-3, 111], nh: [-2, 84], fe: [-45, 111], fh: [-46, 84] } }
+];
+const RIGS2 = {
+  pushUp: { front: rig([{ l: "", p: puF(false) }, { l: "", p: puF(true) }], 2.4), labels: ["Top: arms locked out, hands wider than shoulders", "Lower chest and shoulders together, elbows ~45°", "Bottom: chest just off the floor, head neutral", "Press back to full lockout"], dur: 2.4 },
+  stepUp: { side: rig(SU_S, 3.6), front: rig(SU_F, 3.6), labels: SU_S.map((r) => r.l), dur: 3.6 }
+};
+function rigLabel(m, t) {
+  const r2 = RIGS2[m];
+  if (r2) {
+    const n = r2.labels.length;
+    return r2.labels[Math.floor((t % 1 + 1) % 1 * n) % n];
+  }
+  const rg = rigFor(m);
+  if (rg)
+    return rg.side.k[lerpC(rg.side.k, t).v ? Math.floor((t % 1 + 1) % 1 * rg.side.k.length) % rg.side.k.length : 0][0];
+  return;
+}
+function drawRig2(cv, view, e, t, th, g) {
+  const { W, H, GY, SC } = g;
+  const front = view === "front" || e.m === "pushUp";
+  const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
+  if (cv.width !== Math.round(W * dpr)) {
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+  }
+  const c = cv.getContext("2d");
+  if (!c)
+    return;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.fillStyle = th.bg.subtle;
+  c.fillRect(0, 0, W, H);
+  const r2 = RIGS2[e.m];
+  const rk = view === "front" || !r2.side ? r2.front : r2.side;
+  const { v } = lerpC(rk.k, t);
+  const p = unflat(v);
+  const X = (x) => W / 2 + x * SC;
+  const Y = (y) => GY - y * SC;
+  const ink = th.text.primary, hi = th.dataviz.categorical[0], soft = th.text.tertiary, pf = th.fill.secondary;
+  const lw = (w) => w * Math.max(0.8, SC);
+  const line = (s, q, w, col) => {
+    c.strokeStyle = col;
+    c.lineWidth = lw(w);
+    c.lineCap = "round";
+    c.beginPath();
+    c.moveTo(X(s[0]), Y(s[1]));
+    c.lineTo(X(q[0]), Y(q[1]));
+    c.stroke();
+  };
+  const circ = (q, r, fill) => {
+    c.beginPath();
+    c.arc(X(q[0]), Y(q[1]), r * SC, 0, Math.PI * 2);
+    c.fillStyle = fill;
+    c.fill();
+  };
+  const rect = (x1, x2, y1, y2, fill) => {
+    c.fillStyle = fill;
+    c.fillRect(X(x1), Y(y2), (x2 - x1) * SC, (y2 - y1) * SC);
+  };
+  c.strokeStyle = th.border.strong;
+  c.lineWidth = 2;
+  c.beginPath();
+  c.moveTo(0, GY);
+  c.lineTo(W, GY);
+  c.stroke();
+  if (e.m === "stepUp") {
+    if (view === "front")
+      rect(8, 64, 0, 32, pf);
+    else
+      rect(12, 82, 0, 32, pf);
+  }
+  const limb = (s, m, q, col) => {
+    line(s, m, 7, col);
+    line(m, q, 7, col);
+  };
+  const both = e.m === "pushUp" ? view === "front" : view === "front";
+  c.globalAlpha = both ? 1 : 0.35;
+  limb(p.sf, p.fe, p.fh, ink);
+  limb(p.hf, p.fk, p.fa, ink);
+  line(p.fa, p.ft, 5, ink);
+  c.globalAlpha = 1;
+  if (both) {
+    line(p.hn, p.hf, 8, ink);
+    line(p.sn, p.sf, 8, ink);
+  }
+  line(p.hip, p.sh, e.m === "pushUp" && view === "front" ? 14 : 9, ink);
+  circ(p.hd, 10, ink);
+  limb(p.hn, p.nk, p.na, ink);
+  line(p.na, p.nt, 5, ink);
+  limb(p.sn, p.ne, p.nh, ink);
+  const pulse = 0.55 + 0.45 * Math.sin(t * Math.PI * 4);
+  c.globalAlpha = pulse;
+  if (e.m === "pushUp") {
+    const m = [(p.hip[0] + p.sh[0] * 2) / 3, (p.hip[1] + p.sh[1] * 2) / 3];
+    line(m, p.sh, view === "front" ? 12 : 6, hi);
+    if (view === "front") {
+      line(p.sn, p.ne, 5, hi);
+      line(p.sf, p.fe, 5, hi);
+    }
+  } else {
+    line(p.hn, p.nk, 5, hi);
+    circ(p.hn, 7, hi);
+  }
+  c.globalAlpha = 1;
+  if (e.m === "stepUp") {
+    const h = p.fh;
+    line([h[0], h[1] - 7], [h[0], h[1] + 7], 4, soft);
+    circ([h[0], h[1] - 7], 4.5, soft);
+    circ([h[0], h[1] + 7], 4.5, soft);
+  }
+}
 
 </script>
 <script>
@@ -1097,7 +1507,7 @@ const todayDay = () => {
 </script>
 <script>
 (function () {
-  var state = { seg: "act", idx: 0, view: "both", planDay: todayDay(), playing: true, speed: 1, q: "", t: 0, label: "", active: 0 };
+  var state = { seg: "act", idx: 0, view: "both", variant: "bw", planDay: todayDay(), playing: true, speed: 1, q: "", t: 0, label: "", active: 0 };
   var $ = function (id) { return document.getElementById(id); };
   var root = document.documentElement;
   var themeMode = "auto";
@@ -1141,6 +1551,13 @@ const todayDay = () => {
   }
   $("prev").onclick = function () { step(-1); }; $("next").onclick = function () { step(1); };
   $("q").oninput = function (ev) { state.q = ev.target.value; buildSearch(); };
+  function buildVariants() {
+    var box = $("variants"); box.innerHTML = "";
+    var s = curSeg(); if (s.ids[Math.min(state.idx, s.ids.length - 1)] !== "jumpSquat") { box.style.display = "none"; return; }
+    box.style.display = "";
+    box.appendChild(el("span", "muted", "Variation "));
+    [["bw", "Bodyweight"], ["db", "Dumbbells"], ["bb", "Barbell on back"]].forEach(function (p) { var b = el("button", "btn" + (state.variant === p[0] ? " on" : ""), p[1]); b.onclick = function () { state.variant = p[0]; VARIANT = p[0]; state.t = 0; buildVariants(); buildStills(); }; box.appendChild(b); });
+  }
   function buildViews() {
     var box = $("views"); box.innerHTML = "";
     [["both", "Side + Front"], ["side", "Side"], ["front", "Front"]].forEach(function (p) { var b = el("button", "btn" + (state.view === p[0] ? " on" : ""), p[1]); b.onclick = function () { state.view = p[0]; buildViews(); buildCanvases(); drawStills(); }; box.appendChild(b); });
@@ -1154,10 +1571,10 @@ const todayDay = () => {
       var w = el("div", "v"); var l = el("b", "", p[1]); var c = document.createElement("canvas"); w.appendChild(l); w.appendChild(c); box.appendChild(w); mainCanvases[p[0]] = c;
     });
   }
-  function primary(e) { return state.view === "both" ? (FA.has(e.m) ? "front" : "side") : state.view; }
+  function primary(e) { if (e.m === "fly" || e.m === "pushUp") return "front"; return state.view === "both" ? (FA.has(e.m) ? "front" : "side") : state.view; }
   var sts = [];
   function buildStills() {
-    var e = curEx(); sts = stills(e); var box = $("stills"); box.innerHTML = ""; stillList = [];
+    var e = curEx(); VARIANT = state.variant; sts = stills(e); var box = $("stills"); box.innerHTML = ""; stillList = [];
     var prim = primary(e);
     $("stillsTitle").textContent = "Keyframe stills" + (sts.some(function (x) { return x.view; }) ? "" : " · " + (prim === "front" ? "Front View" : "Side View"));
     sts.forEach(function (x, i) {
@@ -1170,6 +1587,7 @@ const todayDay = () => {
   }
   function drawStills() {
     var e = curEx(); var th = theme(); var prim = primary(e);
+    VARIANT = state.variant;
     stillList.forEach(function (o) { var v = o.s.view || prim; render(o.cv, v, e, o.s.p, centerFor(e, v), th, GS); });
   }
   function buildInfo() {
@@ -1209,17 +1627,17 @@ const todayDay = () => {
       box.appendChild(card);
     });
   }
-  function refresh() { state.t = 0; state.playing = true; state.label = ""; $("play").textContent = "Pause"; buildSegGrid(); buildSearch(); buildDays(); buildList(); buildViews(); buildCanvases(); buildInfo(); buildStills(); }
+  function refresh() { state.t = 0; state.playing = true; state.label = ""; $("play").textContent = "Pause"; buildSegGrid(); buildSearch(); buildDays(); buildVariants(); buildList(); buildViews(); buildCanvases(); buildInfo(); buildStills(); }
   $("play").onclick = function () { state.playing = !state.playing; $("play").textContent = state.playing ? "Pause" : "Play"; };
   var last = performance.now();
   function loop(now) {
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
     var e = curEx(); var mo = M[e.m] || M.stand;
     if (state.playing) state.t += dt * state.speed / (mo.dur || 1.6);
-    var th = theme();
+    var th = theme(); VARIANT = state.variant;
     if (mainCanvases.side) render(mainCanvases.side, "side", e, state.t, cxs.side, th, GM);
     if (mainCanvases.front) render(mainCanvases.front, "front", e, state.t, cxs.front, th, GM);
-    var lab = pose(mo, state.t).label; if (lab !== state.label) { state.label = lab; $("phase").textContent = lab; }
+    VARIANT = state.variant; var lab = (typeof rigLabel === "function" && rigLabel(e.m, state.t)) || pose(mo, state.t).label; if (lab !== state.label) { state.label = lab; $("phase").textContent = lab; }
     var fr = ((state.t % 1) + 1) % 1, best = 0, bd = 9;
     sts.forEach(function (x, i) { var d = Math.abs(x.p - fr); var dd = Math.min(d, 1 - d); if (dd < bd - 1e-6) { bd = dd; best = i; } });
     if (best !== state.active || stillList.some(function (o, i) { return o.btn.classList.contains("on") !== (i === best); })) { state.active = best; stillList.forEach(function (o, i) { o.btn.classList.toggle("on", i === best); }); }
