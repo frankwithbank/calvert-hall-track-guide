@@ -27,6 +27,16 @@ button,select,input{font:inherit;color:inherit}
 .row{display:flex;flex-wrap:wrap;gap:14px}
 .row>label{flex:1 1 280px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--text2)}
 select,input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--bdef);border-radius:10px;background:var(--sub);font-size:16px}
+.daygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:8px}
+.daycard{border:1px solid var(--bdef);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.daycard .hd{display:block;width:100%;text-align:left;border:0;background:transparent;padding:0;cursor:pointer;font-size:16px}
+.daycard .hd .n{color:var(--text3);margin-right:8px}
+.daycard .hd .d{display:block;margin-left:22px;font-size:13px;color:var(--text2);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{border:1px solid var(--bdef);border-radius:999px;padding:3px 9px;background:var(--sub);cursor:pointer;font-size:13px}
+.chip:hover,.daycard .hd:hover{background:var(--fill)}
+.liftgrp{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.liftgrp .lh{border:0;background:transparent;padding:2px 0;text-align:left;cursor:pointer;font-weight:600;font-size:15px}
 .results{display:flex;flex-direction:column;gap:2px;margin-top:8px;max-height:320px;overflow:auto}
 .seghead{font-size:14px;font-weight:600;margin:16px 0 6px}
 .seggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
@@ -81,6 +91,12 @@ dt{color:var(--text2)}dd{margin:0}
   <div class="results" id="results"></div>
   <div class="seghead">Segments, in Coach Baker's order</div>
   <div class="seggrid" id="segGrid"></div>
+
+  <h2>Standard Practice by Day</h2>
+  <div class="muted">Tap a day to see Coach Baker's standard segment sequence, then tap any segment or drill to open its animation.</div>
+  <div class="seg" id="dayTabs" style="margin-top:10px"></div>
+  <h3 id="dayTitle" style="margin-top:14px"></h3>
+  <div class="daygrid" id="dayPlan"></div>
 
   <h2 id="segTitle"></h2>
   <div class="muted" id="segCap"></div>
@@ -1060,8 +1076,28 @@ function drawCustom(cv, view, e, t, th, g) {
 
 </script>
 <script>
+const DAYS6 = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const DAYNAME = { Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday", Sat: "Saturday" };
+const WU = (n) => ({ sid: "wu" + n, note: "Pre-run. The schedule doesn't say which warm-up goes on which day; Coach Baker picks one." });
+const LIFT = { sid: "l1", label: "Lift", lifts: true, note: `The schedule just says "Lift"; it doesn't say which of Lift 1–4.` };
+const PLAN = {
+  Mon: [{ sid: "act" }, WU(1), WU(2), WU(3), { sid: "ply" }, { sid: "stp" }, { sid: "myr", skip: ["revClams"], note: "Monday's Myrtle list doesn't include Reverse clams." }, { sid: "hur" }, { sid: "fa" }],
+  Tue: [{ sid: "act" }, WU(1), WU(2), WU(3), { sid: "lad" }, { sid: "myr" }, { sid: "hur" }, { sid: "c1" }],
+  Wed: [{ sid: "act" }, WU(1), WU(2), WU(3), { sid: "brg" }, LIFT, { sid: "c1" }],
+  Thu: [{ sid: "act" }, WU(1), WU(2), WU(3), { sid: "c2", note: "The schedule also lists foam roll and stretch after Core 2." }],
+  Fri: [{ sid: "act" }, WU(1), WU(2), WU(3), { sid: "lad" }, { sid: "myr" }, { sid: "hur" }, { sid: "c3" }],
+  Sat: [{ sid: "act" }, WU(1), WU(2), WU(3), { sid: "brg" }, LIFT, { sid: "c1" }]
+};
+const LIFTS = ["l1", "l2", "l3", "l4"];
+const idsOf = (it) => SEGS.find((s) => s.id === it.sid).ids.filter((id) => !(it.skip ?? []).includes(id));
+const todayDay = () => {
+  const d = new Date().getDay();
+  return d === 0 ? "Mon" : DAYS6[d - 1];
+};
+</script>
+<script>
 (function () {
-  var state = { seg: "act", idx: 0, view: "both", playing: true, speed: 1, q: "", t: 0, label: "", active: 0 };
+  var state = { seg: "act", idx: 0, view: "both", planDay: todayDay(), playing: true, speed: 1, q: "", t: 0, label: "", active: 0 };
   var $ = function (id) { return document.getElementById(id); };
   var root = document.documentElement;
   var themeMode = "auto";
@@ -1081,7 +1117,7 @@ function drawCustom(cv, view, e, t, th, g) {
       var btn = el("button", "segbtn" + (g.id === state.seg ? " on" : ""));
       btn.appendChild(el("span", "n", String(k + 1))); btn.appendChild(document.createTextNode(g.name));
       btn.appendChild(el("span", "d", g.badge + " · " + g.ids.length + " exercises"));
-      btn.onclick = function () { state.seg = g.id; state.idx = 0; refresh(); };
+      btn.onclick = function () { jump(g.id, 0); };
       box.appendChild(btn);
     });
   }
@@ -1090,7 +1126,7 @@ function drawCustom(cv, view, e, t, th, g) {
     var out = [];
     SEGS.forEach(function (sg) { sg.ids.forEach(function (id, n) { var x = EX[id]; if ((x.n + " " + x.t + " " + ZL[x.z] + " " + sg.name).toLowerCase().indexOf(q) >= 0) out.push({ sid: sg.id, n: n, label: x.n + " · " + sg.name }); }); });
     if (!out.length) { r.appendChild(el("div", "muted", "No drill, lift, or muscle matches that search.")); return; }
-    out.forEach(function (o) { var b = el("button", "item", o.label); b.onclick = function () { state.seg = o.sid; state.idx = o.n; state.q = ""; $("q").value = ""; refresh(); }; r.appendChild(b); });
+    out.forEach(function (o) { var b = el("button", "item", o.label); b.onclick = function () { state.q = ""; $("q").value = ""; jump(o.sid, o.n); }; r.appendChild(b); });
   }
   function buildList() {
     var s = curSeg(); var box = $("exList"); box.innerHTML = "";
@@ -1149,7 +1185,31 @@ function drawCustom(cv, view, e, t, th, g) {
     var tb = $("mist"); tb.innerHTML = ""; e.x.forEach(function (m) { var tr = el("tr"); tr.appendChild(el("td", "", m[0])); tr.appendChild(el("td", "", m[1])); tb.appendChild(tr); });
     cxs = { side: centerFor(e, "side"), front: centerFor(e, "front") };
   }
-  function refresh() { state.t = 0; state.playing = true; state.label = ""; $("play").textContent = "Pause"; buildSegGrid(); buildSearch(); buildList(); buildViews(); buildCanvases(); buildInfo(); buildStills(); }
+  function jump(sid, n) { state.seg = sid; state.idx = n; refresh(); setTimeout(function () { $("segTitle").scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); }
+  function buildDays() {
+    var tabs = $("dayTabs"); tabs.innerHTML = "";
+    DAYS6.forEach(function (d) { var b = el("button", "btn" + (state.planDay === d ? " on" : ""), d); b.onclick = function () { state.planDay = d; buildDays(); }; tabs.appendChild(b); });
+    var plan = PLAN[state.planDay]; var box = $("dayPlan"); box.innerHTML = "";
+    $("dayTitle").textContent = DAYNAME[state.planDay] + "'s standard practice · " + plan.length + " segments";
+    var segOf = function (id) { return SEGS.filter(function (s) { return s.id === id; })[0]; };
+    var chips = function (sid, ids) { var box2 = el("div", "chips"); var s = segOf(sid); ids.forEach(function (id) { var c = el("button", "chip", EX[id].n); c.onclick = function () { jump(sid, s.ids.indexOf(id)); }; box2.appendChild(c); }); return box2; };
+    plan.forEach(function (it, k) {
+      var s = segOf(it.sid); var ids = idsOf(it);
+      var card = el("div", "daycard");
+      var hd = el("button", "hd"); hd.appendChild(el("span", "n", String(k + 1))); hd.appendChild(document.createTextNode(it.label || s.name));
+      hd.appendChild(el("span", "d", it.lifts ? "Lift 1, 2, 3 or 4 · " + s.dose : ids.length + " exercises · " + s.dose));
+      hd.onclick = function () { jump(it.sid, 0); };
+      card.appendChild(hd);
+      if (it.lifts) {
+        var lg = el("div", "liftgrp");
+        LIFTS.forEach(function (lid) { var ls = segOf(lid); var lb = el("button", "lh", ls.name); lb.onclick = function () { jump(lid, 0); }; lg.appendChild(lb); lg.appendChild(chips(lid, ls.ids)); });
+        card.appendChild(lg);
+      } else card.appendChild(chips(it.sid, ids));
+      if (it.note) card.appendChild(el("div", "muted", it.note));
+      box.appendChild(card);
+    });
+  }
+  function refresh() { state.t = 0; state.playing = true; state.label = ""; $("play").textContent = "Pause"; buildSegGrid(); buildSearch(); buildDays(); buildList(); buildViews(); buildCanvases(); buildInfo(); buildStills(); }
   $("play").onclick = function () { state.playing = !state.playing; $("play").textContent = state.playing ? "Pause" : "Play"; };
   var last = performance.now();
   function loop(now) {
