@@ -61,6 +61,10 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;border:1px solid 
 .info{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:8px}
 .stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
 .still{display:flex;flex-direction:column;gap:6px;padding:6px;background:var(--sub);border:1px solid var(--bdef);border-radius:12px;cursor:pointer;text-align:left;margin:1px}
+.vid{margin-top:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.vid h3{margin:0}
+.vid .go{display:inline-block;padding:10px 16px;border-radius:999px;border:1px solid var(--bdef);background:var(--sub);color:var(--text);font-weight:600;text-decoration:none}
+.vid .go:hover{border-color:var(--blue)}
 .still.on{border:2px solid var(--blue);margin:0}
 .still canvas{border-radius:8px;border:0}
 .still .l{font-size:14px;display:flex;gap:8px;align-items:baseline}
@@ -118,6 +122,7 @@ dt{color:var(--text2)}dd{margin:0}
       <h3 id="stillsTitle" style="margin-top:14px">Keyframe stills</h3>
       <div class="muted">Tap a still to pause on that exact pose. The outlined one is closest to the animation right now; Play resumes from there.</div>
       <div class="stills" id="stills"></div>
+      <div class="vid" id="video"></div>
     </div>
   </div>
 
@@ -339,14 +344,14 @@ const EX = {
   calfDown: ex("Calf raises (from neutral down)", "calfDown", "step", "calves", "Calves and Achilles (eccentric).", "Balls of the feet on the step edge|Lower the heels below the step slowly|Rise back to neutral", "Dropping fast>Slow 3-count lowering|Bending the knees>Legs straight"),
   hipHike: ex("Hip hikes on step", "hipHike", "step", "hips", "Glute medius and hip stability on the standing leg.", "Stand on one leg on a step|Let the free hip drop, then hike it up|Keep the standing knee straight", "Bending the standing knee>Lock it; move from the hip|Leaning the trunk>Stay upright", { v: "The free leg hangs off the step; the hip drops and lifts." }),
   calfStretch: ex("Calf stretches", "calfStretch", "wall", "calves", "Calves and Achilles. Step down, against the wall, and foot against the wall.", "Back heel down, back knee straight|Lean in until you feel a stretch|Hold, breathe, then bend the knee to hit the lower calf", "Back heel lifting>Shorten the stance|Back foot turned out>Point the toes straight forward"),
-  ldSingle: ex("Single leg in box", "ldSingle", "ladder", "calves", "Calves, hip flexors and foot speed. Trains quick, light contacts and a fast turnover.", "One foot lands in each box, like quick running|Stay on the balls of the feet with a slight forward lean|Pump the arms in rhythm with the feet", "Watching your feet the whole way>Glance once at the start, then eyes 10 feet ahead|Loud, heavy steps>Think 'hot ground'; tap and lift"),
-  ldTwo: ex("Two legs in box", "ldTwo", "ladder", "calves", "Calves and coordination. Both feet touch inside every box for maximum foot speed.", "Right-left in every box|Short, fast steps; knees just above ankle height|Arms stay quick and relaxed", "Skipping a box or a foot>Slow down until every box gets two touches, then speed up|Standing straight up>Hold an athletic stance with a slight forward lean"),
-  ickey: ex("Ickey shuffle", "ickey", "ladder", "calves", "Calves, adductors and coordination. Quick lateral rhythm while moving forward.", "In-in-out pattern: both feet in, one foot out the side|Stay low and light on the balls of the feet|Keep a steady 1-2-3 rhythm", "Losing the pattern at speed>Say 'in-in-out' out loud and start slow|Flat-footed steps>Stay up on the forefoot the whole time"),
-  inOutHops: ex("In-out hops", "inOutHops", "ladder", "calves", "Calves and Achilles. Springy two-foot hopping with stiff ankles.", "Hop feet wide (outside the ladder), then together (inside)|Bounce off the ground quickly|Keep hips and shoulders square", "Long, sinking ground contacts>Short, springy contacts; ankles stay stiff|Landing on the heels>Land on the balls of the feet", { v: FRONT }),
-  hipTwist: ex("Hip twist step", "hipTwist", "ladder", "core", "Obliques and hip rotators. Separates hip rotation from the upper body.", "Small hops, turning the hips side to side|Shoulders and chest stay facing forward|Arms out for balance", "Shoulders turning with the hips>Fix your eyes ahead and keep the chest still|Big, slow hops>Small, quick hops just off the ground"),
-  ldSideways: ex("Sideways", "ldSideways", "ladder", "hips", "Glute medius, adductors and lateral foot speed.", "Face sideways; both feet step into each box|Lead foot leads, trail foot follows|Stay low with quick feet", "Crossing the feet>Lead foot always moves first|Standing tall>Quarter squat the whole way"),
-  ldInOuts: ex("In-outs", "inOuts", "ladder", "calves", "Calves and coordination. Fast stepping in and out of each box.", "Step in-in, then out-out of each box|Fast, light steps|Tall posture, arms quick", "Missing boxes as you speed up>Master the pattern slow first|Heavy, stomping steps>Light taps on the forefoot"),
-  ickeySide: ex("Ickey shuffle sideways", "ickeySide", "ladder", "calves", "Lateral coordination, calves and hip control.", "Ickey in-in-out pattern while moving sideways|Quick rhythm, low stance|Eyes up", "Losing rhythm>Slow down and count out loud|Watching the feet>Eyes up, feel the rungs"),
+  ldSingle: ex("Single leg in box", "ldSingle", "ladder", "calves", "Calves, hip flexors and foot speed. Trains quick, light contacts and a fast turnover.", "Footwork: L foot in box 1, R foot in box 2, L foot in box 3, R foot in box 4, and keep alternating (one foot per box)|One foot lands in each box, like quick running|Stay on the balls of the feet with a slight forward lean|Pump the arms in rhythm with the feet", "Watching your feet the whole way>Glance once at the start, then eyes 10 feet ahead|Loud, heavy steps>Think 'hot ground'; tap and lift"),
+  ldTwo: ex("Two legs in box", "ldTwo", "ladder", "calves", "Calves and coordination. Both feet touch inside every box for maximum foot speed.", "Footwork: R foot then L foot in box 1, R then L in box 2, and so on (two touches in every box)|Right-left in every box|Short, fast steps; knees just above ankle height|Arms stay quick and relaxed", "Skipping a box or a foot>Slow down until every box gets two touches, then speed up|Standing straight up>Hold an athletic stance with a slight forward lean"),
+  ickey: ex("Ickey shuffle", "ickey", "ladder", "calves", "Calves, adductors and coordination. Quick lateral rhythm while moving forward.", "Footwork: R in, L in (same box), R steps out to the right beside the next box, then L in, R in, L steps out to the left, and keep alternating|In-in-out pattern: both feet in, one foot out the side|Stay low and light on the balls of the feet|Keep a steady 1-2-3 rhythm", "Losing the pattern at speed>Say 'in-in-out' out loud and start slow|Flat-footed steps>Stay up on the forefoot the whole time"),
+  inOutHops: ex("In-out hops", "inOutHops", "ladder", "calves", "Calves and Achilles. Springy two-foot hopping with stiff ankles.", "Footwork: hop both feet into the box, hop both feet out wide beside the next box, then both feet into the next box|Hop feet wide (outside the ladder), then together (inside)|Bounce off the ground quickly|Keep hips and shoulders square", "Long, sinking ground contacts>Short, springy contacts; ankles stay stiff|Landing on the heels>Land on the balls of the feet", { v: FRONT }),
+  hipTwist: ex("Hip twist step", "hipTwist", "ladder", "core", "Obliques and hip rotators. Separates hip rotation from the upper body.", "Footwork: hop both feet into the box with the hips twisted left, hop again with the hips twisted right, then move to the next box|Small hops, turning the hips side to side|Shoulders and chest stay facing forward|Arms out for balance", "Shoulders turning with the hips>Fix your eyes ahead and keep the chest still|Big, slow hops>Small, quick hops just off the ground"),
+  ldSideways: ex("Sideways", "ldSideways", "ladder", "hips", "Glute medius, adductors and lateral foot speed.", "Footwork: face sideways; L foot (lead) steps into box 1, R foot follows into box 1, then L into box 2, R into box 2|Face sideways; both feet step into each box|Lead foot leads, trail foot follows|Stay low with quick feet", "Crossing the feet>Lead foot always moves first|Standing tall>Quarter squat the whole way"),
+  ldInOuts: ex("In-outs", "inOuts", "ladder", "calves", "Calves and coordination. Fast stepping in and out of each box.", "Footwork: L in, R in, then L out to the left and R out to the right beside the next box, then L in, R in again|Step in-in, then out-out of each box|Fast, light steps|Tall posture, arms quick", "Missing boxes as you speed up>Master the pattern slow first|Heavy, stomping steps>Light taps on the forefoot"),
+  ickeySide: ex("Ickey shuffle sideways", "ickeySide", "ladder", "calves", "Lateral coordination, calves and hip control.", "Footwork: face sideways; L in, R in, L steps out to the left beside the next box, then R in, L in, R steps out to the right, and keep alternating|Ickey in-in-out pattern while moving sideways|Quick rhythm, low stance|Eyes up", "Losing rhythm>Slow down and count out loud|Watching the feet>Eyes up, feel the rungs"),
   bridgeHold: ex("Bridge hold", "bridgeHold", "none", "glutes", "Glute max and hamstrings endurance. Keeps the hips extended late in races when form breaks down.", "Feet flat, heels close, drive hips up to a straight line|Squeeze glutes hard the whole hold|Ribs down and breathe steadily", "Hips sagging as you tire>Squeeze harder or lower slightly; no sag|Arching the back to look higher>Ribs down; straight line from knees to shoulders", { d: "2 × 30 sec" }),
   popUps: ex("Pop-ups", "popUps", "none", "glutes", "Glute max power. Fast hip extension like the push-off in a stride.", "Start in a bridge, hips just off the floor|Pop the hips up fast with a glute squeeze|Lower under control to just off the floor", "Low back doing the work>Glutes squeeze first, then hips rise|Slow, lazy reps>Each rep is an explosive pop"),
   slStraighten: ex("Single-leg straighten", "slStraighten", "none", "glutes", "Single-leg glute strength and core stability.", "Bridge up on both feet|Straighten one leg in line with the body|Hips stay level, then bend back in", "Hip dropping on the straight-leg side>Squeeze the support glute and keep hips level|Rushing>2-second straighten, 2-second return"),
@@ -609,6 +614,9 @@ function centerFor(e, view) {
   return p.proj ? 0 : centerOf(p.mo, e.p === "step" ? 14 : 0);
 }
 function stills(e) {
+  const ld = LAD[e.m];
+  if (ld)
+    return [0, 1, 2, 3].map((i) => ({ p: (i + 0.85) / ld.C, label: "Beat " + (i + 1) + ": " + ladDesc(ld, i), view: "front" }));
   const r2 = RIGS2[e.m];
   if (r2)
     return r2.labels.map((l, i) => ({ p: i / r2.labels.length, label: l, view: e.m === "pushUp" ? "front" : undefined }));
@@ -636,6 +644,10 @@ function render(cv, view, e, t, cx0, th, g) {
   if (cv.width !== Math.round(W * dpr)) {
     cv.width = Math.round(W * dpr);
     cv.height = Math.round(H * dpr);
+  }
+  if (LAD[e.m]) {
+    drawLadder(cv, view, e, t, th, g);
+    return;
   }
   if (CUSTOM[e.m]) {
     drawCustom(cv, view, e, t, th, g);
@@ -1380,6 +1392,8 @@ const RIGS2 = {
   stepUp: { side: rig(SU_S, 3.6), front: rig(SU_F, 3.6), labels: SU_S.map((r) => r.l), dur: 3.6 }
 };
 function rigLabel(m, t) {
+  if (LAD[m])
+    return ladLabel(m, t);
   const r2 = RIGS2[m];
   if (r2) {
     const n = r2.labels.length;
@@ -1483,6 +1497,406 @@ function drawRig2(cv, view, e, t, th, g) {
     circ([h[0], h[1] + 7], 4.5, soft);
   }
 }
+const LIN = 0.36, LOUT = 1.5;
+const lf = (f, x, y, a) => ({ f, x, y, a });
+const lmod = (a, n) => (a % n + n) % n;
+const lease = (u) => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, u)))) / 2;
+const swapLR = (d) => d.replace(/\bR foot\b/g, "§").replace(/\bL foot\b/g, "R foot").replace(/§/g, "L foot").replace(/\bright\b/g, "§").replace(/\bleft\b/g, "right").replace(/§/g, "left");
+const ICKEY = [
+  { feet: [lf("R", LIN, 0.5)], d: "R foot in box {n}" },
+  { feet: [lf("L", -LIN, 0.5)], d: "L foot in the same box {n}" },
+  { feet: [lf("R", LOUT, 1.5)], d: "R foot steps out right, beside box {n}" },
+  { feet: [lf("L", -LIN, 1.5)], d: "L foot in box {n}" },
+  { feet: [lf("R", LIN, 1.5)], d: "R foot in the same box {n}" },
+  { feet: [lf("L", -LOUT, 2.5)], d: "L foot steps out left, beside box {n}" }
+];
+const mirrorLS = (s) => ({ feet: s.feet.map((f) => lf(f.f === "L" ? "R" : "L", -f.x, f.y, f.a)), d: swapLR(s.d) });
+const ladMake = (o) => {
+  const sp = { P: o.P, B: o.B, C: o.C, beat: o.beat, lift: o.lift, arms: o.arms, cam: !!o.cam, steps: o.steps, c0: 0, RB: o.B * o.C / o.P, dur: o.C * o.beat };
+  let acc = 0;
+  for (let s = 0;s < sp.P; s++) {
+    const ys = sp.steps[s].feet.map((f) => f.y);
+    acc += ys.reduce((a, b) => a + b, 0) / ys.length - sp.B / sp.P * (s + 0.7);
+  }
+  sp.c0 = acc / sp.P;
+  return sp;
+};
+const LAD = {
+  ldSingle: ladMake({ P: 2, B: 2, C: 8, beat: 0.42, lift: 24, arms: "pump", steps: [{ feet: [lf("L", -LIN, 0.5)], d: "L foot in box {n}" }, { feet: [lf("R", LIN, 1.5)], d: "R foot in box {n}" }] }),
+  ldTwo: ladMake({ P: 2, B: 1, C: 8, beat: 0.4, lift: 16, arms: "pump", steps: [{ feet: [lf("R", LIN, 0.5)], d: "R foot in box {n}" }, { feet: [lf("L", -LIN, 0.5)], d: "L foot in the same box {n}" }] }),
+  ickey: ladMake({ P: 6, B: 2, C: 12, beat: 0.4, lift: 16, arms: "pump", steps: ICKEY }),
+  inOutHops: ladMake({ P: 2, B: 1, C: 8, beat: 0.55, lift: 18, arms: "hop", steps: [{ feet: [lf("L", -LIN, 0.5), lf("R", LIN, 0.5)], d: "Both feet hop in, box {n}" }, { feet: [lf("L", -LOUT, 1.5), lf("R", LOUT, 1.5)], d: "Both feet hop out wide, beside box {n}" }] }),
+  inOuts: ladMake({ P: 4, B: 1, C: 16, beat: 0.4, lift: 16, arms: "pump", steps: [{ feet: [lf("L", -LIN, 0.5)], d: "L foot in box {n}" }, { feet: [lf("R", LIN, 0.5)], d: "R foot in box {n}" }, { feet: [lf("L", -LOUT, 1.5)], d: "L foot out left, beside box {n}" }, { feet: [lf("R", LOUT, 1.5)], d: "R foot out right, beside box {n}" }] }),
+  hipTwist: ladMake({ P: 2, B: 1, C: 8, beat: 0.5, lift: 14, arms: "out", steps: [{ feet: [lf("L", -0.4, 0.28, -38), lf("R", 0.4, 0.72, -38)], d: "Hop both feet into box {n}, hips twist left" }, { feet: [lf("L", -0.4, 0.72, 38), lf("R", 0.4, 0.28, 38)], d: "Hop both feet into box {n}, hips twist right" }] }),
+  ldSideways: ladMake({ P: 2, B: 1, C: 8, beat: 0.42, lift: 16, arms: "pump", cam: true, steps: [{ feet: [lf("L", -0.1, 0.74, 90)], d: "L foot (lead) steps into box {n}" }, { feet: [lf("R", 0.1, 0.3, 90)], d: "R foot (trail) follows into box {n}" }] }),
+  ickeySide: ladMake({ P: 6, B: 2, C: 12, beat: 0.4, lift: 16, arms: "pump", cam: true, steps: ICKEY.map(mirrorLS).map((s) => ({ feet: s.feet.map((f) => lf(f.f, f.x, f.y, 90)), d: s.d })) })
+};
+const ladBox = (sp, y) => lmod(Math.floor(y), sp.RB) + 1;
+const ladDesc = (sp, j) => {
+  const s = sp.steps[lmod(j, sp.P)];
+  const y = s.feet[0].y + sp.B * Math.floor(j / sp.P);
+  return s.d.replace("{n}", String(ladBox(sp, y)));
+};
+const ladSig = (sp, j) => sp.steps[lmod(j, sp.P)].feet.map((f) => f.f + (Math.abs(f.x) > 1 ? "o" : "i")).join("+");
+function ladLabel(m, t) {
+  const sp = LAD[m];
+  if (!sp)
+    return;
+  const s = Math.floor(lmod(t, 1) * sp.C);
+  return "Beat " + (s + 1) + ": " + ladDesc(sp, s);
+}
+function ladStill(m, t) {
+  const sp = LAD[m];
+  if (!sp)
+    return;
+  const s = Math.floor(lmod(t, 1) * sp.C);
+  const k = s % 4;
+  if (ladSig(sp, k) === ladSig(sp, s))
+    return k;
+  for (let i = 0;i < 4; i++)
+    if (ladSig(sp, i) === ladSig(sp, s))
+      return i;
+  return k;
+}
+const ladFeetAt = (sp, j) => {
+  const s = sp.steps[lmod(j, sp.P)];
+  const dy = sp.B * Math.floor(j / sp.P);
+  return s.feet.map((f) => lf(f.f, f.x, f.y + dy, f.a ?? 0));
+};
+function ladFoot(sp, foot, j) {
+  for (let k = j;k > j - sp.P - 2; k--) {
+    const q = ladFeetAt(sp, k).find((f) => f.f === foot);
+    if (q)
+      return { f: q, j: k };
+  }
+  return { f: lf(foot, 0, 0, 0), j };
+}
+function ladState(sp, t) {
+  const tau = lmod(t, 1) * sp.C;
+  const s = Math.floor(tau);
+  const fr = tau - s;
+  const feet = [];
+  for (const nm of ["L", "R"]) {
+    const cur = ladFoot(sp, nm, s);
+    const moving = cur.j === s;
+    const prev = moving ? ladFoot(sp, nm, s - 1) : cur;
+    const u = moving ? Math.min(1, fr / 0.72) : 1;
+    const e = lease(u);
+    const hist = [];
+    let jj = cur.j;
+    for (let k = 0;k < 4; k++) {
+      const h = ladFoot(sp, nm, jj - (k === 0 ? 0 : 1));
+      jj = h.j;
+      hist.push({ x: h.f.x, y: h.f.y, a: h.f.a ?? 0, j: h.j });
+      if (k > 0 && hist[k].j === hist[k - 1].j)
+        break;
+    }
+    feet.push({ f: nm, x: prev.f.x + (cur.f.x - prev.f.x) * e, y: prev.f.y + (cur.f.y - prev.f.y) * e, a: (prev.f.a ?? 0) + ((cur.f.a ?? 0) - (prev.f.a ?? 0)) * e, lift: moving && u < 1 ? sp.lift * Math.sin(Math.PI * u) : 0, moving: moving && u < 1, px: prev.f.x, py: prev.f.y, tx: cur.f.x, ty: cur.f.y, j: cur.j, hist });
+  }
+  return { tau, s, fr, cam: sp.c0 + sp.B / sp.P * tau, feet };
+}
+const LCOL = { L: "#2563EB", R: "#E11D48" };
+function drawLadder(cv, view, e, t, th, g) {
+  const sp = LAD[e.m];
+  const st = ladState(sp, t);
+  const { W, H, SC } = g;
+  const main = W >= 400;
+  const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
+  if (cv.width !== Math.round(W * dpr)) {
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+  }
+  const c = cv.getContext("2d");
+  if (!c)
+    return;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.fillStyle = th.bg.subtle;
+  c.fillRect(0, 0, W, H);
+  const ink = th.text.primary, soft = th.text.tertiary, sec = th.text.secondary;
+  const YL = "#FFC400", YD = "#7A5A00";
+  const seg = (x1, y1, x2, y2, w, col) => {
+    c.strokeStyle = col;
+    c.lineWidth = w;
+    c.lineCap = "round";
+    c.beginPath();
+    c.moveTo(x1, y1);
+    c.lineTo(x2, y2);
+    c.stroke();
+  };
+  const dot = (x, y, r, col) => {
+    c.beginPath();
+    c.arc(x, y, r, 0, Math.PI * 2);
+    c.fillStyle = col;
+    c.fill();
+  };
+  const txt = (s, x, y, size, col, al) => {
+    c.font = "bold " + size + "px sans-serif";
+    c.textAlign = al;
+    c.textBaseline = "middle";
+    c.fillStyle = col;
+    c.fillText(s, x, y);
+  };
+  const still = !main;
+  const poly = (pts, fill, alpha) => {
+    c.globalAlpha = alpha;
+    c.fillStyle = fill;
+    c.beginPath();
+    pts.forEach((p, i) => {
+      if (i)
+        c.lineTo(p[0], p[1]);
+      else
+        c.moveTo(p[0], p[1]);
+    });
+    c.closePath();
+    c.fill();
+    c.globalAlpha = 1;
+  };
+  const legend = () => {
+    if (!main)
+      return;
+    seg(14, 17, 30, 17, 11, "#ffffff");
+    seg(14, 17, 30, 17, 8, LCOL.L);
+    txt("L", 22, 17, 9, "#fff", "center");
+    txt("left foot", 38, 17, 11, sec, "left");
+    seg(14, 35, 30, 35, 11, "#ffffff");
+    seg(14, 35, 30, 35, 8, LCOL.R);
+    txt("R", 22, 35, 9, "#fff", "center");
+    txt("right foot", 38, 35, 11, sec, "left");
+  };
+  if (view === "front") {
+    const Lb = main ? (H - 40) / 6.2 : (H - 20) / 4.4;
+    const cx = W / 2 + (main ? 18 : 0);
+    const cy0 = H * (main ? 0.55 : 0.56);
+    const hw = 0.85 * Lb;
+    const sx = (x) => cx + x * hw;
+    const sy = (y) => cy0 - (y - st.cam) * Lb;
+    const b0 = Math.floor(st.cam - 4), b1 = Math.ceil(st.cam + 4);
+    for (let b = b0;b < b1; b++) {
+      poly([[sx(-1), sy(b)], [sx(1), sy(b)], [sx(1), sy(b + 1)], [sx(-1), sy(b + 1)]], YL, 0.2);
+    }
+    for (let b = b0;b <= b1; b++) {
+      seg(sx(-1), sy(b), sx(1), sy(b), 7, YD);
+    }
+    seg(sx(-1), 0, sx(-1), H, 8, YD);
+    seg(sx(1), 0, sx(1), H, 8, YD);
+    for (let b = b0;b <= b1; b++) {
+      seg(sx(-1), sy(b), sx(1), sy(b), 4, YL);
+    }
+    seg(sx(-1), 0, sx(-1), H, 4.5, YL);
+    seg(sx(1), 0, sx(1), H, 4.5, YL);
+    for (let b = b0;b < b1; b++)
+      if (!(still && b < 0))
+        txt(String(still ? b + 1 : ladBox(sp, b)), cx - 1.95 * hw - (main ? 6 : 2), sy(b + 0.5), main ? 13 : 10, soft, "center");
+    const fL = st.feet[0], fR = st.feet[1];
+    const mx = (fL.x + fR.x) / 2, my = (fL.y + fR.y) / 2;
+    const ha = (fL.a + fR.a) / 2;
+    const ell = (rx, ry, ang, col, al) => {
+      const pts = [];
+      for (let i = 0;i < 24; i++) {
+        const q = i / 24 * Math.PI * 2;
+        const px = Math.cos(q) * rx, py = Math.sin(q) * ry;
+        const cA = Math.cos(ang * R), sA = Math.sin(ang * R);
+        pts.push([sx(mx) + px * cA - py * sA, sy(my) + px * sA + py * cA]);
+      }
+      poly(pts, col, al);
+    };
+    ell(0.62 * Lb, 0.2 * Lb, ha, ink, 0.18);
+    if (e.m === "hipTwist")
+      ell(0.7 * Lb, 0.14 * Lb, 0, soft, 0.28);
+    {
+      const ca = Math.cos(ha * R), sa = Math.sin(ha * R);
+      const nx = sx(mx) + sa * 0.5 * Lb, ny = sy(my) - ca * 0.5 * Lb;
+      poly([[nx + sa * 0.16 * Lb, ny - ca * 0.16 * Lb], [nx - ca * 0.12 * Lb, ny - sa * 0.12 * Lb], [nx + ca * 0.12 * Lb, ny + sa * 0.12 * Lb]], ink, 0.45);
+    }
+    for (const F of st.feet)
+      for (let k = 1;k < F.hist.length; k++) {
+        const h = F.hist[k];
+        if (still && h.j < 0)
+          continue;
+        if (h.j === F.hist[k - 1].j)
+          continue;
+        c.globalAlpha = 0.5 - k * 0.1;
+        dot(sx(h.x), sy(h.y), 0.17 * Lb, LCOL[F.f]);
+        c.globalAlpha = 1;
+        txt(String(lmod(h.j, sp.C) + 1), sx(h.x), sy(h.y), main ? 10 : 8, "#fff", "center");
+      }
+    for (const F of st.feet)
+      if (F.moving) {
+        const x1 = sx(F.px), y1 = sy(F.py), x2 = sx(F.tx), y2 = sy(F.ty);
+        const d = Math.hypot(x2 - x1, y2 - y1);
+        if (d > 4) {
+          c.globalAlpha = 0.9;
+          c.setLineDash([6, 5]);
+          seg(x1, y1, x2, y2, 3, LCOL[F.f]);
+          c.setLineDash([]);
+          const ux = (x2 - x1) / d, uy = (y2 - y1) / d;
+          const bx = x2 - ux * 0.3 * Lb, by = y2 - uy * 0.3 * Lb;
+          poly([[x2 - ux * 0.12 * Lb, y2 - uy * 0.12 * Lb], [bx - uy * 0.13 * Lb, by + ux * 0.13 * Lb], [bx + uy * 0.13 * Lb, by - ux * 0.13 * Lb]], LCOL[F.f], 1);
+          c.globalAlpha = 1;
+        }
+      }
+    for (const F of st.feet)
+      if (F.j === st.s) {
+        const landed = !F.moving;
+        const a = landed ? 1 - 0.55 * Math.min(1, (st.fr - 0.72) / 0.28) : 0.25;
+        const px = sx(F.x), py = sy(F.y);
+        for (let k = 3;k >= 1; k--) {
+          c.globalAlpha = a * (k === 1 ? 0.9 : k === 2 ? 0.45 : 0.2);
+          c.strokeStyle = k === 1 ? "#FFE066" : LCOL[F.f];
+          c.lineWidth = k === 1 ? 3 : 4;
+          c.beginPath();
+          c.arc(px, py, (0.44 + 0.1 * k) * Lb, 0, Math.PI * 2);
+          c.stroke();
+        }
+        c.globalAlpha = 1;
+      }
+    for (const F of st.feet) {
+      const px = sx(F.x), py = sy(F.y);
+      const sc = 1 + F.lift / 60;
+      const dx = Math.sin(F.a * R), dy = -Math.cos(F.a * R);
+      const hl = 0.28 * Lb * sc, w = 0.27 * Lb * sc;
+      if (F.lift > 1) {
+        c.globalAlpha = 0.25;
+        seg(px - dx * hl + 3, py - dy * hl + 5, px + dx * hl + 3, py + dy * hl * 0 + dy * hl + 5, w, "#000000");
+        c.globalAlpha = 1;
+      }
+      seg(px - dx * hl, py - dy * hl, px + dx * hl, py + dy * hl, w + 4, th.bg.subtle);
+      seg(px - dx * hl, py - dy * hl, px + dx * hl, py + dy * hl, w, LCOL[F.f]);
+      txt(F.f, px, py, Math.round(w * 0.82), "#ffffff", "center");
+    }
+    if (main) {
+      legend();
+      seg(W - 30, H - 52, W - 30, H - 98, 4, soft);
+      poly([[W - 30, H - 108], [W - 38, H - 94], [W - 22, H - 94]], soft, 1);
+      txt("forward", W - 30, H - 38, 11, sec, "center");
+      txt("Ladder Footwork (Top-Down)", W - 12, 16, 11, sec, "right");
+    }
+    return;
+  }
+  const GY = g.GY - 16;
+  const Bs = 32, kD = 14, skew = 9;
+  const X = (y, x) => W / 2 + ((y - st.cam) * Bs + skew * x) * SC;
+  const Y = (h, x) => GY - (h - x * kD) * SC;
+  const lw = (w) => w * Math.max(0.8, SC);
+  c.globalAlpha = 0.5;
+  c.fillStyle = th.fill.secondary;
+  c.fillRect(0, Y(0, -1.9), W, Y(0, 1.9) - Y(0, -1.9));
+  c.globalAlpha = 1;
+  const k0 = Math.floor(st.cam - 9), k1 = Math.ceil(st.cam + 9);
+  for (let k = k0;k < k1; k++)
+    poly([[X(k, -1), Y(0, -1)], [X(k + 1, -1), Y(0, -1)], [X(k + 1, 1), Y(0, 1)], [X(k, 1), Y(0, 1)]], YL, 0.2);
+  for (const pass of [0, 1]) {
+    const col = pass === 0 ? YD : YL;
+    const wr = pass === 0 ? 8 : 4.5, wu = pass === 0 ? 7 : 4;
+    for (let k = k0;k <= k1; k++)
+      seg(X(k, -1), Y(0, -1), X(k, 1), Y(0, 1), lw(wu), col);
+    seg(X(k0, -1), Y(0, -1), X(k1, -1), Y(0, -1), lw(wr), col);
+    seg(X(k0, 1), Y(0, 1), X(k1, 1), Y(0, 1), lw(wr), col);
+  }
+  const mxLift = Math.max(st.feet[0].lift, st.feet[1].lift);
+  const hh = 63 + 0.45 * mxLift;
+  const dep = -((st.feet[0].x + st.feet[1].x) / 2) * kD;
+  const lean = sp.cam ? 0 : 12;
+  const hs = 0.8 * st.feet.reduce((a, F) => a + ((F.y - st.cam) * Bs + skew * F.x) / 2, 0);
+  const hipP = [hs, hh], shP = [hs + Math.sin(lean * R) * 52, hh + Math.cos(lean * R) * 52], hdP = [shP[0] + Math.sin(lean * R) * 19, shP[1] + Math.cos(lean * R) * 19];
+  const bx = (p) => W / 2 + p[0] * SC;
+  const by = (p) => GY - (p[1] + dep) * SC;
+  const ln = (a, b, w, col, al) => {
+    c.globalAlpha = al;
+    seg(bx(a), by(a), bx(b), by(b), lw(w), col);
+    c.globalAlpha = 1;
+  };
+  const T = 38, S2 = 38;
+  const legs = st.feet.map((F) => {
+    const hp = [hs + (sp.cam ? F.f === "L" ? 9 : -9 : 0), hh];
+    const an = [(F.y - st.cam) * Bs + skew * F.x, 5 + F.lift - (F.x * kD + dep)];
+    const dx = an[0] - hp[0], dy = an[1] - hp[1];
+    const d = Math.max(1, Math.hypot(dx, dy));
+    const dd = Math.min(d, T + S2 - 0.5);
+    const a = (T * T - S2 * S2 + dd * dd) / (2 * dd);
+    const hg = Math.sqrt(Math.max(0, T * T - a * a));
+    const ux = dx / d, uy = dy / d;
+    const k1p = [hp[0] + ux * a - uy * hg, hp[1] + uy * a + ux * hg], k2p = [hp[0] + ux * a + uy * hg, hp[1] + uy * a - ux * hg];
+    const kn = sp.cam ? F.f === "L" === k1p[0] > k2p[0] ? k1p : k2p : k1p[0] > k2p[0] ? k1p : k2p;
+    return { f: F, hp, kn, an };
+  });
+  const drawLeg = (L, al) => {
+    ln(L.hp, L.kn, 7, ink, al);
+    ln(L.kn, L.an, 7, ink, al);
+    ln(L.kn, L.an, 4, LCOL[L.f.f], al * 0.55);
+    if (sp.cam)
+      ln([L.an[0] - 6, L.an[1] - 2], [L.an[0] + 6, L.an[1] - 2], 6, LCOL[L.f.f], al);
+    else
+      ln(L.an, [L.an[0] + 12, L.an[1] - 5], 6, LCOL[L.f.f], al);
+  };
+  const armAng = (nm) => {
+    const O = st.feet[nm === "L" ? 1 : 0];
+    if (sp.arms === "out")
+      return 52;
+    if (sp.arms === "hop")
+      return 18 + 16 * Math.sin(st.fr * Math.PI * 2);
+    return 14 + Math.max(-1, Math.min(1, ((O.y - st.cam) * Bs + skew * O.x) / 30)) * 34;
+  };
+  const drawArm = (nm, al) => {
+    const a = armAng(nm);
+    const sg = nm === "L" ? 1 : -1;
+    if (sp.cam) {
+      const sh = [shP[0] + sg * 15, shP[1] - 3];
+      const sw = (a - 14) / 34;
+      const el = [sh[0] + sg * 11, sh[1] - 22 + 9 * sw], ha = [el[0] - sg * 5, el[1] + 18 + 5 * sw];
+      ln(sh, el, 6, ink, al);
+      ln(el, ha, 6, ink, al);
+      return;
+    }
+    const sh = [shP[0], shP[1] - 3];
+    const el = [sh[0] + Math.sin(a * R) * 26, sh[1] - Math.cos(a * R) * 26];
+    const ph = a + (sp.arms === "out" ? 40 : 95);
+    const ha = [el[0] + Math.sin(ph * R) * 24, el[1] - Math.cos(ph * R) * 24];
+    ln(sh, el, 6, ink, al);
+    ln(el, ha, 6, ink, al);
+  };
+  if (sp.cam) {
+    drawLeg(legs[0], 1);
+    drawLeg(legs[1], 1);
+    ln(hipP, shP, 11, ink, 1);
+    ln([hs - 9, hh], [hs + 9, hh], 8, ink, 1);
+    ln([hs - 15, shP[1] - 3], [hs + 15, shP[1] - 3], 8, ink, 1);
+    drawArm("L", 1);
+    drawArm("R", 1);
+  } else {
+    drawArm("L", 0.45);
+    drawLeg(legs[0], 0.5);
+    ln(hipP, shP, 9, ink, 1);
+    drawLeg(legs[1], 1);
+    drawArm("R", 1);
+  }
+  c.beginPath();
+  c.arc(bx(hdP), by(hdP), 10 * SC, 0, Math.PI * 2);
+  c.fillStyle = ink;
+  c.fill();
+  for (const F of st.feet)
+    if (F.j === st.s && !F.moving) {
+      const a = 1 - 0.55 * Math.min(1, (st.fr - 0.72) / 0.28);
+      const gx = X(F.y, F.x), gy = Y(0, F.x);
+      for (let k = 1;k <= 3; k++) {
+        c.globalAlpha = a * (k === 1 ? 0.95 : k === 2 ? 0.5 : 0.25);
+        c.strokeStyle = k === 1 ? "#FFE066" : LCOL[F.f];
+        c.lineWidth = 3;
+        c.beginPath();
+        c.ellipse(gx + 4, gy, (9 + 5 * k) * SC, (3 + 1.6 * k) * SC, 0, 0, Math.PI * 2);
+        c.stroke();
+      }
+      c.globalAlpha = 1;
+    }
+  if (main) {
+    legend();
+    txt("Light on the balls of the feet, slight forward lean, quick crisp touches", W / 2, H - 12, 11, sec, "center");
+    txt(sp.cam ? "Facing sideways, travelling along the ladder" : "Travelling forward along the ladder", W - 12, 16, 11, sec, "right");
+  }
+}
+const YT = { rollFoot: { u: "https://www.youtube.com/watch?v=hfYw8VUNMIE", t: "Foot Rolling with Lacrosse Ball | B3 Physical Therapy", c: "Cara Giusti, PT, DPT" }, hip9090: { u: "https://www.youtube.com/watch?v=f_7qIPxw6nE", t: "How To Do 90 90 Hip Rotations", c: "PureGym" }, kneePull: { u: "https://www.youtube.com/watch?v=ORy3oFGFCLw", t: "Single knee to chest", c: "Virginia Mason Franciscan Health" }, hamRope: { u: "https://www.youtube.com/watch?v=Il1L75v6gq0", t: "Hamstring Stretch with a Strap, Supine - Ask Doctor Jo", c: "AskDoctorJo" }, sideRope: { u: "https://www.youtube.com/watch?v=BO_z6cSOJvA", t: "Supine Hip Adductor Stretch with Strap", c: "Body Better Physical Therapy" }, actBridge: { u: "https://www.youtube.com/watch?v=PhTDzR0TpZs", t: "How to Do a Glute Bridge Exercise: A Guide from Physical Therapists", c: "Hinge Health" }, bandKick: { u: "https://www.youtube.com/watch?v=pdP0uJXvc44", t: "Standing Banded Kickback", c: "OPEX Fitness" }, bandClam: { u: "https://www.youtube.com/watch?v=hQPVz7uU4pU", t: "Standing Clam", c: "Evolution Physical Therapy & Fitness", m: "close" }, monster: { u: "https://www.youtube.com/watch?v=O_GEUdxQETA", t: "Monster Walks - Strengthening the gluteus medius", c: "KOH Physical Therapy Lab®" }, bridge10: { u: "https://www.youtube.com/watch?v=csP-pJqygag", t: "Bridge Holds | B3 Physical Therapy", c: "Cara Giusti, PT, DPT" }, sitRot: { u: "https://www.youtube.com/watch?v=UVYTjforoVQ", t: "Seated Hip Circles", c: "Savage Strength Fitness", m: "close" }, squat5: { u: "https://www.youtube.com/watch?v=P-yaD24bUE8", t: "Bodyweight Squat Tutorial - Proper Form and Technique", c: "Runna" }, gluteEngage: { u: "https://www.youtube.com/watch?v=IvQZx10pCVI", t: "Standing Glute Squeezes", c: "Core Exercise Solutions" }, toeWalk: { u: "https://www.youtube.com/watch?v=c_I-ui3PCrc", t: "Toe Walks Tutorial - Proper Form and Technique", c: "Runna" }, heelWalk: { u: "https://www.youtube.com/watch?v=TMHQy60monc", t: "Heel Walks | Strengthen Your Shins & Improve Ankle Stability", c: "Alex McBrairty | Psych-Based Fitness & Friendship" }, quadPull: { u: "https://www.youtube.com/watch?v=yGN2Z6XkWNQ", t: "Dynamic Warmup Exercises | How to perform a Quad Stretch", c: "Twin Cities Orthopedics" }, kneeHug: { u: "https://www.youtube.com/watch?v=aLBh51a8p30", t: "Active Dynamic Warm Up - Knee Hug Walk", c: "BPC Performance Coaching" }, crossGrab: { u: "https://www.youtube.com/watch?v=rmON2XiL9hY", t: "Standing Figure 4 Stretch", c: "Devon Hoffman", m: "close" }, lungeTwist: { u: "https://www.youtube.com/watch?v=3hQEQIWgF9E", t: "Lunge and Twist - Dynamic Warm-Up for Runners", c: "Therapeutic Associates Physical Therapy" }, backLunge: { u: "https://www.youtube.com/watch?v=Ry-wqegeKlE", t: "How To Perform The Reverse Lunge", c: "Dr. Carl Baird" }, scoops: { u: "https://www.youtube.com/watch?v=xFtHgFAOT7o", t: "Walking scoops : Dynamic Hamstring Stretch  | Waukesha’s Best Physical Therapy | Resilience RX", c: "Resilience RX" }, straightKick: { u: "https://www.youtube.com/watch?v=qqFmCZhirMk", t: "Warm Up: Straight Leg Kicks", c: "Relentless Athletics" }, buttKick: { u: "https://www.youtube.com/watch?v=Jw90UbrDUs4", t: "Track Drills - Butt Kicks", c: "TrackNerds" }, aSkip: { u: "https://www.youtube.com/watch?v=qwcDGGB392g", t: "How to Improve Your Running Technique in 60 Seconds | A-Skip Tutorial", c: "Matthew Alty" }, sideShuffle: { u: "https://www.youtube.com/watch?v=7YX7Z8L8caE", t: "Side Shuffles with Arm Swings", c: "Dr. Christy Lee" }, carioca: { u: "https://www.youtube.com/watch?v=GbYCUTFnz4A", t: "How to Perform the Carioca Running Drill", c: "Jason Curtis" }, bSkip: { u: "https://www.youtube.com/watch?v=Zy97yNE7WEE", t: "B Skip Running Form Drill Demonstration", c: "StrengthRunning" }, aSkipBack: { u: "https://www.youtube.com/watch?v=EMYB8iV1Ics", t: "sprint drills....Reverse A skip 2", c: "Ozari Williams" }, legSwing: { u: "https://www.youtube.com/watch?v=naW8u72lOzI", t: "3. Leg Swings - Active Warm-Up - Fully Fit by Runner's World", c: "3v" }, lunges: { u: "https://www.youtube.com/watch?v=Pbmj6xPo-Hw", t: "Walking Lunges Exercise Tutorial | Build Legendary Legs & Cardio", c: "Buff Dudes Workouts" }, sideLunge: { u: "https://www.youtube.com/watch?v=MvpBUsQrt_4", t: "Lateral Lunges", c: "MGHOrthopaedics" }, sideSkip: { u: "https://www.youtube.com/watch?v=vABC98Hqps0", t: "Lateral Skip", c: "Kinetic | Sports Physical Therapy | Delafield, WI" }, highKneeWalk: { u: "https://www.youtube.com/watch?v=zDMUQ63YdbE", t: "Exercise Tutorial: High Knee Walk", c: "Travis Tarrant" }, bounding: { u: "https://www.youtube.com/watch?v=fPcGgGDz6_8", t: "Bounding (Running Drill)", c: "The Barefoot Sprinter" }, straightLeg: { u: "https://www.youtube.com/watch?v=pWphIaaaM5E", t: "Straight Leg Run", c: "Trackwired" }, straightPop: { u: "https://www.youtube.com/watch?v=jr7w6jPzWg0", t: "Sprint Mechanics – Straight Leg Pops", c: "UNCAPD Sports Performance Academy" }, slHopFB: { u: "https://www.youtube.com/watch?v=2ridGndVWbQ", t: "Single Leg Front To Back Pogo Hops", c: "SHIFT Movement Science and Gymnastics Education" }, slHopSS: { u: "https://www.youtube.com/watch?v=VFJSYVDU3gs", t: "Side to Side Hops single leg plyometric", c: "Spire Injury Clinic" }, slHopDiag: { u: "https://www.youtube.com/watch?v=DYmkqxGcz94", t: "Single Leg Plyometric Diagonal hops", c: "SB Performance Coaching" }, skipsHeight: { u: "https://www.youtube.com/watch?v=XcCwk98RFxM", t: "Run Drills: Skip for Height to improve cadence, speed, strength.", c: "Born To Run Coach Eric Orton" }, figureSkaters: { u: "https://www.youtube.com/watch?v=Xz27DudBfSs", t: "Lateral Skater Jumps", c: "The Active Life", m: "close" }, squatJumps: { u: "https://www.youtube.com/watch?v=h5TmdMMtIT4", t: "HOW TO JUMP SQUAT #shorts", c: "Justina Ercole", m: "close" }, hurdleHops: { u: "https://www.youtube.com/watch?v=YfzVNbJh8yY", t: "High Hurdle Hops | Plyometric | Strength and Conditioning Exercises", c: "Rehab My Patient" }, lHold: { u: "https://www.youtube.com/watch?v=49H-fcrnvQk", t: "Supine Hamstring Stretch", c: "OrthoIndy", m: "close" }, lLift: { u: "https://www.youtube.com/watch?v=u3HIuHCfaCc", t: "How to Do a Supine Active Straight Leg Raise | Medbridge", c: "Medbridge", m: "close" }, ironCross: { u: "https://www.youtube.com/watch?v=5-BuRpLixls", t: "How To Do The IRON CROSS STRETCH | Exercise Demonstration Video and Guide", c: "Live Lean TV Daily Exercises" }, rollOver: { u: "https://www.youtube.com/watch?v=gzrwD5BcHpg", t: "How to Do the Rollover | Pilates Workout", c: "Howcast", m: "close" }, sideRaise: { u: "https://www.youtube.com/watch?v=2M1c4en1ArU", t: "Side-Lying Straight Leg Raise- Beacon PT Exercises", c: "BeaconOrtho" }, sideRaiseIn: { u: "https://www.youtube.com/watch?v=577VYODcFG0", t: "bench side lying leg raise (toes down)", c: "Alicia Connors", m: "close" }, sideRaiseOut: { u: "https://www.youtube.com/results?search_query=side+lying+leg+raise+toes+pointed+up+foot+turned+out+hip+abduction+exercise", t: "Search YouTube for side-lying leg raise (toes up / foot turned out)", c: "YouTube Search", s: 1 }, clams: { u: "https://www.youtube.com/watch?v=gFyIjunfbbg", t: "How to Do the Clamshell Exercise", c: "Hinge Health" }, revClams: { u: "https://www.youtube.com/watch?v=QJQgnb-kOg4", t: "Reverse Clamshell Exercise", c: "Anti-Fragile Physical Therapy" }, a4Straight: { u: "https://www.youtube.com/watch?v=7stCvWiq6Bk", t: "Quadruped Straight Leg Kick Back", c: "Jacobs Fitness" }, a4Hinged: { u: "https://www.youtube.com/watch?v=fafeI6UlC5k", t: "Quadruped Bent Knee Hip Extension", c: "Bullett Performance Training" }, a4Hydrant: { u: "https://www.youtube.com/watch?v=IRkRgk2Gc1E", t: "How to Do a Fire Hydrant Exercise: A Guide from Physical Therapists", c: "Hinge Health" }, a4CircFront: { u: "https://www.youtube.com/watch?v=f-GRxDrMC4Y", t: "Hip Mobility Drills: Fire Hydrant Circles with Joe DeFranco", c: "FourHourBody" }, a4CircBack: { u: "https://www.youtube.com/watch?v=ojVtZjZBo90", t: "Quadruped Hip Series - fire hydrants, hip circles CW and CCW and donkey kicks", c: "Marquette Physical Therapy", m: "close" }, a4Donkey: { u: "https://www.youtube.com/watch?v=0eIRm840mBQ", t: "How to Do Donkey Kicks: A Guide from Physical Therapists", c: "Hinge Health" }, h2Front: { u: "https://www.youtube.com/watch?v=A4f-th_YW2U", t: "Beginner Hurdle Mobility Routine", c: "High Jump Help", m: "close" }, hSingle: { u: "https://www.youtube.com/watch?v=1g0g8y3OeKw", t: "Hurdle Mobility Routine for Speed Athletes and Sprinters", c: "Fast University", m: "close" }, h2Back: { u: "https://www.youtube.com/watch?v=0YGTda_ERbo", t: "Hurdle Mobility | Chari Hawkins", c: "Chari Hawkins", m: "close" }, hPenguins: { u: "https://www.youtube.com/watch?v=S9EjqHuHfbw", t: "How to: HURDLE DRILLS for Runners- (mobility, coordination, and strength)", c: "Chari Hawkins", m: "close" }, hSideSkips: { u: "https://www.youtube.com/watch?v=QK66-2aoGVo", t: "Hurdle Mobility - Lateral Step Overs", c: "P1 Athlete", m: "close" }, overUnders: { u: "https://www.youtube.com/watch?v=B-pBhQ7bxdM", t: "Over Under Hurdles", c: "SPARC Athens" }, toeVars: { u: "https://www.youtube.com/watch?v=f1Jt0xVqvtI", t: "Toe and Heel Walking", c: "BSR Physical Therapy", m: "close" }, calfRaise: { u: "https://www.youtube.com/watch?v=nnPGrBLNlaw", t: "Calf Raises", c: "MGHOrthopaedics" }, calfDown: { u: "https://www.youtube.com/watch?v=ffr_4IuPK0o", t: "Eccentric Calf Raises", c: "Align Pain & Performance" }, hipHike: { u: "https://www.youtube.com/watch?v=yYM5uW3RXjI", t: "How to Do Hip Hiking on Step Exercise | 30 Seconds | MedBridge", c: "Medbridge" }, calfStretch: { u: "https://www.youtube.com/watch?v=_QWfhbIioy8", t: "Calf Stretch - Against Wall", c: "Walk On Podiatry" }, ldSingle: { u: "https://www.youtube.com/watch?v=dYMY0vaATTM", t: "Agility Ladder Drill - 1 Foot Each Box", c: "BPC Performance Coaching" }, ldTwo: { u: "https://www.youtube.com/watch?v=xsYa-E8pkUw", t: "Agility Ladder Drill - 2 Feet Each Box", c: "BPC Performance Coaching" }, ickey: { u: "https://www.youtube.com/watch?v=9PDkdZD2eWA", t: "How To Do The AGILITY LADDER FORWARD ICKEY SHUFFLE | Exercise Demonstration Video and Guide", c: "Live Lean TV Daily Exercises" }, inOutHops: { u: "https://www.youtube.com/watch?v=fW1WjxyYLyk", t: "Agility Ladder: Two Feet Hops Inside & Out - (GetFitivity.com)", c: "Guy Pistone" }, hipTwist: { u: "https://www.youtube.com/watch?v=3OUHrV6gPeI", t: "Hip Twist. Ladder Agility Drill", c: "Raphattack Training" }, ldSideways: { u: "https://www.youtube.com/watch?v=-3kmbF30YYE", t: "How To Do An AGILITY LADDER LATERAL SHUFFLE DRILL | Exercise Demonstration Video and Guide", c: "Live Lean TV Daily Exercises" }, ldInOuts: { u: "https://www.youtube.com/watch?v=SybJ4cCnR64", t: "How to do an In-In-Out-Out (Ladder Drill)", c: "National Academy of Sports Medicine (NASM)" }, ickeySide: { u: "https://www.youtube.com/watch?v=rlmpraE5LBU", t: "Agility- Lateral Ladder Drills- Icky Shuffle Lateral", c: "McMaster Performance" }, bridgeHold: { u: "https://www.youtube.com/watch?v=uu3v48-bxKo", t: "Body Weight Glute Bridge Hold", c: "Adrian Wellman | PriorityMe" }, popUps: { u: "https://www.youtube.com/watch?v=WxhkCNOUfd8", t: "Glute Bridge Pulse - Glutes Exercise", c: "Pollyanna Hale - The Fit Mum Formula" }, slStraighten: { u: "https://www.youtube.com/watch?v=zuX4HopHHp8", t: "Glute Bridge Leg Extension", c: "Momentum Physical Therapy and Performance Training" }, marching: { u: "https://www.youtube.com/watch?v=dVjj5RMCg4Y", t: "Glute Bridge March", c: "IPA Physio" }, slPopUps: { u: "https://www.youtube.com/watch?v=fUOB9VcyvYo", t: "How to Do a Single-Leg Bridge: A Guide from Physical Therapists", c: "Hinge Health" }, slSide: { u: "https://www.youtube.com/watch?v=VxLQfus25XE", t: "Single Leg Glute Bridge With Abduction: How To Do It (Glute Exercise)", c: "Kristian Leach" }, frontPlank: { u: "https://www.youtube.com/watch?v=6LqqeBtFn9M", t: "How to do the perfect PLANK: technique and common mistakes", c: "Get Exercise Confident" }, sidePlank: { u: "https://www.youtube.com/watch?v=N_s9em1xTqU", t: "Core Exercise: Side Plank", c: "Children's Hospital Colorado" }, sidePlank2: { u: "https://www.youtube.com/watch?v=XeN4pEZZJNI", t: "How To Do A Side Plank | The Right Way | Well+Good", c: "Well+Good" }, backPlank: { u: "https://www.youtube.com/watch?v=PgezBeNqke0", t: "How to Do a Reverse Plank: A Guide from Physical Therapists", c: "Hinge Health" }, fullPlank: { u: "https://www.youtube.com/watch?v=17ydV85ihp8", t: "How to Do a Straight-Arm Plank | Health", c: "Health" }, forearmToFull: { u: "https://www.youtube.com/watch?v=L4oFJRDAU4Q", t: "Up and Down Plank", c: "oxygenmagazine" }, walkingPlank: { u: "https://www.youtube.com/watch?v=YlbcX8jxZR0", t: "How to do a Walking Plank | Kelly Brown", c: "Kelly Brown" }, shoulderTaps: { u: "https://www.youtube.com/watch?v=gKA5LBy7WAI", t: "How To Properly Do a Plank with Shoulder Taps - Strength Exercises - Wellen", c: "Wellen" }, crunches: { u: "https://www.youtube.com/watch?v=MKmrqcoCZ-M", t: "How to Do a Stomach Crunch Properly | Gym Workout", c: "Howcast" }, penguins: { u: "https://www.youtube.com/watch?v=icEp4xTmj7Q", t: "How To- PENGUIN CRUNCH", c: "Synaptyx Health and Performance Systems" }, lemonSqueezers: { u: "https://www.youtube.com/watch?v=1OYOyE_QbU0", t: "Lemon Squeezer Exercise", c: "Frequency Fitness" }, bicycles: { u: "https://www.youtube.com/watch?v=eqg47ZuGZXQ", t: "Strengthening the core: Bicycle Crunch", c: "UCLA Health" }, vUp: { u: "https://www.youtube.com/watch?v=iP2fjvG0g3w", t: "Exercise Tutorial - V-Up", c: "XHIT Daily" }, elbowKnee: { u: "https://www.youtube.com/watch?v=lEW6v1A_B5Y", t: "How To Do An ELBOW TO OPPOSITE KNEE CRUNCH | Exercise Demonstration Video and Guide", c: "Live Lean TV Daily Exercises" }, birdDog: { u: "https://www.youtube.com/watch?v=xEDnlOxeJH4", t: "How to Do the Bird Dog Exercise: A Guide from Physical Therapists", c: "Hinge Health" }, flutterKicks: { u: "https://www.youtube.com/watch?v=ANVdMDaYRts", t: "How To: Flutter Kicks", c: "ScottHermanFitness" }, deadBug: { u: "https://www.youtube.com/watch?v=GbSC02oU3To", t: "How to Do a Dead Bug: A Guide from Physical Therapists", c: "Hinge Health" }, russianTwists: { u: "https://www.youtube.com/watch?v=IJDOoVyVjhc", t: "Russian Twist Tutorial - Proper Form and Technique", c: "Runna" }, sixInches: { u: "https://www.youtube.com/watch?v=O2QZvjejgME", t: "6 Inch Leg Hold", c: "Morton Strong" }, squat: { u: "https://www.youtube.com/watch?v=aOzrA4FgnM0", t: "How to do the BARBELL BACK SQUAT! | 2 Minute Tutorial", c: "Max Euceda" }, shoulderPress: { u: "https://www.youtube.com/watch?v=KP1sYz2VICk", t: "How to do the BARBELL OVERHEAD 'MILITARY' PRESS! | 2 Minute Tutorial", c: "Max Euceda" }, bulgarian: { u: "https://www.youtube.com/watch?v=SkNsa3eBwLA", t: "How to do the BULGARIAN SPLIT SQUAT! | 2 Minute Tutorial", c: "Max Euceda" }, bentRow: { u: "https://www.youtube.com/watch?v=FWJR5Ve8bnQ", t: "How to do the BENT-OVER BARBELL ROW! | 2 Minute Tutorial", c: "Max Euceda" }, pushUps: { u: "https://www.youtube.com/watch?v=WDIpL0pjun0", t: "How to do a Push-Up | Proper Form & Technique | NASM", c: "National Academy of Sports Medicine (NASM)" }, pullUps: { u: "https://www.youtube.com/watch?v=eGo4IYlbE5g", t: "The Perfect Pull Up  - Do it right!", c: "Calisthenicmovement" }, boxJumps: { u: "https://www.youtube.com/watch?v=G-bxQY57mKc", t: "Box Jump Tutorial - Proper Form and Technique", c: "Runna" }, jumpShrug: { u: "https://www.youtube.com/watch?v=knRFzyDF3do", t: "Barbell Jump Shrugs", c: "Performance First - Jeff Nichols " }, inclineDB: { u: "https://www.youtube.com/watch?v=IP4oeKh1Sd4", t: "How to do the INCLINE DUMBBELL BENCH PRESS! | 2 Minute Tutorial", c: "Max Euceda" }, jumpSquat: { u: "https://www.youtube.com/watch?v=h5TmdMMtIT4", t: "HOW TO JUMP SQUAT #shorts", c: "Justina Ercole", v: [{ k: "bodyweight", u: "https://www.youtube.com/watch?v=h5TmdMMtIT4", t: "HOW TO JUMP SQUAT #shorts", c: "Justina Ercole" }, { k: "dumbbells", u: "https://www.youtube.com/watch?v=XOTO2qWRy9U", t: "Dumbbell Jump Squat | Exercise Guide", c: "Bodybuilding.com" }, { k: "barbell", u: "https://www.youtube.com/watch?v=z7GAKBpGzws", t: "Jump Squats (Barbell) - Tutorial", c: "The Strength Institute" }] }, dbFlys: { u: "https://www.youtube.com/watch?v=Nhvz9EzdJ4U", t: "How To Do A Dumbbell Chest Fly", c: "PureGym" }, sideStepUp: { u: "https://www.youtube.com/watch?v=z6WChpJB08Q", t: "How To Do A DUMBBELL LATERAL STEP UP | Exercise Demonstration Video and Guide", c: "Live Lean TV Daily Exercises" }, lyingTricep: { u: "https://www.youtube.com/watch?v=ernSa92jYKc", t: "Dumbbell Lying Triceps Extension", c: "FITTR", m: "close" }, trapDL: { u: "https://www.youtube.com/watch?v=EsqwERaSTMI", t: "How To Trap Bar Deadlift *Build Strength And Size* | Form Check | Men's Health Muscle", c: "Men’s Health Muscle" }, runnersArms: { u: "https://www.youtube.com/watch?v=ov61JNCJiXU", t: "How to Do Running Arms with Dumbbells **Lost Training Files", c: "TRACK HEADZ TV" }, slRDL: { u: "https://www.youtube.com/watch?v=lI8-igvsnVQ", t: "Dumbbell Single Leg RDL", c: "The Active Life" }, pushPress: { u: "https://www.youtube.com/watch?v=Hqxjk5Z35SM", t: "Push Press Tutorial - Proper Form and Technique", c: "Runna" }, hangClean: { u: "https://www.youtube.com/watch?v=0aP3tgKZcHQ", t: "The Hang Power Clean", c: "CrossFit" }, saDBRow: { u: "https://www.youtube.com/watch?v=dFzUjzfih7k", t: "How to do the SINGLE ARM DUMBBELL ROW! | 2 Minute Tutorial", c: "Max Euceda" } };
+const YT_VAR = { bw: "bodyweight", db: "dumbbells", bb: "barbell" };
+const YT_VAR_NAME = { bw: "Bodyweight", db: "Dumbbells", bb: "Barbell on back" };
 
 </script>
 <script>
@@ -1556,7 +1970,7 @@ const todayDay = () => {
     var s = curSeg(); if (s.ids[Math.min(state.idx, s.ids.length - 1)] !== "jumpSquat") { box.style.display = "none"; return; }
     box.style.display = "";
     box.appendChild(el("span", "muted", "Variation "));
-    [["bw", "Bodyweight"], ["db", "Dumbbells"], ["bb", "Barbell on back"]].forEach(function (p) { var b = el("button", "btn" + (state.variant === p[0] ? " on" : ""), p[1]); b.onclick = function () { state.variant = p[0]; VARIANT = p[0]; state.t = 0; buildVariants(); buildStills(); }; box.appendChild(b); });
+    [["bw", "Bodyweight"], ["db", "Dumbbells"], ["bb", "Barbell on back"]].forEach(function (p) { var b = el("button", "btn" + (state.variant === p[0] ? " on" : ""), p[1]); b.onclick = function () { state.variant = p[0]; VARIANT = p[0]; state.t = 0; buildVariants(); buildStills(); buildVideo(); }; box.appendChild(b); });
   }
   function buildViews() {
     var box = $("views"); box.innerHTML = "";
@@ -1566,7 +1980,7 @@ const todayDay = () => {
   }
   function buildCanvases() {
     var box = $("canvases"); box.innerHTML = ""; mainCanvases = {};
-    [["side", "Side View"], ["front", "Front View"]].forEach(function (p) {
+    [["side", "Side View"], ["front", LAD[curEx().m] ? "Ladder Footwork (Top-Down)" : "Front View"]].forEach(function (p) {
       if (state.view !== "both" && state.view !== p[0]) return;
       var w = el("div", "v"); var l = el("b", "", p[1]); var c = document.createElement("canvas"); w.appendChild(l); w.appendChild(c); box.appendChild(w); mainCanvases[p[0]] = c;
     });
@@ -1576,7 +1990,7 @@ const todayDay = () => {
   function buildStills() {
     var e = curEx(); VARIANT = state.variant; sts = stills(e); var box = $("stills"); box.innerHTML = ""; stillList = [];
     var prim = primary(e);
-    $("stillsTitle").textContent = "Keyframe stills" + (sts.some(function (x) { return x.view; }) ? "" : " · " + (prim === "front" ? "Front View" : "Side View"));
+    $("stillsTitle").textContent = "Keyframe stills" + (LAD[e.m] ? " · Ladder Footwork (Top-Down), beats 1 to 4" : sts.some(function (x) { return x.view; }) ? "" : " · " + (prim === "front" ? "Front View" : "Side View"));
     sts.forEach(function (x, i) {
       var b = el("button", "still"); var c = document.createElement("canvas"); b.appendChild(c);
       var l = el("div", "l"); var s1 = el("strong", "", String(i + 1)); l.appendChild(s1); l.appendChild(el("span", "", x.label)); b.appendChild(l);
@@ -1590,6 +2004,16 @@ const todayDay = () => {
     VARIANT = state.variant;
     stillList.forEach(function (o) { var v = o.s.view || prim; render(o.cv, v, e, o.s.p, centerFor(e, v), th, GS); });
   }
+  function buildVideo() {
+    var box = $("video"); box.innerHTML = ""; var id = curSeg().ids[Math.min(state.idx, curSeg().ids.length - 1)]; var r = YT[id]; if (!r) return;
+    var u = r, vn = "";
+    if (r.v) { var f = r.v.filter(function (x) { return x.k === YT_VAR[state.variant]; })[0]; if (f) { u = f; vn = YT_VAR_NAME[state.variant]; } }
+    box.appendChild(el("h3", "", "Additional Resource · Video Example"));
+    if (vn) box.appendChild(el("div", "muted", "Showing the " + vn + " variation"));
+    var a = el("a", "go", (r.s ? "Search YouTube Examples" : "Watch Video Example on YouTube") + " ↗"); a.href = u.u; a.target = "_blank"; a.rel = "noopener noreferrer"; box.appendChild(a);
+    box.appendChild(el("div", "muted", u.t + " · " + u.c));
+    if (r.m === "close") box.appendChild(el("div", "muted", "Related variation"));
+  }
   function buildInfo() {
     var s = curSeg(); var e = curEx(); var i = Math.min(state.idx, s.ids.length - 1);
     var dose = e.d || s.dd || s.dose;
@@ -1601,7 +2025,7 @@ const todayDay = () => {
     [["Highlighted zone", ZL[e.z]], ["Muscles and purpose", e.t], ["Dose", dose], ["Appears in", apps]].forEach(function (p) { dl.appendChild(el("dt", "", p[0])); dl.appendChild(el("dd", "", p[1])); });
     var ol = $("cues"); ol.innerHTML = ""; e.c.forEach(function (c) { ol.appendChild(el("li", "", c)); });
     var tb = $("mist"); tb.innerHTML = ""; e.x.forEach(function (m) { var tr = el("tr"); tr.appendChild(el("td", "", m[0])); tr.appendChild(el("td", "", m[1])); tb.appendChild(tr); });
-    cxs = { side: centerFor(e, "side"), front: centerFor(e, "front") };
+    cxs = { side: centerFor(e, "side"), front: centerFor(e, "front") }; buildVideo();
   }
   function jump(sid, n) { state.seg = sid; state.idx = n; refresh(); setTimeout(function () { $("segTitle").scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); }
   function buildDays() {
@@ -1633,13 +2057,14 @@ const todayDay = () => {
   function loop(now) {
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
     var e = curEx(); var mo = M[e.m] || M.stand;
-    if (state.playing) state.t += dt * state.speed / (mo.dur || 1.6);
+    if (state.playing) state.t += dt * state.speed / (LAD[e.m] ? LAD[e.m].dur : (mo.dur || 1.6));
     var th = theme(); VARIANT = state.variant;
     if (mainCanvases.side) render(mainCanvases.side, "side", e, state.t, cxs.side, th, GM);
     if (mainCanvases.front) render(mainCanvases.front, "front", e, state.t, cxs.front, th, GM);
     VARIANT = state.variant; var lab = (typeof rigLabel === "function" && rigLabel(e.m, state.t)) || pose(mo, state.t).label; if (lab !== state.label) { state.label = lab; $("phase").textContent = lab; }
     var fr = ((state.t % 1) + 1) % 1, best = 0, bd = 9;
     sts.forEach(function (x, i) { var d = Math.abs(x.p - fr); var dd = Math.min(d, 1 - d); if (dd < bd - 1e-6) { bd = dd; best = i; } });
+    var ls = ladStill(e.m, state.t); if (ls !== undefined) best = ls;
     if (best !== state.active || stillList.some(function (o, i) { return o.btn.classList.contains("on") !== (i === best); })) { state.active = best; stillList.forEach(function (o, i) { o.btn.classList.toggle("on", i === best); }); }
     requestAnimationFrame(loop);
   }
