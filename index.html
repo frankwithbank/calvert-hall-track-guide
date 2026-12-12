@@ -27,7 +27,14 @@ button,select,input{font:inherit;color:inherit}
 .row{display:flex;flex-wrap:wrap;gap:14px}
 .row>label{flex:1 1 280px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--text2)}
 select,input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--bdef);border-radius:10px;background:var(--sub);font-size:16px}
-.results{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.results{display:flex;flex-direction:column;gap:2px;margin-top:8px;max-height:320px;overflow:auto}
+.seghead{font-size:14px;font-weight:600;margin:16px 0 6px}
+.seggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.segbtn{display:block;width:100%;text-align:left;border:1px solid var(--bdef);background:transparent;border-radius:10px;padding:8px 10px;cursor:pointer;font-size:15px}
+.segbtn:hover{background:var(--fill)}
+.segbtn.on{background:var(--fill);border-color:var(--bstrong);font-weight:600}
+.segbtn .n{color:var(--text3);margin-right:8px}
+.segbtn .d{display:block;margin-left:22px;font-size:13px;color:var(--text2);font-weight:400}
 .item{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:8px;padding:8px 10px;cursor:pointer;font-size:16px}
 .item:hover{background:var(--fill)}
 .item.on{background:var(--fill);font-weight:600}
@@ -68,13 +75,12 @@ dt{color:var(--text2)}dd{margin:0}
     </div>
     <button class="btn" id="themeBtn" title="Switch light / dark">Theme: Auto</button>
   </div>
-  <h2>Find a drill</h2>
-  <div class="seg" id="days"></div>
-  <div class="row" style="margin-top:12px">
-    <label>Segment<select id="segSel"></select></label>
-    <label>Search exercises or muscles<input type="search" id="q" placeholder="e.g. hamstrings, A skips, plank" autocomplete="off"></label>
+  <div class="row" style="margin-top:22px">
+    <label>Search<input type="search" id="q" placeholder="Search any drill, lift, or muscle..." autocomplete="off"></label>
   </div>
   <div class="results" id="results"></div>
+  <div class="seghead">Segments, in Coach Baker's order</div>
+  <div class="seggrid" id="segGrid"></div>
 
   <h2 id="segTitle"></h2>
   <div class="muted" id="segCap"></div>
@@ -146,8 +152,8 @@ const M = {
   toeVars: { alt: true, mv: 0.7, dur: 2.4, k: [["Toes (straight, in, out)", [2, 20, 8, -20, 20, 0, 35]], ["Roll through", [2, -12, 8, 20, 20, 0, 90]], ["Heels (straight, in, out)", [0, 20, 2, -20, 20, 0, 125]], ["Roll through", [2, -12, 8, 20, 20, 0, 90]]] },
   quadPull: { alt: true, mv: 0.6, dur: 2.6, k: [["Pull heel to glute", [3, -5, 160, -30, 10, 0, 40]], ["Step through", [3, 20, 10, 15, 20, 0, 90]]] },
   kneeHug: { alt: true, mv: 0.6, dur: 2.6, k: [["Hug knee to chest", [0, 120, 130, 55, 120, 0, 60]], ["Step down", [0, -8, 5, 10, 20, 0, 90]]] },
-  crossGrab: { alt: true, mv: 0.6, dur: 2.6, k: [["Lift and cradle the leg", [0, 100, 118, 40, 105, 0, 70]], ["Step down", [0, -8, 5, 10, 20, 0, 90]]] },
-  lungeTwist: { k: [["Long step forward", [0, 40, 25, -15, 10, 90, 90, 90, 90]], ["Drop and twist over front knee", [0, 85, 90, -15, 100, 60, 100, 125, 100]], ["Unwind and rise", [0, 20, 10, -5, 10, 90, 90, 90, 90]]], mv: 0.5, dur: 2.8 },
+  crossGrab: { dur: 3.6, k: [["Step tall", [0, 0, 0, 0, 0, 0, 10, 0, 10]], ["Lift and externally rotate hip (shin crosses body)", [0, 80, 90, 0, 0, 30, 60, 20, 60]], ["Cradle pull (ankle to opposite hip, knee out)", [0, 95, 100, 0, 0, 40, 70, 30, 70]], ["Step and switch", [0, 20, 10, -10, 5, 0, 10, 0, 10]]] },
+  lungeTwist: { dur: 3.6, k: [["Step forward", [0, 40, 25, -15, 10, 90, 90, 90, 90]], ["Drop into lunge", [0, 85, 90, -15, 100, 90, 90, 90, 90]], ["Twist torso over lead leg", [0, 85, 90, -15, 100, -40, 0, 60, 0]], ["Untwist and step through", [0, 0, 0, 0, 0, 90, 0, 90, 0]]] },
   lunge: { k: [["Long step out", [0, 40, 25, -15, 10, -25, 90, 25, 90]], ["Drop back knee", [0, 85, 90, -15, 100, 30, 90, -30, 90]], ["Drive through front heel", [0, 10, 10, -5, 10, 0, 90, 0, 90]]], mv: 0.5, dur: 2.6 },
   backLunge: { k: [["Step back long", [0, 20, 20, -35, 20, ...HIPS]], ["Lower back knee", [0, 82, 90, -15, 100, ...HIPS]], ["Drive to stand", [0, 0, 2, 0, 2, ...HIPS]]], dur: 2.8 },
   scoops: { alt: true, mv: 0.6, dur: 2.4, k: [["Heel out, toes up", [10, 30, 0, -20, 10, 0, 130]], ["Hinge flat-backed, scoop low", [55, 30, 0, 75, 10, 0, 130]], ["Rise and step", [8, -15, 5, -10, 10, 0, 90]]] },
@@ -586,6 +592,8 @@ function centerFor(e, view) {
   return p.proj ? 0 : centerOf(p.mo, e.p === "step" ? 14 : 0);
 }
 function stills(e) {
+  if (CUSTOM[e.m])
+    return CUSTOM[e.m].side.k.map((k, i) => ({ p: i / CUSTOM[e.m].side.k.length, label: k[0] }));
   const mo = M[e.m] ?? M.stand;
   const n = mo.k.length;
   if (n >= 3)
@@ -605,6 +613,10 @@ function render(cv, view, e, t, cx0, th, g) {
   if (cv.width !== Math.round(W * dpr)) {
     cv.width = Math.round(W * dpr);
     cv.height = Math.round(H * dpr);
+  }
+  if (CUSTOM[e.m]) {
+    drawCustom(cv, view, e, t, th, g);
+    return;
   }
   const c = cv.getContext("2d");
   if (!c)
@@ -874,12 +886,182 @@ function render(cv, view, e, t, cx0, th, g) {
   if (e.p === "bar")
     circ(j.nh, 3, soft);
 }
+const KEYS = ["hip", "sh", "hd", "hn", "hf", "sn", "sf", "nk", "na", "nt", "fk", "fa", "ft", "ne", "nh", "fe", "fh"];
+const CN = { hip: 0, sh: 2, hd: 4, hn: 6, hf: 8, sn: 10, sf: 12, nk: 14, na: 16, nt: 18, fk: 20, fa: 22, ft: 24, ne: 26, nh: 28, fe: 30, fh: 32 };
+const flat = (p) => {
+  const o = [];
+  for (const k of KEYS) {
+    const q = p[k] ?? p.hip;
+    o.push(q[0], q[1]);
+  }
+  return o;
+};
+const unflat = (v) => {
+  const o = {};
+  for (const k of KEYS)
+    o[k] = [v[CN[k]], v[CN[k] + 1]];
+  return o;
+};
+const sideP = (o) => ({ ...o, hn: o.hip, hf: o.hip, sn: o.sh, sf: o.sh });
+const rig = (rs, dur) => ({ k: rs.map((r) => [r.l, [...flat(r.p), r.a ?? 0]]), dur });
+const CG_S = [
+  { l: "Step tall", p: sideP({ hip: [0, 86], sh: [0, 138], hd: [0, 154], nk: [2, 44], na: [0, 2], nt: [13, 0], fk: [-2, 44], fa: [-4, 2], ft: [9, 0], ne: [2, 108], nh: [8, 82], fe: [-3, 108], fh: [-8, 82] }) },
+  { l: "Lift and externally rotate hip (shin crosses body)", p: sideP({ hip: [0, 86], sh: [0, 138], hd: [0, 154], nk: [40, 100], na: [46, 60], nt: [58, 56], fk: [-2, 44], fa: [-3, 2], ft: [10, 0], ne: [12, 110], nh: [36, 104], fe: [8, 110], fh: [30, 70] }) },
+  { l: "Cradle pull (ankle to opposite hip, knee out)", p: sideP({ hip: [0, 86], sh: [0, 138], hd: [0, 154], nk: [42, 106], na: [16, 116], nt: [4, 112], fk: [-2, 44], fa: [-3, 2], ft: [10, 0], ne: [16, 110], nh: [42, 112], fe: [10, 112], fh: [14, 122] }), a: 1 },
+  { l: "Step and switch", p: sideP({ hip: [0, 86], sh: [1, 138], hd: [1, 154], nk: [24, 46], na: [30, 4], nt: [43, 2], fk: [-14, 46], fa: [-22, 4], ft: [-9, 2], ne: [4, 108], nh: [12, 84], fe: [-4, 108], fh: [-10, 84] }) }
+];
+const CG_F = [
+  { l: "", p: { hip: [0, 86], sh: [0, 138], hd: [0, 154], hn: [9, 86], hf: [-9, 86], sn: [17, 138], sf: [-17, 138], nk: [11, 44], na: [12, 2], nt: [18, 0], fk: [-11, 44], fa: [-12, 2], ft: [-18, 0], ne: [21, 108], nh: [23, 82], fe: [-21, 108], fh: [-23, 82] } },
+  { l: "", p: { hip: [0, 86], sh: [0, 138], hd: [0, 154], hn: [9, 86], hf: [-9, 86], sn: [17, 138], sf: [-17, 138], nk: [44, 104], na: [48, 64], nt: [44, 58], fk: [-11, 44], fa: [-12, 2], ft: [-18, 0], ne: [32, 110], nh: [46, 108], fe: [-14, 110], fh: [10, 92] } },
+  { l: "", p: { hip: [0, 86], sh: [0, 138], hd: [0, 154], hn: [9, 86], hf: [-9, 86], sn: [17, 138], sf: [-17, 138], nk: [50, 112], na: [-4, 118], nt: [-16, 114], fk: [-11, 44], fa: [-12, 2], ft: [-18, 0], ne: [34, 112], nh: [52, 118], fe: [-16, 112], fh: [-6, 124] }, a: 1 },
+  { l: "", p: { hip: [0, 86], sh: [0, 138], hd: [0, 154], hn: [9, 86], hf: [-9, 86], sn: [17, 138], sf: [-17, 138], nk: [14, 44], na: [16, 2], nt: [22, 0], fk: [-14, 44], fa: [-16, 2], ft: [-22, 0], ne: [21, 108], nh: [23, 82], fe: [-21, 108], fh: [-23, 82] } }
+];
+const LT_S = [
+  { l: "Step forward", p: sideP({ hip: [0, 84], sh: [1, 136], hd: [2, 152], nk: [26, 48], na: [30, 4], nt: [43, 2], fk: [-22, 48], fa: [-34, 6], ft: [-22, 2], ne: [2, 108], nh: [30, 112], fe: [-2, 108], fh: [26, 114] }) },
+  { l: "Drop into lunge", p: sideP({ hip: [-2, 56], sh: [0, 108], hd: [1, 124], nk: [36, 48], na: [34, 4], nt: [47, 2], fk: [-32, 8], fa: [-62, 8], ft: [-72, 14], ne: [0, 80], nh: [28, 84], fe: [-2, 80], fh: [26, 86] }) },
+  { l: "Twist torso over lead leg", p: sideP({ hip: [-2, 56], sh: [0, 108], hd: [2, 124], nk: [36, 48], na: [34, 4], nt: [47, 2], fk: [-32, 8], fa: [-62, 8], ft: [-72, 14], ne: [-14, 84], nh: [-40, 94], fe: [12, 92], fh: [46, 100], sn: [-7, 106], sf: [7, 110] }), a: 1 },
+  { l: "Untwist and step through", p: sideP({ hip: [2, 86], sh: [3, 138], hd: [4, 154], nk: [4, 44], na: [2, 2], nt: [15, 0], fk: [-4, 44], fa: [-6, 2], ft: [7, 0], ne: [4, 110], nh: [30, 114], fe: [2, 110], fh: [28, 116] }) }
+];
+const LT_F = [
+  { l: "", p: { hip: [0, 84], sh: [0, 136], hd: [0, 152], hn: [9, 84], hf: [-9, 84], sn: [17, 136], sf: [-17, 136], nk: [13, 46], na: [14, 3], nt: [20, 1], fk: [-13, 46], fa: [-14, 3], ft: [-20, 1], ne: [22, 108], nh: [26, 82], fe: [-22, 108], fh: [-26, 82] } },
+  { l: "", p: { hip: [0, 56], sh: [0, 108], hd: [0, 124], hn: [9, 56], hf: [-9, 56], sn: [17, 108], sf: [-17, 108], nk: [18, 50], na: [20, 4], nt: [26, 2], fk: [-16, 12], fa: [-18, 6], ft: [-12, 12], ne: [24, 80], nh: [30, 54], fe: [-24, 80], fh: [-30, 54] } },
+  { l: "", p: { hip: [0, 56], sh: [3, 108], hd: [8, 124], hn: [9, 56], hf: [-9, 56], sn: [12, 105], sf: [-4, 111], nk: [18, 50], na: [20, 4], nt: [26, 2], fk: [-16, 12], fa: [-18, 6], ft: [-12, 12], ne: [22, 86], nh: [44, 70], fe: [4, 84], fh: [40, 66] }, a: 1 },
+  { l: "", p: { hip: [0, 86], sh: [0, 138], hd: [0, 154], hn: [9, 86], hf: [-9, 86], sn: [17, 138], sf: [-17, 138], nk: [12, 44], na: [13, 2], nt: [19, 0], fk: [-12, 44], fa: [-13, 2], ft: [-19, 0], ne: [22, 110], nh: [25, 84], fe: [-22, 110], fh: [-25, 84] } }
+];
+const CUSTOM = {
+  crossGrab: { side: rig(CG_S, 3.6), front: rig(CG_F, 3.6) },
+  lungeTwist: { side: rig(LT_S, 3.6), front: rig(LT_F, 3.6) }
+};
+function lerpC(k, p) {
+  const n = k.length;
+  const x = (p % 1 + 1) % 1 * n;
+  const i = Math.floor(x) % n;
+  const f = x - Math.floor(x);
+  const e = (1 - Math.cos(Math.PI * f)) / 2;
+  const a = k[i][1], b = k[(i + 1) % n][1];
+  const L = KEYS.length * 2;
+  return { v: a.slice(0, L).map((av, j) => av + (b[j] - av) * e), a: a[L] + (b[L] - a[L]) * e };
+}
+function drawCustom(cv, view, e, t, th, g) {
+  const { W, H, GY, SC } = g;
+  const front = view === "front";
+  const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
+  if (cv.width !== Math.round(W * dpr)) {
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+  }
+  const c = cv.getContext("2d");
+  if (!c)
+    return;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.fillStyle = th.bg.subtle;
+  c.fillRect(0, 0, W, H);
+  const rg = CUSTOM[e.m];
+  const { v, a } = lerpC((front ? rg.front : rg.side).k, t);
+  const p = unflat(v);
+  const X = (x) => W / 2 + x * SC;
+  const Y = (y) => GY - y * SC;
+  const ink = th.text.primary, hi = th.dataviz.categorical[0], acc = th.dataviz.categorical[1];
+  const lw = (w) => w * Math.max(0.8, SC);
+  const line = (s, q, w, col) => {
+    c.strokeStyle = col;
+    c.lineWidth = lw(w);
+    c.lineCap = "round";
+    c.beginPath();
+    c.moveTo(X(s[0]), Y(s[1]));
+    c.lineTo(X(q[0]), Y(q[1]));
+    c.stroke();
+  };
+  const circ = (q, r, fill) => {
+    c.beginPath();
+    c.arc(X(q[0]), Y(q[1]), r * SC, 0, Math.PI * 2);
+    c.fillStyle = fill;
+    c.fill();
+  };
+  c.strokeStyle = th.border.strong;
+  c.lineWidth = 2;
+  c.beginPath();
+  c.moveTo(0, GY);
+  c.lineTo(W, GY);
+  c.stroke();
+  const limb = (s, m, q, col) => {
+    line(s, m, 7, col);
+    line(m, q, 7, col);
+  };
+  c.globalAlpha = front ? 1 : 0.35;
+  limb(p.sf, p.fe, p.fh, ink);
+  limb(p.hf, p.fk, p.fa, ink);
+  line(p.fa, p.ft, 5, ink);
+  c.globalAlpha = 1;
+  if (front) {
+    line(p.hn, p.hf, 8, ink);
+    line(p.sn, p.sf, 8, ink);
+  }
+  line(p.hip, p.sh, 9, ink);
+  circ(p.hd, 10, ink);
+  limb(p.hn, p.nk, p.na, ink);
+  line(p.na, p.nt, 5, ink);
+  limb(p.sn, p.ne, p.nh, ink);
+  const pulse = 0.55 + 0.45 * Math.sin(t * Math.PI * 4);
+  c.globalAlpha = pulse;
+  circ(p.hn, 8, hi);
+  if (front)
+    circ(p.hf, 8, hi);
+  c.globalAlpha = 1;
+  if (a > 0.05) {
+    c.globalAlpha = Math.min(1, a * 1.3);
+    c.strokeStyle = acc;
+    c.fillStyle = acc;
+    c.lineWidth = lw(2.5);
+    let cx, cy, rx, ry, a0, a1;
+    if (e.m === "crossGrab" && front) {
+      cx = p.nk[0] + 14;
+      cy = p.nk[1] - 4;
+      rx = 26;
+      ry = 22;
+      a0 = 200;
+      a1 = 330;
+    } else if (e.m === "crossGrab") {
+      cx = p.na[0] + 6;
+      cy = p.na[1] + 4;
+      rx = 22;
+      ry = 18;
+      a0 = 250;
+      a1 = 60;
+    } else if (front) {
+      cx = p.sh[0];
+      cy = p.sh[1] - 12;
+      rx = 32;
+      ry = 10;
+      a0 = 200;
+      a1 = 340;
+    } else {
+      cx = p.sh[0] - 2;
+      cy = p.sh[1] - 6;
+      rx = 30;
+      ry = 10;
+      a0 = front ? 200 : 20;
+      a1 = front ? 340 : 160;
+    }
+    c.beginPath();
+    c.ellipse(X(cx), Y(cy), rx * SC, ry * SC, 0, -a1 * R, -a0 * R, a1 < a0);
+    c.stroke();
+    const ex = X(cx) + rx * SC * Math.cos(-a1 * R), ey = Y(cy) + ry * SC * Math.sin(-a1 * R);
+    const tx = -Math.sin(-a1 * R) * (a1 < a0 ? -1 : 1), ty = Math.cos(-a1 * R) * (a1 < a0 ? -1 : 1);
+    c.beginPath();
+    c.moveTo(ex + tx * 9, ey + ty * 9);
+    c.lineTo(ex - tx * 4 + ty * 5, ey - ty * 4 - tx * 5);
+    c.lineTo(ex - tx * 4 - ty * 5, ey - ty * 4 + tx * 5);
+    c.closePath();
+    c.fill();
+    c.globalAlpha = 1;
+  }
+}
 
 </script>
 <script>
 (function () {
-  var DAYS = ["All", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  var state = { day: "All", seg: "act", idx: 0, view: "both", playing: true, speed: 1, q: "", t: 0, label: "", active: 0 };
+  var state = { seg: "act", idx: 0, view: "both", playing: true, speed: 1, q: "", t: 0, label: "", active: 0 };
   var $ = function (id) { return document.getElementById(id); };
   var root = document.documentElement;
   var themeMode = "auto";
@@ -888,26 +1070,27 @@ function render(cv, view, e, t, cx0, th, g) {
   $("themeBtn").onclick = function () { themeMode = themeMode === "auto" ? "light" : themeMode === "light" ? "dark" : "auto"; try { localStorage.setItem("chd-theme", themeMode); } catch (x) {} applyTheme(); drawStills(); };
   function cv(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
   function theme() { return { bg: { subtle: cv("--sub") }, text: { primary: cv("--text"), secondary: cv("--text2"), tertiary: cv("--text3") }, border: { default: cv("--bdef"), strong: cv("--bstrong") }, fill: { secondary: cv("--fill") }, dataviz: { categorical: [cv("--blue"), cv("--yellow")] } }; }
-  $("sum").textContent = "All " + SEGS.length + " segments and " + UNIQUE + " exercises from Coach Baker's program, in his order. Pick a day or segment, watch the move from the side and the front, then read what it targets, how to do it, and the common mistakes to fix.";
+  $("sum").textContent = "All " + SEGS.length + " segments and " + UNIQUE + " exercises from Coach Baker's program, in his order. Pick a segment or search, watch the move from the side and the front, then read what it targets, how to do it, and the common mistakes to fix.";
   function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; }
-  function segsFor(d) { return SEGS.filter(function (s) { return d === "All" || s.days.indexOf(d) >= 0; }); }
   function curSeg() { return SEGS.filter(function (s) { return s.id === state.seg; })[0] || SEGS[0]; }
   function curEx() { var s = curSeg(); return EX[s.ids[Math.min(state.idx, s.ids.length - 1)]]; }
   var mainCanvases = {}; var stillList = []; var cxs = { side: 0, front: 0 };
-  function buildDays() {
-    var box = $("days"); box.innerHTML = "";
-    DAYS.forEach(function (d) { var b = el("button", "btn" + (state.day === d ? " on" : ""), d + " (" + segsFor(d).length + ")"); b.onclick = function () { state.day = d; var l = segsFor(d); if (!l.some(function (s) { return s.id === state.seg; })) { state.seg = l[0].id; state.idx = 0; } refresh(); }; box.appendChild(b); });
-  }
-  function buildSegSel() {
-    var s = $("segSel"); s.innerHTML = "";
-    segsFor(state.day).forEach(function (g) { var o = el("option", "", (SEGS.indexOf(g) + 1) + ". " + g.name + " · " + g.badge + " · " + g.ids.length + " exercises"); o.value = g.id; if (g.id === state.seg) o.selected = true; s.appendChild(o); });
-    s.onchange = function () { state.seg = s.value; state.idx = 0; refresh(); };
+  function buildSegGrid() {
+    var box = $("segGrid"); box.innerHTML = "";
+    SEGS.forEach(function (g, k) {
+      var btn = el("button", "segbtn" + (g.id === state.seg ? " on" : ""));
+      btn.appendChild(el("span", "n", String(k + 1))); btn.appendChild(document.createTextNode(g.name));
+      btn.appendChild(el("span", "d", g.badge + " · " + g.ids.length + " exercises"));
+      btn.onclick = function () { state.seg = g.id; state.idx = 0; refresh(); };
+      box.appendChild(btn);
+    });
   }
   function buildSearch() {
-    var r = $("results"); r.innerHTML = ""; var q = state.q.trim().toLowerCase(); if (q.length < 2) return;
+    var r = $("results"); r.innerHTML = ""; var q = state.q.trim().toLowerCase(); if (q.length < 1) return;
     var out = [];
-    SEGS.forEach(function (sg) { sg.ids.forEach(function (id, n) { var x = EX[id]; if ((x.n + " " + x.t + " " + ZL[x.z]).toLowerCase().indexOf(q) >= 0) out.push({ sid: sg.id, n: n, label: x.n + " · " + sg.name }); }); });
-    out.slice(0, 12).forEach(function (o) { var b = el("button", "item", o.label); b.onclick = function () { var sg = SEGS.filter(function (s) { return s.id === o.sid; })[0]; if (state.day !== "All" && sg.days.indexOf(state.day) < 0) state.day = "All"; state.seg = o.sid; state.idx = o.n; state.q = ""; $("q").value = ""; refresh(); }; r.appendChild(b); });
+    SEGS.forEach(function (sg) { sg.ids.forEach(function (id, n) { var x = EX[id]; if ((x.n + " " + x.t + " " + ZL[x.z] + " " + sg.name).toLowerCase().indexOf(q) >= 0) out.push({ sid: sg.id, n: n, label: x.n + " · " + sg.name }); }); });
+    if (!out.length) { r.appendChild(el("div", "muted", "No drill, lift, or muscle matches that search.")); return; }
+    out.forEach(function (o) { var b = el("button", "item", o.label); b.onclick = function () { state.seg = o.sid; state.idx = o.n; state.q = ""; $("q").value = ""; refresh(); }; r.appendChild(b); });
   }
   function buildList() {
     var s = curSeg(); var box = $("exList"); box.innerHTML = "";
@@ -917,7 +1100,7 @@ function render(cv, view, e, t, cx0, th, g) {
   function step(dir) {
     var s = curSeg(); var n = state.idx + dir;
     if (n >= 0 && n < s.ids.length) { state.idx = n; refresh(); return; }
-    var l = segsFor(state.day); var k = l.indexOf(s); var ns = l[(k + dir + l.length) % l.length];
+    var k = SEGS.indexOf(s); var ns = SEGS[(k + dir + SEGS.length) % SEGS.length];
     state.seg = ns.id; state.idx = dir > 0 ? 0 : ns.ids.length - 1; refresh();
   }
   $("prev").onclick = function () { step(-1); }; $("next").onclick = function () { step(1); };
@@ -966,7 +1149,7 @@ function render(cv, view, e, t, cx0, th, g) {
     var tb = $("mist"); tb.innerHTML = ""; e.x.forEach(function (m) { var tr = el("tr"); tr.appendChild(el("td", "", m[0])); tr.appendChild(el("td", "", m[1])); tb.appendChild(tr); });
     cxs = { side: centerFor(e, "side"), front: centerFor(e, "front") };
   }
-  function refresh() { state.t = 0; state.playing = true; state.label = ""; $("play").textContent = "Pause"; buildDays(); buildSegSel(); buildSearch(); buildList(); buildViews(); buildCanvases(); buildInfo(); buildStills(); }
+  function refresh() { state.t = 0; state.playing = true; state.label = ""; $("play").textContent = "Pause"; buildSegGrid(); buildSearch(); buildList(); buildViews(); buildCanvases(); buildInfo(); buildStills(); }
   $("play").onclick = function () { state.playing = !state.playing; $("play").textContent = state.playing ? "Pause" : "Play"; };
   var last = performance.now();
   function loop(now) {
