@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Calvert Hall Distance 2026: Drills &amp; Lifts Form Guide</title>
+<style>
+:root{--bg:#fff;--sub:#f3f3f3;--text:#111;--text2:#555;--text3:#8d8d8d;--bdef:#d8d8d8;--bstrong:#a0a0a0;--fill:#e2e2e2;--blue:#2f6bff;--yellow:#e0a000;--btn:#111;--btntext:#fff;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0e0f;--sub:#1a1a1c;--text:#f2f2f2;--text2:#b0b0b0;--text3:#7a7a7a;--bdef:#34343a;--bstrong:#5a5a62;--fill:#2c2c30;--blue:#6e9bff;--yellow:#f0b429;--btn:#f2f2f2;--btntext:#111}}
+:root[data-theme=dark]{--bg:#0e0e0f;--sub:#1a1a1c;--text:#f2f2f2;--text2:#b0b0b0;--text3:#7a7a7a;--bdef:#34343a;--bstrong:#5a5a62;--fill:#2c2c30;--blue:#6e9bff;--yellow:#f0b429;--btn:#f2f2f2;--btntext:#111}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 10px}
+h3{font-size:18px;margin:0 0 4px}
+.muted{color:var(--text2);font-size:14px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+button,select,input{font:inherit;color:inherit}
+.btn{border:1px solid var(--bdef);background:var(--fill);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer}
+.btn.primary{background:var(--btn);color:var(--btntext);border-color:var(--btn)}
+.btn.on{background:var(--btn);color:var(--btntext);border-color:var(--btn)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg .btn{padding:6px 12px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.row>label{flex:1 1 280px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--text2)}
+select,input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--bdef);border-radius:10px;background:var(--sub);font-size:16px}
+.results{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.item{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:8px;padding:8px 10px;cursor:pointer;font-size:16px}
+.item:hover{background:var(--fill)}
+.item.on{background:var(--fill);font-weight:600}
+.item .n{color:var(--text3);margin-right:8px}
+.studio{display:grid;grid-template-columns:1fr;gap:22px;margin-top:10px}
+@media(min-width:900px){.studio{grid-template-columns:280px 1fr}}
+.list{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nav{display:flex;gap:8px;margin-top:10px}
+.views{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.v{flex:1 1 260px;min-width:0}
+.v b{display:block;font-size:14px;margin-bottom:4px}
+canvas{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--bdef)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
+.info{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:8px}
+.stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.still{display:flex;flex-direction:column;gap:6px;padding:6px;background:var(--sub);border:1px solid var(--bdef);border-radius:12px;cursor:pointer;text-align:left;margin:1px}
+.still.on{border:2px solid var(--blue);margin:0}
+.still canvas{border-radius:8px;border:0}
+.still .l{font-size:14px;display:flex;gap:8px;align-items:baseline}
+.still .l strong{font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--bdef)}
+th{color:var(--text2);font-weight:600;font-size:14px}
+ol{padding-left:22px;margin:6px 0}
+li{margin:6px 0}
+dl{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;margin:0}
+dt{color:var(--text2)}dd{margin:0}
+@media(max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+.foot{margin-top:36px;color:var(--text3);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Calvert Hall Distance 2026: Drills &amp; Lifts Form Guide</h1>
+      <div class="muted" id="sum"></div>
+    </div>
+    <button class="btn" id="themeBtn" title="Switch light / dark">Theme: Auto</button>
+  </div>
+  <h2>Find a drill</h2>
+  <div class="seg" id="days"></div>
+  <div class="row" style="margin-top:12px">
+    <label>Segment<select id="segSel"></select></label>
+    <label>Search exercises or muscles<input type="search" id="q" placeholder="e.g. hamstrings, A skips, plank" autocomplete="off"></label>
+  </div>
+  <div class="results" id="results"></div>
+
+  <h2 id="segTitle"></h2>
+  <div class="muted" id="segCap"></div>
+  <div class="studio">
+    <div class="list"><div id="exList" class="list"></div>
+      <div class="nav"><button class="btn" id="prev">Prev</button><button class="btn" id="next">Next</button></div>
+    </div>
+    <div>
+      <h3 id="exTitle"></h3>
+      <div class="muted" id="exDose"></div>
+      <div class="seg" id="views" style="margin-top:10px"></div>
+      <div class="views" id="canvases"></div>
+      <div class="ctrl">
+        <button class="btn primary" id="play">Pause</button>
+        <div class="seg" id="speeds"></div>
+      </div>
+      <div class="info"><span><span class="muted">Phase </span><strong id="phase"></strong></span><span><span class="muted">Highlighted </span><strong id="zone"></strong></span></div>
+      <h3 id="stillsTitle" style="margin-top:14px">Keyframe stills</h3>
+      <div class="muted">Tap a still to pause on that exact pose. The outlined one is closest to the animation right now; Play resumes from there.</div>
+      <div class="stills" id="stills"></div>
+    </div>
+  </div>
+
+  <h2 id="tTitle"></h2>
+  <dl id="targets"></dl>
+  <h2>How to do it correctly</h2>
+  <ol id="cues"></ol>
+  <h2>Common mistakes and fixes</h2>
+  <table><thead><tr><th>Common mistake</th><th>Fix / what to focus on</th></tr></thead><tbody id="mist"></tbody></table>
+  <div class="foot">Each figure is a simplified stick athlete drawn from the side and from the front at the same time. Standing moves are drawn facing you; floor moves (planks, bridges, all-4s, bench work) are drawn from above with the head at the top; side-lying moves show the leg lifting toward the ceiling. Sets and reps come from Coach Baker's schedule and the team GroupMe; where a number was never written down, this guide says so. Made for Calvert Hall distance runners.</div>
+</div>
+<script>
+const hold = (a, l1 = "Brace and hold", l2 = "Breathe, stay tight") => ({ k: [[l1, a], [l2, a.map((v, i) => i === 0 ? v + 1.5 : v)]], dur: 3 });
+const swap = (k) => [k[0], ...k.slice(1).reverse()];
+const HIPS = [-20, 110, -20, 110];
+const B0 = [-90, 130, 130, 130, 130, 0, 0, 0, 0];
+const B1 = [-108, 110, 115, 110, 115, -18, 0, -18, 0];
+const FP = [90, -90, 0, -90, 0, 90, 90, 90, 90, 0, 85, 85];
+const FU = [80, -80, 0, -80, 0, 80, 0, 80, 0, 0, 85, 85];
+const A4 = [90, 0, 90, 0, 90, 90, 0, 90, 0, 0, 0, 0];
+const CR = [-88, 140, 140, 140, 140, 175, 150, 175, 150];
+const sl = (nTh, nKn, fKn = 0) => [-90, nTh, nKn, 90, fKn, 0, 0, 180, 0];
+const a4 = (th, kn) => [90, th, kn, 0, 90, 90, 0, 90, 0, 0, 0, 0];
+const sup = (nTh, nKn, fTh, fKn, ua = 0, tr = -90) => [tr, nTh, nKn, fTh, fKn, ua, 0, ua, 0];
+const toyArms = (on) => on ? [-30, 10] : [100, 0];
+const LOAD = [38, 92, 118, 92, 118, -55, 10, -55, 10];
+const M = {
+  stand: hold([0, 0, 0, 0, 0, 0, 10, 0, 10]),
+  roll: { k: [["Roll forward to the toes", [0, 24, 8, 0, 0, ...HIPS, 0, 80]], ["Roll back to the heel", [0, 10, 14, 0, 0, ...HIPS, 0, 98]]], dur: 2.4 },
+  hip9090: { k: [["Rotate knees to one side", [5, 135, 135, 100, 30, -20, 0, -20, 0]], ["Rotate knees to the other side", [5, 100, 30, 135, 135, -20, 0, -20, 0]]], dur: 3 },
+  sitRot: { k: [["Lift the knee", [0, 155, 125, 135, 135, -20, 0, -20, 0]], ["Circle it out wide", [0, 112, 55, 135, 135, -20, 0, -20, 0]], ["Lower and reset", [0, 135, 135, 135, 135, -20, 0, -20, 0]]], dur: 3 },
+  kneePull: { k: [["Pull knee to chest", [-90, 200, 130, 90, 0, 60, 60, 60, 60]], ["Switch legs", [-90, 90, 0, 200, 130, 60, 60, 60, 60]]], dur: 3.2 },
+  hamRope: { k: [["Raise straight leg", [-90, 175, 0, 90, 0, 85, 20, 85, 20]], ["Ease off slightly", [-90, 140, 6, 90, 0, 70, 20, 70, 20]]], dur: 3.2 },
+  sideRope: { k: [["Guide leg out to the side", [-90, 112, 0, 90, 0, 35, 10, 0, 0]], ["Bring it back to center", [-90, 175, 0, 90, 0, 85, 10, 0, 0]]], dur: 3.2 },
+  bridge: { k: [["Squeeze glutes, drive hips up", B1], ["Lower slowly", B0]], dur: 2.4 },
+  bridgeHold: hold(B1, "Hips up, glutes squeezed", "Hold the straight line"),
+  popUps: { k: [["Pop hips up fast", B1], ["Drop to just off the floor", [-97, 122, 124, 122, 124, -7, 0, -7, 0]]], dur: 0.9 },
+  slStraighten: { k: [["Bridge up", B1], ["Straighten one leg in line", [-108, 108, 0, 110, 115, -18, 0, -18, 0]], ["Bend it back in", B1], ["Lower", B0]], dur: 3.6 },
+  marching: { k: [["March one knee up", [-108, 190, 110, 110, 115, -18, 0, -18, 0]], ["Foot down, hips level", B1], ["March the other knee", [-108, 110, 115, 190, 110, -18, 0, -18, 0]], ["Foot down, hips level", B1]], dur: 2.6 },
+  slPopUps: { k: [["Pop hips up on one leg", [-108, 150, 10, 110, 115, -18, 0, -18, 0]], ["Lower to just off the floor", [-96, 150, 10, 124, 124, -6, 0, -6, 0]]], dur: 1.1 },
+  slSide: { k: [["Bridge up, leg straight", [-108, 108, 0, 110, 115, -18, 0, -18, 0]], ["Move leg out to the side", [-108, 140, 0, 110, 115, -18, 0, -18, 0]], ["Bring it back in line", [-108, 108, 0, 110, 115, -18, 0, -18, 0]]], dur: 3 },
+  kickback: { k: [["Squeeze glute, kick back", [8, 0, 5, -28, 5, ...HIPS]], ["Return slowly", [3, 0, 8, 0, 6, ...HIPS]]], dur: 2 },
+  standClam: { k: [["Push knee out against band", [18, 42, 48, 30, 45, ...HIPS]], ["Return with control", [18, 30, 46, 30, 45, ...HIPS]]], dur: 2 },
+  monster: { k: [["Step out diagonally", [20, 45, 52, 20, 45, ...HIPS]], ["Follow to hip-width", [20, 24, 45, 38, 52, ...HIPS]]], mv: 0.4, dur: 1.6 },
+  glute: { k: [["Squeeze glutes, tuck pelvis", [-4, -4, 0, -4, 0, ...HIPS]], ["Relax", [0, 0, 2, 0, 2, ...HIPS]]], dur: 2.4 },
+  squat: { k: [["Sit hips back and down", [35, 95, 120, 95, 120, 110, 0, 110, 0]], ["Drive up tall", [0, 0, 4, 0, 4, 90, 0, 90, 0]]], dur: 2.4 },
+  toeWalk: { alt: true, mv: 0.8, dur: 1.4, k: [["Step high on the toes", [2, 22, 8, -25, 20, 0, 35]], ["Push through", [2, -15, 8, 25, 20, 0, 35]]] },
+  heelWalk: { alt: true, mv: 0.8, dur: 1.4, k: [["Step on heels, toes up", [0, 20, 2, -25, 20, 0, 128]], ["Next step", [0, -12, 2, 25, 20, 0, 128]]] },
+  toeVars: { alt: true, mv: 0.7, dur: 2.4, k: [["Toes (straight, in, out)", [2, 20, 8, -20, 20, 0, 35]], ["Roll through", [2, -12, 8, 20, 20, 0, 90]], ["Heels (straight, in, out)", [0, 20, 2, -20, 20, 0, 125]], ["Roll through", [2, -12, 8, 20, 20, 0, 90]]] },
+  quadPull: { alt: true, mv: 0.6, dur: 2.6, k: [["Pull heel to glute", [3, -5, 160, -30, 10, 0, 40]], ["Step through", [3, 20, 10, 15, 20, 0, 90]]] },
+  kneeHug: { alt: true, mv: 0.6, dur: 2.6, k: [["Hug knee to chest", [0, 120, 130, 55, 120, 0, 60]], ["Step down", [0, -8, 5, 10, 20, 0, 90]]] },
+  crossGrab: { alt: true, mv: 0.6, dur: 2.6, k: [["Lift and cradle the leg", [0, 100, 118, 40, 105, 0, 70]], ["Step down", [0, -8, 5, 10, 20, 0, 90]]] },
+  lungeTwist: { k: [["Long step forward", [0, 40, 25, -15, 10, 90, 90, 90, 90]], ["Drop and twist over front knee", [0, 85, 90, -15, 100, 60, 100, 125, 100]], ["Unwind and rise", [0, 20, 10, -5, 10, 90, 90, 90, 90]]], mv: 0.5, dur: 2.8 },
+  lunge: { k: [["Long step out", [0, 40, 25, -15, 10, -25, 90, 25, 90]], ["Drop back knee", [0, 85, 90, -15, 100, 30, 90, -30, 90]], ["Drive through front heel", [0, 10, 10, -5, 10, 0, 90, 0, 90]]], mv: 0.5, dur: 2.6 },
+  backLunge: { k: [["Step back long", [0, 20, 20, -35, 20, ...HIPS]], ["Lower back knee", [0, 82, 90, -15, 100, ...HIPS]], ["Drive to stand", [0, 0, 2, 0, 2, ...HIPS]]], dur: 2.8 },
+  scoops: { alt: true, mv: 0.6, dur: 2.4, k: [["Heel out, toes up", [10, 30, 0, -20, 10, 0, 130]], ["Hinge flat-backed, scoop low", [55, 30, 0, 75, 10, 0, 130]], ["Rise and step", [8, -15, 5, -10, 10, 0, 90]]] },
+  toySoldier: { alt: true, mv: 0.7, dur: 1.8, k: [["Kick straight leg up", [0, 85, 0, ...toyArms(true), 0, 110]], ["Step down", [0, -10, 5, ...toyArms(false), 0, 90]]] },
+  buttKick: { alt: true, mv: 1, dur: 0.7, k: [["Heel to glute", [8, 5, 150, -35, 90, 4, 50]], ["Quick ground contact", [8, -10, 10, 35, 90, 0, 90]]] },
+  aSkip: { alt: true, mv: 1, dur: 1, k: [["Drive knee up, toes up", [3, 85, 100, -50, 90, 6, 100]], ["Punch foot down under hip", [3, -8, 8, 45, 90, 0, 90]]] },
+  aSkipBack: { alt: true, mv: -0.8, dur: 1, k: [["Drive knee up", [0, 80, 100, -45, 90, 5, 100]], ["Punch down under hip", [0, -6, 8, 40, 90, 0, 90]]] },
+  skipHeight: { alt: true, mv: 0.6, dur: 1.2, k: [["Explode up, knee high", [3, 95, 105, -70, 90, 20, 100]], ["Push off the ground", [3, -10, 8, 60, 90, 0, 60]]] },
+  bSkip: { alt: true, mv: 1, dur: 1.2, k: [["Drive knee up", [3, 85, 100, -50, 90, 6, 100]], ["Extend lower leg", [3, 70, 8, -30, 90, 4, 95]], ["Claw back under hip", [3, -10, 8, 45, 90, 0, 90]]] },
+  highKneeWalk: { alt: true, mv: 0.5, dur: 1.9, k: [["Knee to hip height", [0, 90, 100, -40, 90, 0, 100]], ["Step down on the ball", [0, -8, 5, 40, 90, 0, 75]]] },
+  bounding: { alt: true, mv: 1.8, dur: 1.1, k: [["Drive knee, float", [10, 80, 90, -60, 90, 16, 100]], ["Push long off the ground", [10, -35, 10, 55, 90, 10, 60]]] },
+  straightLeg: { alt: true, mv: 1.1, dur: 0.8, k: [["Sweep straight leg forward", [-3, 45, 2, -35, 90, 3, 100]], ["Paw down under hip", [-3, -25, 2, 35, 90, 0, 90]]] },
+  straightPop: { alt: true, mv: 1.1, dur: 0.9, k: [["Pop up, stiff ankle", [-3, 45, 2, -35, 90, 10, 100]], ["Paw down", [-3, -25, 2, 35, 90, 0, 80]]] },
+  shuffle: { k: [["Push apart, arms up", [0, 18, 10, -18, 10, 165, 10, 165, 10, 3]], ["Feet in, arms down", [0, 4, 12, -4, 12, 25, 10, 25, 10, 0]]], mv: 1, dur: 1 },
+  carioca: { k: [["Cross in front", [0, 25, 15, -15, 5, 60, 10, -60, 10]], ["Open", [0, -5, 5, 10, 5, 0, 10, 0, 10]], ["Cross behind", [0, -25, 15, 15, 5, -60, 10, 60, 10]], ["Open", [0, 5, 5, -10, 5, 0, 10, 0, 10]]], mv: 1, dur: 1.6 },
+  sideSkip: { k: [["Push and lift", [0, 20, 25, -15, 15, 150, 20, 150, 20, 8]], ["Land together", [0, 4, 15, -4, 15, 40, 20, 40, 20, 0]]], mv: 1, dur: 0.9 },
+  legSwing: { k: [["Swing forward", [-5, 70, 8, 0, 5, -35, 20, 85, 10]], ["Swing back", [8, -40, 10, 0, 5, 35, 20, 85, 10]]], dur: 1.4 },
+  sideLunge: { k: [["Step wide, sit into hip", [25, 55, 85, -35, 0, 110, 20, 110, 20]], ["Push back to center", [5, 10, 10, -10, 5, 60, 20, 60, 20]]], dur: 2.4 },
+  backSquat: { k: [["Sit down and back", [40, 95, 120, 95, 120, -10, 160, -10, 160]], ["Drive up", [3, 0, 4, 0, 4, -47, 160, -47, 160]]], dur: 2.6 },
+  press: { k: [["Press overhead", [0, 0, 0, 0, 0, 175, 5, 175, 5]], ["Lower to chin height", [0, 0, 0, 0, 0, 30, 140, 30, 140]]], dur: 2.2 },
+  bulgarian: { k: [["Lower straight down", [12, 80, 92, -5, 115, 12, 0, 12, 0]], ["Drive up through front heel", [5, 20, 15, -20, 95, 5, 0, 5, 0]]], dur: 2.6 },
+  bentRow: { k: [["Row bar to lower ribs", [60, 15, 25, 15, 25, 0, 100, 0, 100]], ["Lower to long arms", [60, 15, 25, 15, 25, 60, 0, 60, 0]]], dur: 2.2 },
+  pushUp: { k: [["Lower chest, body straight", [88, -88, 0, -88, 0, -62, 150, -62, 150, 0, 85, 85]], ["Push the floor away", FU]], dur: 1.8 },
+  pullUp: { anchor: "hands", k: [["Pull chin over bar", [-5, 15, 40, 15, 40, 25, 150, 25, 150]], ["Lower to full hang", [-5, 10, 30, 10, 30, 175, 0, 175, 0]]], dur: 2.4 },
+  boxJump: { box: [32, 88], k: [["Load hips, arms back", [40, 95, 120, 95, 120, -60, 10, -60, 10, 0, 90, 90, 0]], ["Explode up", [5, 30, 40, 30, 40, 160, 10, 160, 10, 30, 40, 40, 28]], ["Land soft on box", [30, 90, 110, 90, 110, 90, 20, 90, 20, 32, 90, 90, 58]], ["Stand tall, step down", [0, 0, 5, 0, 5, 0, 10, 0, 10, 32, 90, 90, 58]], ["Reset", [0, 0, 5, 0, 5, 0, 10, 0, 10, 0, 90, 90, 0]]], dur: 3.4 },
+  jumpSquat: { k: [["Load the squat, arms back", LOAD], ["Explode tall", [0, -5, 0, -5, 0, 150, 10, 150, 10, 26, 35, 35]], ["Land soft and quiet", [25, 55, 75, 55, 75, 40, 20, 40, 20]]], dur: 1.6 },
+  jumpShrug: { k: [["Hang at mid-thigh", [25, 15, 25, 15, 25, 25, 0, 25, 0]], ["Jump and shrug", [-3, -5, 0, -5, 0, -3, 0, -3, 0, 8, 35, 35]]], dur: 1.4 },
+  clean: { k: [["Hang at mid-thigh", [25, 15, 25, 15, 25, 25, 0, 25, 0]], ["Extend hips, shrug", [-5, -5, 0, -5, 0, -5, 30, -5, 30, 6, 35, 35]], ["Catch in front rack", [10, 55, 75, 55, 75, 80, 150, 80, 150]], ["Stand tall", [0, 0, 0, 0, 0, 70, 150, 70, 150]]], dur: 2.6 },
+  pushPress: { k: [["Rack and dip", [0, 30, 45, 30, 45, 70, 150, 70, 150]], ["Drive and press", [0, -3, 0, -3, 0, 178, 5, 178, 5, 3, 60, 60]], ["Lower to rack", [0, 0, 5, 0, 5, 70, 150, 70, 150]]], dur: 2.2 },
+  trapDL: { k: [["Hips back, grip, chest up", [45, 70, 95, 70, 95, 45, 0, 45, 0]], ["Stand tall, squeeze glutes", [0, 0, 0, 0, 0, 0, 0, 0, 0]]], dur: 2.6 },
+  slRDL: { k: [["Hinge, back leg long", [80, 8, 18, -78, 0, 80, 0, 80, 0]], ["Stand tall", [0, 0, 8, 0, 10, 0, 0, 0, 0]]], dur: 3 },
+  runArms: { k: [["Drive arm back", [0, 0, 5, 0, 5, -45, 90, 50, 90]], ["Switch", [0, 0, 5, 0, 5, 50, 90, -45, 90]]], dur: 1 },
+  incline: { k: [["Press up over chest", [-55, 90, 95, 90, 95, 90, 0, 90, 0]], ["Lower, elbows about 45°", [-55, 90, 95, 90, 95, 15, 110, 15, 110]]], dur: 2.4 },
+  fly: { k: [["Hug arms together over chest", [-90, 90, 95, 90, 95, 90, 15, 90, 15]], ["Open wide, soft elbows", [-90, 90, 95, 90, 95, 125, 25, 125, 25]]], dur: 2.6 },
+  tricep: { k: [["Extend arms up", [-90, 90, 95, 90, 95, 95, 0, 95, 0]], ["Bend elbows, lower behind head", [-90, 90, 95, 90, 95, 110, 130, 110, 130]]], dur: 2.4 },
+  dbRow: { k: [["Row elbow to hip", [80, 0, 10, 5, 90, 10, 100, 80, 0, 0, 90, 0]], ["Lower to long arm", [80, 0, 10, 5, 90, 80, 0, 80, 0, 0, 90, 0]]], dur: 2.4 },
+  stepUp: { box: [-22, 40], k: [["Foot on box", [5, 70, 95, 0, 5, ...HIPS]], ["Drive up through box foot", [0, 0, 3, 40, 90, ...HIPS, 32, 90, 90, 0]]], dur: 2.4 },
+  frontPlank: hold(FP),
+  sidePlank: hold([85, -85, 0, -85, 0, 85, 90, 265, 0, 0, 85, 85], "Hips up, body in a line", "Breathe, keep hips high"),
+  backPlank: hold([-75, 75, 0, 75, 0, -75, 0, -75, 0, 0, 90, 90], "Lift hips, body straight", "Squeeze glutes, breathe"),
+  fullPlank: hold(FU),
+  forearmToFull: { k: [["Push up to hands", FU], ["Lower to forearms", FP]], dur: 3 },
+  walkPlank: { k: [["Walk one hand", [80, -80, 0, -80, 0, 100, 0, 80, 0, 0, 85, 85]], ["Walk the other hand", [80, -80, 0, -80, 0, 80, 0, 100, 0, 0, 85, 85]]], mv: 0.4, dur: 1.6 },
+  taps: { k: [["Tap opposite shoulder", [80, -80, 0, -80, 0, 110, 120, 80, 0, 0, 85, 85]], ["Hand down", FU], ["Other hand taps", [80, -80, 0, -80, 0, 80, 0, 110, 120, 0, 85, 85]], ["Hand down", FU]], dur: 2.2 },
+  crunch: { k: [["Curl shoulders up", [-60, 140, 140, 140, 140, 175, 150, 175, 150]], ["Lower slowly", CR]], dur: 2 },
+  penguins: { k: [["Reach to one heel", [-65, 140, 140, 140, 140, 32, 0, 12, 0]], ["Reach to the other heel", [-65, 140, 140, 140, 140, 12, 0, 32, 0]]], dur: 1.2 },
+  lemon: { k: [["Squeeze knees and chest together", [-45, 168, 120, 168, 120, 45, 0, 45, 0]], ["Extend long", [-88, 100, 0, 100, 0, 180, 0, 180, 0]]], dur: 2 },
+  bicycle: { k: [["Elbow toward opposite knee", [-62, 160, 110, 100, 0, 175, 150, 175, 150]], ["Switch sides", [-62, 100, 0, 160, 110, 175, 150, 175, 150]]], dur: 1.6 },
+  vUp: { k: [["Reach hands to toes", [-35, 145, 0, 145, 0, 85, 0, 85, 0]], ["Lower long", [-88, 98, 0, 98, 0, 180, 0, 180, 0]]], dur: 2.2 },
+  elbowKnee: { k: [["Knee up, crunch across", [-60, 175, 120, 140, 140, 175, 150, 175, 150]], ["Lower", CR], ["Other side", [-60, 140, 140, 175, 120, 175, 150, 175, 150]], ["Lower", CR]], dur: 3 },
+  birdDog: { k: [["Reach arm and opposite leg long", [90, 0, 90, -90, 0, 180, 0, 90, 0, 0, 0, 0]], ["Return to all 4s", A4]], dur: 2.8 },
+  flutter: { k: [["Small fast kick", [-88, 106, 0, 96, 0, 5, 0, 5, 0]], ["Switch", [-88, 96, 0, 106, 0, 5, 0, 5, 0]]], dur: 0.6 },
+  deadBug: { k: [["Lower arm and opposite leg", [-90, 180, 90, 100, 0, 180, 0, 90, 0]], ["Back to tabletop", [-90, 180, 90, 180, 90, 90, 0, 90, 0]], ["Other side", [-90, 100, 0, 180, 90, 90, 0, 180, 0]], ["Back to tabletop", [-90, 180, 90, 180, 90, 90, 0, 90, 0]]], dur: 3.4 },
+  russian: { k: [["Rotate to one side", [-40, 130, 100, 130, 100, 60, 30, 60, 30]], ["Rotate to the other side", [-40, 130, 100, 130, 100, 110, 30, 110, 30]]], dur: 1.6 },
+  sixInches: hold([-88, 100, 0, 100, 0, 5, 0, 5, 0], "Legs 6 inches up", "Low back pressed down"),
+  sideRaise: { k: [["Lift top leg", sl(125, 0)], ["Lower slowly", sl(93, 0)]], dur: 2.4 },
+  clam: { k: [["Open top knee", sl(128, 150, 150)], ["Close with control", sl(92, 150, 150)]], dur: 2.4 },
+  revClam: { k: [["Lift top foot, knees together", sl(92, 100, 150)], ["Lower the foot", sl(92, 150, 150)]], dur: 2.4 },
+  a4Straight: { k: [["Extend leg straight back", a4(-90, 0)], ["Return knee under hip", A4]], dur: 2.4 },
+  a4Hinged: { k: [["Press heel to the ceiling", a4(-80, 90)], ["Return knee under hip", A4]], dur: 2.4 },
+  a4Hydrant: { k: [["Lift knee out to the side", a4(-35, 90)], ["Lower with control", A4]], dur: 2.4 },
+  a4CircF: { k: [["Knee forward", a4(40, 120)], ["Circle up and out", a4(-20, 90)], ["Back", a4(-60, 90)], ["Down and under", a4(0, 90)]], dur: 3 },
+  a4CircB: { k: swap([["Knee forward", a4(40, 120)], ["Circle down and under", a4(-20, 90)], ["Back", a4(-60, 90)], ["Up and out", a4(0, 90)]]), dur: 3 },
+  donkey: { k: [["Load knee in", a4(40, 130)], ["Whip leg back and up", a4(-110, 10)]], dur: 1.2 },
+  lHold: hold(sup(180, 0, 90, 0), "One leg vertical, one flat", "Relax and breathe"),
+  lLift: { k: [["Lift straight leg to vertical", sup(180, 0, 90, 0)], ["Lower without touching", sup(100, 0, 90, 0)]], dur: 2.4 },
+  ironCross: { k: [["Swing leg across body", sup(215, 0, 90, 0)], ["Back to vertical", sup(180, 0, 90, 0)], ["Lower", sup(95, 0, 90, 0)]], dur: 3 },
+  rollOver: { k: [["Roll legs overhead", [-160, 250, 10, 250, 10, -70, 0, -70, 0]], ["Roll down slowly", sup(100, 0, 100, 0)]], dur: 3.4 },
+  h2Front: { k: [["Lead knee up and over", [0, 95, 100, -5, 5, -40, 90, 40, 90, 2, 100]], ["Lead foot down", [0, 30, 10, -15, 10, 0, 90, 0, 90]], ["Trail knee through", [0, -10, 5, 95, 100, 40, 90, -40, 90, 2, 90, 100]], ["Feet together in the box", [0, 0, 5, 0, 5, 0, 90, 0, 90]]], mv: 0.8, dur: 2.2 },
+  h2Back: { k: [["Lead knee up and back over", [-3, 95, 100, -5, 5, -40, 90, 40, 90, 2, 100]], ["Foot down", [-3, 30, 10, -15, 10, 0, 90, 0, 90]], ["Second knee over", [-3, -10, 5, 95, 100, 40, 90, -40, 90, 2, 90, 100]], ["Feet together", [-3, 0, 5, 0, 5, 0, 90, 0, 90]]], mv: -0.8, dur: 2.2 },
+  hSingle: { alt: true, mv: 1, dur: 1.6, k: [["Knee up and over", [0, 95, 100, -40, 90, 2, 100]], ["Step down in the box", [0, -10, 8, 40, 90, 0, 90]]] },
+  hPenguin: { alt: true, mv: 0.8, dur: 1.8, k: [["Trail knee up and around", [0, 70, 130, -30, 90, 0, 70]], ["Step", [0, -10, 5, 30, 90, 0, 90]]] },
+  hSide: { k: [["Lift knees, skip over", [0, 45, 80, -20, 40, 150, 20, 150, 20, 10]], ["Land", [0, 4, 15, -4, 15, 40, 20, 40, 20]]], mv: 1, dur: 1 },
+  overUnder: { k: [["Step over", [0, 95, 100, -5, 5, -30, 90, 30, 90, 2]], ["Drop low, duck under", [45, 100, 125, -40, 100, 90, 20, 90, 20]], ["Rise tall", [0, 0, 5, 0, 5, 0, 90, 0, 90]]], mv: 0.6, dur: 2.8 },
+  hurdleHop: { k: [["Load", [25, 60, 80, 60, 80, -50, 20, -50, 20]], ["Hop, knees up", [5, 110, 130, 110, 130, 120, 20, 120, 20, 30, 40, 40]], ["Land and rebound", [20, 45, 60, 45, 60, 10, 20, 10, 20]]], mv: 1.2, dur: 1 },
+  slHopFB: { k: [["Land soft, one leg", [15, 40, 55, 10, 90, -40, 90, 40, 90, 0, 90, 90, 0]], ["Hop forward", [5, 0, 5, 10, 90, 40, 90, -40, 90, 10, 40, 90, 12]], ["Land soft", [15, 40, 55, 10, 90, -40, 90, 40, 90, 0, 90, 90, 24]], ["Hop back", [5, 0, 5, 10, 90, 40, 90, -40, 90, 10, 40, 90, 12]]], dur: 1.6 },
+  slHopSS: { k: [["Land soft, one leg", [12, 35, 50, 20, 90, 30, 60, 30, 60, 0, 90, 90, -16]], ["Hop across", [5, 0, 5, 20, 90, 60, 60, 60, 60, 9, 40, 90, 0]], ["Land soft", [12, 35, 50, 20, 90, 30, 60, 30, 60, 0, 90, 90, 16]], ["Hop back", [5, 0, 5, 20, 90, 60, 60, 60, 60, 9, 40, 90, 0]]], dur: 1.4 },
+  slHopDiag: { k: [["Land soft, one leg", [15, 40, 55, 10, 90, -40, 90, 40, 90, 0, 90, 90, -10]], ["Hop diagonally", [5, 0, 5, 10, 90, 40, 90, -40, 90, 11, 40, 90, 6]], ["Stick the landing", [15, 40, 55, 10, 90, -40, 90, 40, 90, 0, 90, 90, 22]], ["Hop back", [5, 0, 5, 10, 90, 40, 90, -40, 90, 11, 40, 90, 6]]], dur: 1.8 },
+  skaters: { k: [["Land on one leg, sit into hip", [30, 45, 60, -40, 70, 60, 30, -30, 30, 0, 90, 90, 26]], ["Bound sideways", [10, 10, 20, 10, 20, 0, 30, 0, 30, 12, 50, 50, 0]], ["Land on the other leg", [30, 45, 60, -40, 70, -30, 30, 60, 30, 0, 90, 90, -26]], ["Bound back", [10, 10, 20, 10, 20, 0, 30, 0, 30, 12, 50, 50, 0]]], dur: 2 },
+  ldSingle: { alt: true, mv: 1, dur: 0.55, k: [["Quick knee", [5, 55, 80, -35, 90, 2, 100]], ["Foot down in the box", [5, -5, 8, 35, 90, 0, 80]]] },
+  ldTwo: { alt: true, mv: 0.6, dur: 0.42, k: [["Quick step", [5, 40, 60, -30, 90, 1, 100]], ["Foot down", [5, -2, 8, 30, 90, 0, 80]]] },
+  ickey: { k: [["In", [5, 30, 40, -5, 10, 30, 90, -30, 90]], ["In", [5, -5, 10, 30, 40, -30, 90, 30, 90]], ["Out", [5, 15, 20, -15, 20, 0, 90, 0, 90, 3]]], mv: 0.8, dur: 0.9 },
+  ickeySide: { k: [["Step in", [5, 25, 40, -5, 10, 30, 90, -30, 90]], ["Step in", [5, -5, 10, 25, 40, -30, 90, 30, 90]], ["Step back out", [5, -15, 20, 5, 20, 0, 90, 0, 90, 3]]], mv: 0.6, dur: 0.9 },
+  inOutHops: { k: [["Land feet wide", [5, 15, 20, -15, 20, 30, 90, 30, 90]], ["Hop", [5, 9, 10, -9, 10, 30, 90, 30, 90, 7, 50, 50]], ["Land feet together", [5, 3, 20, -3, 20, 30, 90, 30, 90]], ["Hop", [5, 9, 10, -9, 10, 30, 90, 30, 90, 7, 50, 50]]], mv: 0.5, dur: 1 },
+  inOuts: { k: [["Step in", [5, 25, 35, -5, 10, 30, 90, -30, 90]], ["Step in", [5, 5, 10, 20, 35, -30, 90, 30, 90]], ["Step out", [5, -15, 10, 10, 15, 30, 90, -30, 90]], ["Step out", [5, 15, 15, -15, 10, -30, 90, 30, 90]]], mv: 0.6, dur: 1 },
+  hipTwist: { k: [["Hop, twist hips one way", [5, 20, 25, -20, 25, 40, 90, -40, 90, 4]], ["Hop, twist the other way", [5, -20, 25, 20, 25, -40, 90, 40, 90, 4]]], mv: 0.7, dur: 0.8 },
+  ldSideways: { k: [["Lead foot in", [5, 15, 30, -5, 10, 30, 90, -30, 90]], ["Follow foot", [5, -5, 10, 15, 30, -30, 90, 30, 90]]], mv: 0.8, dur: 0.6 },
+  calfRaise: { k: [["Rise high, both feet", [0, 0, 0, 0, 0, ...HIPS, 0, 30, 30]], ["Lower slowly", [0, 0, 0, 0, 0, ...HIPS]], ["Rise high, one foot", [0, 0, 0, 10, 80, ...HIPS, 0, 30, 90]], ["Lower slowly", [0, 0, 0, 10, 80, ...HIPS]]], dur: 4 },
+  calfDown: { k: [["Lower heels below the step", [0, 0, 0, 0, 0, ...HIPS, 0, 120, 120]], ["Rise back to neutral", [0, 0, 0, 0, 0, ...HIPS]]], dur: 2.6 },
+  hipHike: { k: [["Drop the free hip", [0, 0, 0, 0, 0, ...HIPS, 0, 40, 90]], ["Hike the hip up", [0, 0, 15, 0, 0, ...HIPS, 0, 90, 90]]], dur: 2.4 },
+  calfStretch: { k: [["Lean in, back heel down", [20, 35, 40, -30, 0, 110, 20, 110, 20, 0, 90, 75]], ["Ease off", [12, 30, 30, -25, 0, 100, 20, 100, 20]]], dur: 3.2 }
+};
+const ex = (n, m, p, z, t, c, x, o = {}) => ({ n, m, p, z, t, c: c.split("|"), x: x.split("|").map((s) => {
+  const [a, b] = s.split(">");
+  return [a, b];
+}), ...o });
+const FRONT = "Drawn front-on so you can see the side-to-side motion.";
+const SIDEV = "Lying on your side, drawn from the front so you can see the leg lift.";
+const EX = {
+  rollFoot: ex("Roll foot", "roll", "ballFoot", "calves", "Plantar fascia and small foot muscles. Loosens the arch so the foot can absorb and push off efficiently.", "Stand with most of your weight on the other foot, then add pressure gradually|Roll heel to toes slowly, 30–60 seconds per foot|Pause on tender spots and breathe instead of grinding", "Stomping full body weight onto the ball>It should feel like a firm massage, not pain; shift weight to the other leg|Rolling fast back and forth>Slow to about an inch per second so the tissue relaxes"),
+  hip9090: ex("90/90 hip rotation", "hip9090", "none", "hips", "Hip internal and external rotators and glute medius. Restores the hip rotation runners lose from straight-line mileage.", "Sit tall with both knees bent about 90°, one in front and one to the side|Rotate both knees to the other side, hands off the ground if you can|Move from the hips; keep the chest up", "Slumping and rounding the low back>Put hands behind you for support until you can sit tall|Flopping the legs over with momentum>Move slowly and pause 2 seconds on each side"),
+  kneePull: ex("Knee pulls", "kneePull", "none", "glutes", "Glutes and low back, with a hip-flexor stretch on the straight leg. Gently opens the hips before running.", "Lie on your back, other leg long on the ground|Pull one knee toward the chest with both hands|Hold a breath, then switch with control", "Straight leg lifting off the floor>Press the back of that knee down; that's where the hip-flexor stretch comes from|Yanking the knee hard>Pull gently, exhale, let the hip relax into it"),
+  hamRope: ex("Hamstring stretch with rope", "hamRope", "rope", "hamstrings", "Hamstrings and calves. Restores stride length and eases the pull at the back of the thigh.", "Lie on your back, rope around the arch of the foot|Keep the knee straight and raise the leg until you feel a stretch|Let the rope assist; don't crank it", "Bending the knee to get the leg higher>A lower straight leg stretches more than a high bent one|Lifting the head and shoulders>Keep the head down and shoulders relaxed; pull with the arms only"),
+  sideRope: ex("Side leg pull with rope", "sideRope", "rope", "hips", "Adductors (inner thigh) and outer hip. Improves side-to-side hip mobility.", "Rope on one foot, leg straight up|Guide the straight leg out to the side, opposite hip stays down|Bring it back to center under control", "Opposite hip rolling off the ground>Only go as far as both hips stay flat|Knee bending as the leg goes out>Lock the knee and lead with the heel", { v: "The leg travels out to the side; the drawing shows it opening away from center." }),
+  actBridge: ex("Activation bridges", "bridge", "none", "glutes", "Glute max and hamstrings. Wakes up the glutes so they, not the low back, drive hip extension on the run.", "Feet flat, hip-width, heels a hand's length from your glutes|Squeeze glutes first, then drive hips up until knees, hips and shoulders line up|Pause 2 seconds at the top, lower slowly", "Arching the low back to get higher>Ribs down; stop at a straight line|Feeling it mostly in the hamstrings>Bring heels closer and push through the heels with a hard glute squeeze", { d: "A couple of reps" }),
+  bandKick: ex("Standing band kick backs", "kickback", "bandAnkle", "glutes", "Glute max. Teaches pushing the ground behind you without arching the back.", "Band around the ankles, stand tall, soft standing knee|Kick one straight leg back by squeezing the glute|Return slowly; finish all reps, then switch", "Leaning forward and arching the back>Ribs down, chest tall; a small range done right is the goal|Swinging with momentum>2 seconds back, 2 seconds in, no bounce"),
+  bandClam: ex("Standing band clam shells", "standClam", "band", "glutes", "Glute medius and hip rotators. Keeps the knee from caving in on every foot strike.", "Band just above the knees, quarter squat, feet hip-width|Push one knee out against the band while the foot stays planted|Hold a beat, return slowly", "Knees falling in between reps>Keep tension on the band the whole set|Turning the whole torso>Hips and shoulders stay square; only the knee moves"),
+  monster: ex("Slow monster walks", "monster", "band", "glutes", "Glute medius and glute max. Builds the hip stability every single-leg landing needs.", "Band above the knees, quarter squat, chest proud|Step diagonally forward, then bring the other foot to hip-width, never together|Slow and steady; keep the band tight", "Standing up tall as you walk>Hold the quarter squat the whole time|Feet touching or knees caving>Feet stay at least hip-width so the band never goes slack"),
+  bridge10: ex("10 sec bridge", "bridgeHold", "none", "glutes", "Glutes and hamstrings. Turns on hip extension before the run.", "Feet flat, knees bent, arms by your sides|Drive hips up and hold 10 seconds|Squeeze glutes the whole hold", "Hips sagging during the hold>Squeeze harder or lower slightly|Pushing through the toes>Push through the heels to load the glutes", { d: "Hold 10 seconds" }),
+  sitRot: ex("Sitting hip/leg rotation", "sitRot", "none", "hips", "Hip capsule, rotators and hip flexors. Takes the hip through full circles before running.", "Sit tall with hands behind for support|Lift one knee and draw slow circles from the hip|Both directions, both legs", "Rounding the back>Press hands into the ground and lift the chest|Small, rushed circles>Make the biggest pain-free circle you can, slowly"),
+  squat5: ex("5 squats", "squat", "none", "quads", "Quads, glutes and ankles. A quick full-range check of the legs.", "Feet shoulder-width, toes slightly out|Sit hips back and down, knees track over toes|Stand by driving the floor away", "Knees caving in>Push knees out over the 2nd and 3rd toes|Heels lifting>Weight midfoot to heel; sit back more", { d: "5 reps" }),
+  gluteEngage: ex("Glute engage", "glute", "none", "glutes", "Glute max. Practices the squeeze you want at toe-off.", "Stand tall, feet under hips|Squeeze glutes hard and slightly tuck the pelvis|Hold 3–5 seconds, relax, repeat", "Squeezing the low back instead>Think 'zip up' the belt line; ribs down|Locking the knees>Soft knees; let the glutes do the work"),
+  toeWalk: ex("Toe walks", "toeWalk", "none", "calves", "Calves and foot arch. Strengthens push-off and ankle stability.", "Rise as high on the toes as you can|Short steps; heels never touch|Stay tall, eyes forward", "Sinking down as you tire>Keep heels high; shorten the distance if needed|Bending at the hips>Stack head over hips over ankles"),
+  heelWalk: ex("Heel walks", "heelWalk", "none", "calves", "Tibialis anterior (front of the shin). A key defense against shin splints.", "Pull the toes up as high as possible|Walk on heels with nearly straight legs|Small steps, tall posture", "Toes drifting back down>Keep pulling toes toward the shins the whole walk|Butt sticking back>Hips over heels, stand tall"),
+  quadPull: ex("Quad pull", "quadPull", "none", "quads", "Quads and hip flexors. Stretches the front of the hip that tightens with running.", "Grab the same-side ankle and pull heel to glute|Knees together; squeeze the glute of the stretched leg|Rise onto the toes of the standing leg, step, switch", "Knee flaring out to the side>Point the knee straight down beside the standing knee|Arching and leaning forward>Tuck the pelvis and stay tall to feel the hip flexor"),
+  kneeHug: ex("Knee hug", "kneeHug", "none", "glutes", "Glutes and hamstrings. Dynamic hip flexion before stride work.", "Hug one knee to the chest with both hands|Rise onto the toes of the standing leg|Step and switch in rhythm", "Bending forward to reach the knee>Bring the knee to you; chest stays tall|Flat standing foot>Up on the ball of the foot for balance and calf work"),
+  crossGrab: ex("Cross leg grab", "crossGrab", "none", "hips", "Glute and piriformis (deep hip rotators). Opens the outside of the hip.", "Lift one leg; hold the knee and the ankle|Draw the ankle across toward the opposite hip|Stand tall, hold briefly, step and switch", "Rounding the back>Bring the leg up to your chest, not your chest down to the leg|Pulling only the ankle>Support knee and ankle evenly so the knee isn't twisted"),
+  lungeTwist: ex("Front lunge with twist", "lungeTwist", "none", "hips", "Hip flexors, glutes and upper-back rotation. Links hips and trunk the way running does.", "Long step forward, drop the back knee toward the ground|Rotate the chest over the front knee, arms extended|Unwind and drive up into the next step", "Front knee collapsing in during the twist>Knee stays over the toes; rotate the ribs, not the knee|Short, choppy step>Step long enough that both knees reach about 90°"),
+  backLunge: ex("Back lunge", "backLunge", "none", "glutes", "Glutes and quads. Balance and hip control in a long stride position.", "Step back long and lower the back knee toward the ground|Front shin vertical, torso upright|Drive through the front heel to return", "Torso tipping forward>Hands on hips, chest up|Back knee slamming down>Lower with control and hover an inch off the ground"),
+  scoops: ex("Scoops", "scoops", "none", "hamstrings", "Hamstrings and calves. Dynamic hamstring stretch that prepares for leg swing.", "Step one heel out with the toes pulled up|Hinge with a flat back and sweep the arms low past the foot|Rise and alternate as you walk", "Rounding the spine to reach lower>Hinge from the hips; a flat back stretches more|Bending the front knee>Keep it straight, soft not locked"),
+  straightKick: ex("Straight leg kicks", "toySoldier", "none", "hamstrings", "Hamstrings and hip flexors. Active stride-length mobility.", "Kick a straight leg up toward the opposite hand|Stay tall and keep walking|Control the leg down; no slamming", "Leaning back to kick higher>Chest tall; only kick as high as posture allows|Bending the kicking knee>Lock it; lower height is fine"),
+  buttKick: ex("Butt kicks", "buttKick", "none", "hamstrings", "Hamstrings and quads. Quick heel recovery for an efficient running cycle.", "Quick heel to glute, knee pointing down|Stay on the balls of the feet|Fast, light contacts with running arms", "Knees drifting forward>Knee stays under the hip; heel comes straight up|Slow, heavy steps>Light and fast like a drum roll"),
+  aSkip: ex("A skips", "aSkip", "none", "hips", "Hip flexors, glutes and calves. Teaches knee drive and an active foot strike under the hip.", "Drive one knee to hip height, toes pulled up|Punch the foot down under the hips|Opposite arm drives; skip-skip rhythm", "Leaning back>Stay tall to slightly forward, hips over the contact|Landing out in front of the body>Strike down and slightly back so the foot lands under the hip"),
+  sideShuffle: ex("Side shuffle (with arm swings)", "shuffle", "none", "hips", "Glute medius and adductors. Lateral hip strength and coordination.", "Low athletic stance; push off the trailing foot|Feet never click together or cross|Swing arms overhead and down in rhythm", "Standing upright>Stay in a half squat|Feet crossing or clicking>Keep space between the feet each push", { v: FRONT }),
+  carioca: ex("Carioca (Karoke)", "carioca", "none", "hips", "Hip rotators and core. Trains hip rotation and quick feet.", "Move sideways; rear foot crosses in front, then behind|Rotate the hips, keep the shoulders square|Quick and light on the balls of the feet", "Shoulders turning with the hips>Arms out, chest facing forward|Looking down at the feet>Eyes up; go slower until it's smooth", { v: FRONT }),
+  bSkip: ex("B skips", "bSkip", "none", "hamstrings", "Hamstrings and hip flexors. The pawing action that pulls the ground back under the body.", "Drive the knee up like an A skip|Extend the lower leg, then claw it back down|Land under the hip on the ball of the foot", "Kicking the leg out and leaving it there>Snap it back down; the paw is the point|Leaning back to reach>Tall posture, quick rhythm"),
+  aSkipBack: ex("A skips backwards", "aSkipBack", "none", "hips", "Hip flexors and calves. Coordination and balance moving backward.", "Same knee drive as A skips while moving backward|Stay on the balls of the feet|Torso tall, arms driving", "Leaning too far back>Shoulders over hips|Big reaching steps>Small, quick steps under you"),
+  legSwing: ex("Leg swings", "legSwing", "none", "hips", "Hip flexors and hamstrings. Dynamic range for the stride.", "Hold a fence or partner; stand tall|Swing one leg forward and back from the hip|Build range gradually, 10–15 each leg", "Torso rocking with the leg>Chest stays still; only the hip moves|Swinging wildly>Smooth pendulum; build range gradually"),
+  lunges: ex("Lunges", "lunge", "none", "glutes", "Glutes, quads and hip flexors. Single-leg strength and stride-length mobility.", "Long step, drop the back knee toward the ground|Front knee over the ankle, torso upright|Drive through the front heel", "Front knee shooting past the toes or caving in>Take a longer step; knee tracks over the toes|Leaning forward>Chest tall, core tight"),
+  sideLunge: ex("Side lunges", "sideLunge", "none", "hips", "Adductors and glutes. Lateral hip mobility and strength.", "Step wide to the side and sit back into that hip|Other leg straight, both feet flat|Push back to center", "Knee caving in>Knee tracks over the toes|Heels lifting>Keep both feet flat; go less deep", { v: FRONT }),
+  sideSkip: ex("Side skips", "sideSkip", "none", "hips", "Glute medius and calves. Lateral power and coordination.", "Skip sideways, pushing off the trailing leg|Arms swing up and down|Stay light; don't cross the feet", "Low, flat skips>Drive up for height|Feet crossing>The leading foot leads the whole way", { v: FRONT }),
+  highKneeWalk: ex("High knee walks", "highKneeWalk", "none", "hips", "Hip flexors and balance. The slow version of knee drive.", "Lift the knee to hip height, toes up|Rise onto the toes of the standing leg|Slow and controlled", "Leaning back>Stand tall|Flat-footed standing leg>Up on the ball of the foot"),
+  bounding: ex("Bounding", "bounding", "none", "glutes", "Glutes, hamstrings and calves. Horizontal power and stride elasticity.", "Exaggerated running stride: push long and float|Drive the knee and opposite arm|Land under the hip and push again right away", "Landing heel-first out in front>Land midfoot under the body|Short, upright bounds>Drive forward, not just up"),
+  straightLeg: ex("Straight leg", "straightLeg", "none", "hamstrings", "Hamstrings and glutes. Teaches a pawing foot strike.", "Run with knees nearly straight|Pull the foot down and back under the hip|Quick, rhythmic contacts", "Leaning back>Slight forward lean|Reaching the foot far out front>Paw under the body"),
+  straightPop: ex("Straight leg pop", "straightPop", "none", "calves", "Calves, Achilles and hamstrings. Stiff, springy ground contact.", "Straight-leg run with a springy pop off the ground|Ankle stays stiff, toes up|Minimal ground time", "Soft ankles collapsing>Stiff ankle; bounce off the ball of the foot|Heavy landings>Quiet, quick contacts"),
+  slHopFB: ex("Single-leg hop (front to back)", "slHopFB", "none", "calves", "Calves, quads and ankle stabilizers. Single-leg landing control and reactive strength.", "Stand on one leg, slight knee bend|Hop forward and back over a line|Land softly on the ball of the foot, knee over toes", "Knee caving on landing>Land with the knee over the 2nd toe|Stiff, loud landings>Absorb through ankle, knee and hip"),
+  slHopSS: ex("Single-leg hop (side to side)", "slHopSS", "none", "hips", "Glute medius and ankle stabilizers. Side-to-side stability on one leg.", "Hop side to side over a line on one leg|Keep the hips level|Quick, light contacts", "Hip dropping on landing>Squeeze the standing-leg glute|Big, slow hops>Small and quick", { v: FRONT }),
+  slHopDiag: ex("Single-leg hop (diagonal)", "slHopDiag", "none", "calves", "Ankles, knees and hips in several directions. Prepares the legs for uneven ground.", "Hop diagonally forward and back on one leg|Stick each landing for a beat|Use the arms for balance", "Losing balance>Shorten the hop|Torso twisting>Face forward the whole time"),
+  skipsHeight: ex("Skips for height", "skipHeight", "none", "calves", "Calves and glutes. Vertical power.", "Skip with an explosive push upward|Drive the knee and opposite arm high|Land and repeat in rhythm", "Skipping for distance instead of height>Think 'up' every skip|Lazy arms>Punch the arm up hard"),
+  figureSkaters: ex("Figure skaters", "skaters", "none", "glutes", "Glute medius and quads. Lateral power and landing stability.", "Bound sideways from one leg to the other|Land on one foot, trail leg behind|Stick the landing, then go", "Knee caving on landing>Knee over toes, hips back|Upright landing>Sit into the hip", { v: FRONT }),
+  squatJumps: ex("Squat jumps", "jumpSquat", "none", "quads", "Quads, glutes and calves. Explosive hip, knee and ankle extension.", "Squat to about half depth, arms back|Explode up, arms overhead|Land soft and reset", "Landing stiff-legged>Land quietly with knees bent|Knees caving>Push the knees out"),
+  hurdleHops: ex("Hurdle hops", "hurdleHop", "hurdle", "calves", "Calves, quads and hip flexors. Reactive, springy strength.", "Two-foot jump over each hurdle|Pull the knees up|Rebound quickly off the ground", "Extra stutter bounces between hurdles>One quick contact, then go|Landing on the heels>Land on the balls of the feet"),
+  lHold: ex("L-stretch hold", "lHold", "none", "hamstrings", "Hamstrings and glutes. Flexibility for clearing barriers.", "Lie on your back, one leg vertical, the other flat|Both knees straight|Breathe and relax into it", "Bottom leg lifting>Press it into the ground|Bending the top knee>Straight leg, even if lower", { d: "2 × 30 sec each leg" }),
+  lLift: ex("L-stretch leg lift", "lLift", "none", "hips", "Hip flexors and hamstrings. Active flexibility you can use in a barrier stride.", "Raise the straight leg to vertical|Lower slowly without touching|10 each leg", "Using momentum>2 seconds up, 2 seconds down|Low back arching>Brace the core, back flat"),
+  ironCross: ex("Iron cross", "ironCross", "none", "hips", "Glutes, outer hip and low-back rotation.", "Lie on your back, arms out wide|Swing a straight leg across the body toward the opposite hand|Keep both shoulders down", "Shoulders lifting>Keep both shoulders pinned flat|Bending the knee>Straight leg; go less far"),
+  rollOver: ex("L-stretch roll over", "rollOver", "none", "back", "Hamstrings, low back and spinal mobility.", "Roll the legs overhead, toes toward the floor behind you|Arms flat on the ground for support|Roll down one vertebra at a time", "Weight on the neck>Weight on the upper back; never turn the head|Rolling down fast>Slow and controlled"),
+  sideRaise: ex("Side straight leg raise", "sideRaise", "none", "hips", "Glute medius. Pelvic stability so the hip doesn't drop each stride.", "Lie on your side, hips stacked|Lift the top leg straight, slightly behind the body|Lower slowly", "Leg drifting forward>Keep it in line or slightly back|Hips rolling back>Stack the hips and brace", { v: SIDEV }),
+  sideRaiseIn: ex("Side straight leg raise (foot tilted inward)", "sideRaise", "none", "hips", "Glute medius with the hip turned in. Shifts emphasis to the front fibers of the side hip.", "Same setup, toes tilted slightly down|Lift with the heel leading|Lower slowly", "Turning the whole leg instead of the foot>Rotate from the hip, small tilt only|Hiking the hip toward the ribs>Keep the waist long", { v: SIDEV }),
+  sideRaiseOut: ex("Side straight leg raise (foot tilted outward)", "sideRaise", "none", "hips", "Glute medius with the hip turned out. Brings in the hip rotators.", "Same setup, toes tilted slightly up|Lift straight up, leg in line|Lower slowly", "Leg drifting forward into a hip-flexor lift>Keep the leg in line with the body|Rushing>2 seconds up, 2 seconds down", { v: SIDEV }),
+  clams: ex("Clams", "clam", "none", "glutes", "Glute medius and hip external rotators. Stops the knee caving in.", "Side-lying, knees bent, feet together|Open the top knee like a clamshell|Close with control", "Hips rolling back to open further>Keep the hips stacked; small range is fine|Feet separating>Heels stay together", { v: SIDEV }),
+  revClams: ex("Reverse clams", "revClam", "none", "hips", "Hip internal rotators and glute medius. Balances the hip.", "Side-lying, knees together|Lift the top foot while the knees stay touching|Lower slowly", "Knees separating>Squeeze the knees together|Rolling the hips>Stay stacked", { v: SIDEV }),
+  a4Straight: ex("All 4s leg straight back", "a4Straight", "none", "glutes", "Glute max and low back stability.", "Hands under shoulders, knees under hips|Extend one leg straight back to hip height|Return without rocking", "Lifting above hip height and arching>Stop at hip height; ribs in|Shifting weight to one side>Stay centered"),
+  a4Hinged: ex("All 4s leg hinged back", "a4Hinged", "none", "glutes", "Glute max (isolated, knee bent).", "Keep the knee bent 90°|Press the heel up toward the ceiling|Lower under control", "Arching the low back>Brace the core, keep the back flat|Swinging the leg>Squeeze at the top for a beat"),
+  a4Hydrant: ex("All 4s fire hydrants", "a4Hydrant", "none", "hips", "Glute medius and hip abductors.", "Knee stays bent 90°|Lift the knee out to the side|Lower with control", "Leaning the torso away>Keep weight centered over both hands|Rotating the hips>Keep the pelvis level", { v: "The knee lifts out to the side; from this side view you see it rise and open." }),
+  a4CircFront: ex("All 4s leg circles front", "a4CircF", "none", "hips", "Hip mobility through the full range; glute med and hip flexors.", "Draw a big circle with the knee, moving forward|Keep the back still|Slow and smooth", "Back rocking>Brace the core|Tiny circles>Make the biggest controlled circle"),
+  a4CircBack: ex("All 4s leg circles back", "a4CircB", "none", "hips", "Hip mobility in reverse; glutes and rotators.", "Same circle, reverse direction|Back stays flat|Move slowly", "Rushing>Slow, even speed|Shifting hips>Keep hips square"),
+  a4Donkey: ex("All 4s donkey whips", "donkey", "none", "glutes", "Glute max power and hip extension speed.", "Pull the knee toward the chest|Whip the leg back and up|Control the return", "Overarching at the top>Stop at hip height|Losing control>Smooth, rhythmic whips"),
+  h2Front: ex("Front 2 legs in box", "h2Front", "hurdle", "hips", "Hip flexors, hip mobility and balance. Both feet land between each hurdle.", "Tall posture, high knee over each hurdle|Both feet land in each box|Trail leg follows the lead", "Leaning back>Stay tall with the hips forward|Clipping the hurdles>Lift the knee higher", { d: "2 times through" }),
+  hSingle: ex("Front single leg in box", "hSingle", "hurdle", "hips", "Hip flexors and rhythm. One foot per box.", "One foot lands per box|High knee drive|Stay tall and rhythmic", "Looking down>Eyes ahead|Low knees>Knee above the bar"),
+  h2Back: ex("Back 2 legs in box", "h2Back", "hurdle", "hips", "Hip extensors and rotators moving backward.", "Move backward over the hurdles|Lift the knee up and around|Both feet land in each box", "Turning the head too much>Glance only|Leaning back>Chest over hips"),
+  hPenguins: ex("Front penguins", "hPenguin", "hurdle", "hips", "Hip abductors and rotators; trail-leg mobility.", "Lead with the trail-leg action|Knee comes up and around the side|Keep the hips level", "Leaning sideways>Stay upright|Small range>Open the hip fully"),
+  hSideSkips: ex("Side skips (both directions)", "hSide", "hurdle", "hips", "Lateral hip power and coordination.", "Skip sideways over each hurdle|Lead knee up|Go both directions", "Crossing the feet>Lead foot leads|Clipping hurdles>More height", { v: FRONT }),
+  overUnders: ex("Over-unders", "overUnder", "hurdle", "hips", "Full hip mobility, flexibility and coordination.", "Step over one hurdle|Duck under the next in a deep lunge|Keep the chest up", "Rounding the back under>Lower the hips, not the chest|Rushing>Control each step"),
+  toeVars: ex("Toe walk variations", "toeVars", "none", "calves", "Calves, shin muscles and foot arch from every angle.", "Toes, toes in, toes out, heels, heels in, heels out|High on the toes or heels the whole time|Short controlled steps", "Losing height on the toes>Shorter distance, stay high|Rushing the variations>Each variation crisp"),
+  calfRaise: ex("Calf raises (single & both legs)", "calfRaise", "none", "calves", "Gastrocnemius and soleus. Push-off strength and Achilles health.", "Rise as high as possible|Pause at the top|Lower slowly", "Bouncing>3 seconds down|Rolling to the outside of the foot>Pressure through the big toe"),
+  calfDown: ex("Calf raises (from neutral down)", "calfDown", "step", "calves", "Calves and Achilles (eccentric).", "Balls of the feet on the step edge|Lower the heels below the step slowly|Rise back to neutral", "Dropping fast>Slow 3-count lowering|Bending the knees>Legs straight"),
+  hipHike: ex("Hip hikes on step", "hipHike", "step", "hips", "Glute medius and hip stability on the standing leg.", "Stand on one leg on a step|Let the free hip drop, then hike it up|Keep the standing knee straight", "Bending the standing knee>Lock it; move from the hip|Leaning the trunk>Stay upright", { v: "The free leg hangs off the step; the hip drops and lifts." }),
+  calfStretch: ex("Calf stretches", "calfStretch", "wall", "calves", "Calves and Achilles. Step down, against the wall, and foot against the wall.", "Back heel down, back knee straight|Lean in until you feel a stretch|Hold, breathe, then bend the knee to hit the lower calf", "Back heel lifting>Shorten the stance|Back foot turned out>Point the toes straight forward"),
+  ldSingle: ex("Single leg in box", "ldSingle", "ladder", "calves", "Calves, hip flexors and foot speed. Trains quick, light contacts and a fast turnover.", "One foot lands in each box, like quick running|Stay on the balls of the feet with a slight forward lean|Pump the arms in rhythm with the feet", "Watching your feet the whole way>Glance once at the start, then eyes 10 feet ahead|Loud, heavy steps>Think 'hot ground'; tap and lift"),
+  ldTwo: ex("Two legs in box", "ldTwo", "ladder", "calves", "Calves and coordination. Both feet touch inside every box for maximum foot speed.", "Right-left in every box|Short, fast steps; knees just above ankle height|Arms stay quick and relaxed", "Skipping a box or a foot>Slow down until every box gets two touches, then speed up|Standing straight up>Hold an athletic stance with a slight forward lean"),
+  ickey: ex("Ickey shuffle", "ickey", "ladder", "calves", "Calves, adductors and coordination. Quick lateral rhythm while moving forward.", "In-in-out pattern: both feet in, one foot out the side|Stay low and light on the balls of the feet|Keep a steady 1-2-3 rhythm", "Losing the pattern at speed>Say 'in-in-out' out loud and start slow|Flat-footed steps>Stay up on the forefoot the whole time"),
+  inOutHops: ex("In-out hops", "inOutHops", "ladder", "calves", "Calves and Achilles. Springy two-foot hopping with stiff ankles.", "Hop feet wide (outside the ladder), then together (inside)|Bounce off the ground quickly|Keep hips and shoulders square", "Long, sinking ground contacts>Short, springy contacts; ankles stay stiff|Landing on the heels>Land on the balls of the feet", { v: FRONT }),
+  hipTwist: ex("Hip twist step", "hipTwist", "ladder", "core", "Obliques and hip rotators. Separates hip rotation from the upper body.", "Small hops, turning the hips side to side|Shoulders and chest stay facing forward|Arms out for balance", "Shoulders turning with the hips>Fix your eyes ahead and keep the chest still|Big, slow hops>Small, quick hops just off the ground"),
+  ldSideways: ex("Sideways", "ldSideways", "ladder", "hips", "Glute medius, adductors and lateral foot speed.", "Face sideways; both feet step into each box|Lead foot leads, trail foot follows|Stay low with quick feet", "Crossing the feet>Lead foot always moves first|Standing tall>Quarter squat the whole way"),
+  ldInOuts: ex("In-outs", "inOuts", "ladder", "calves", "Calves and coordination. Fast stepping in and out of each box.", "Step in-in, then out-out of each box|Fast, light steps|Tall posture, arms quick", "Missing boxes as you speed up>Master the pattern slow first|Heavy, stomping steps>Light taps on the forefoot"),
+  ickeySide: ex("Ickey shuffle sideways", "ickeySide", "ladder", "calves", "Lateral coordination, calves and hip control.", "Ickey in-in-out pattern while moving sideways|Quick rhythm, low stance|Eyes up", "Losing rhythm>Slow down and count out loud|Watching the feet>Eyes up, feel the rungs"),
+  bridgeHold: ex("Bridge hold", "bridgeHold", "none", "glutes", "Glute max and hamstrings endurance. Keeps the hips extended late in races when form breaks down.", "Feet flat, heels close, drive hips up to a straight line|Squeeze glutes hard the whole hold|Ribs down and breathe steadily", "Hips sagging as you tire>Squeeze harder or lower slightly; no sag|Arching the back to look higher>Ribs down; straight line from knees to shoulders", { d: "2 × 30 sec" }),
+  popUps: ex("Pop-ups", "popUps", "none", "glutes", "Glute max power. Fast hip extension like the push-off in a stride.", "Start in a bridge, hips just off the floor|Pop the hips up fast with a glute squeeze|Lower under control to just off the floor", "Low back doing the work>Glutes squeeze first, then hips rise|Slow, lazy reps>Each rep is an explosive pop"),
+  slStraighten: ex("Single-leg straighten", "slStraighten", "none", "glutes", "Single-leg glute strength and core stability.", "Bridge up on both feet|Straighten one leg in line with the body|Hips stay level, then bend back in", "Hip dropping on the straight-leg side>Squeeze the support glute and keep hips level|Rushing>2-second straighten, 2-second return"),
+  marching: ex("Marching", "marching", "none", "glutes", "Glute stability and anti-rotation core.", "Bridge up|Lift one knee toward the chest, foot down, then the other|Hips stay high and level", "Hips dropping when a foot lifts>Squeeze harder on the support side|Fast marching>Slow and controlled"),
+  slPopUps: ex("Single-leg pop-ups", "slPopUps", "none", "glutes", "Single-leg glute power, like toe-off.", "One leg extended up, other foot planted|Pop the hips up off the planted heel|Lower to just off the floor", "Hips twisting>Keep both hip bones level|Pushing through the toes>Drive through the heel"),
+  slSide: ex("Single leg to the side", "slSide", "none", "hips", "Glute medius and hip stability in the bridge.", "Bridge up with one leg straight|Move the straight leg out to the side and back|Hips stay up and level", "Hips dropping as the leg moves>Keep the glute squeeze|Rotating the pelvis>Stay square to the ceiling"),
+  frontPlank: ex("Front plank", "frontPlank", "none", "core", "Abs and deep core. Keeps the trunk stable so leg power isn't lost while running.", "Forearms under shoulders, elbows at 90°|Straight line from head to heels|Squeeze glutes, brace abs as if bracing for a punch", "Hips sagging toward the floor>Squeeze glutes and tuck the pelvis|Hips piked high>Lower until shoulders, hips and heels line up"),
+  sidePlank: ex("Side plank", "sidePlank", "none", "core", "Obliques and glute medius. Controls side-to-side hip drop in the stride.", "Elbow under shoulder, feet stacked|Lift hips into a straight line|Top arm up, body facing forward", "Hips dropping>Push the hip up toward the ceiling|Rolling chest toward the floor>Stack shoulders and hips"),
+  sidePlank2: ex("Other side plank", "sidePlank", "none", "core", "Obliques and glute medius on the opposite side.", "Switch to the other elbow|Hips high, body in a straight line|Breathe steadily", "Hips sagging as you tire>Drive the bottom hip up|Head drooping>Neck long, in line with the spine", { f: true }),
+  backPlank: ex("Back plank", "backPlank", "none", "glutes", "Glutes, hamstrings and the back of the core.", "Face up, hands under shoulders, legs long|Lift hips into a straight line|Squeeze glutes, chest open", "Hips sagging>Squeeze glutes and push hips up|Head dropped back>Neutral neck, eyes to the ceiling"),
+  fullPlank: ex("Full-arm plank", "fullPlank", "none", "core", "Core and shoulder stability.", "Hands under shoulders, arms straight|Straight line from head to heels|Push the floor away and brace", "Hips sagging>Glutes on, ribs down|Shoulders shrugged up>Push the floor away; shoulders away from ears"),
+  forearmToFull: ex("Forearm to full plank", "forearmToFull", "none", "shoulders", "Shoulders, triceps and anti-rotation core.", "Start on the forearms|Press up to the hands one arm at a time|Lower back to the forearms; alternate the lead arm", "Hips rocking side to side>Widen the feet and brace|Rushing>Smooth, controlled transitions"),
+  walkingPlank: ex("Walking plank", "walkPlank", "none", "shoulders", "Shoulders and core under movement.", "Full plank|Walk the hands a few inches at a time|Hips steady and level", "Hips swaying>Brace and widen the feet|Big hand steps>Small steps"),
+  shoulderTaps: ex("Plank with shoulder taps", "taps", "none", "core", "Anti-rotation core and shoulder stability.", "Full plank, feet wider than hips|Tap the opposite shoulder|Hips stay still", "Hips rocking with each tap>Widen the feet and squeeze glutes|Fast, sloppy taps>Slow, deliberate taps"),
+  crunches: ex("Crunches", "crunch", "none", "core", "Rectus abdominis (front abs).", "Knees bent, feet flat, hands lightly behind the head|Curl the shoulder blades off the floor|Lower slowly", "Pulling the head with the hands>Fingertips light; look at the ceiling|Swinging up with momentum>Slow up, slower down"),
+  penguins: ex("Penguins", "penguins", "none", "core", "Obliques.", "Knees bent, shoulders curled off the floor|Reach one hand to the same-side heel, then the other|Stay curled the whole set", "Head dropping between reaches>Keep the shoulders up|Rushing>Controlled side-to-side reach"),
+  lemonSqueezers: ex("Lemon squeezers", "lemon", "none", "core", "Abs and hip flexors.", "Lie long, arms overhead|Bring knees and chest together|Extend back out without touching down", "Low back arching on the extend>Press it into the floor|Swinging>Control each rep"),
+  bicycles: ex("Bicycles", "bicycle", "none", "core", "Obliques and abs.", "Shoulders up, hands lightly behind head|Elbow toward the opposite knee, other leg extends|Rotate through the ribs", "Pulling the neck>Light fingertips|Pedaling fast>Slow, full rotations"),
+  vUp: ex("V-up", "vUp", "none", "core", "Abs and hip flexors.", "Lie long, arms overhead|Lift arms and straight legs to meet|Lower with control", "Bending knees>Keep legs straight; bend only if needed|Crashing down>Lower slowly"),
+  elbowKnee: ex("Elbow-to-opposite-knee crunch", "elbowKnee", "none", "core", "Obliques.", "Knees bent, hands behind head|Lift one knee and crunch the opposite elbow toward it|Alternate sides", "Yanking the neck>Lead with the shoulder|Rushing>Pause at the crunch"),
+  birdDog: ex("Bird dog", "birdDog", "none", "back", "Low back and glute stability.", "Hands under shoulders, knees under hips|Reach one arm and the opposite leg long|Hold a beat, return, switch", "Arching the back>Flat back; leg only to hip height|Shifting weight>Stay centered"),
+  flutterKicks: ex("Flutter kicks", "flutter", "none", "core", "Lower abs and hip flexors.", "Low back pressed down|Legs straight, small fast kicks|Hands under hips if needed", "Back arching>Raise the legs higher or put hands under hips|Big kicks>Small and fast"),
+  deadBug: ex("Dead bug", "deadBug", "none", "core", "Deep core (transverse abdominis) holding the pelvis still while limbs move, like running.", "Lie on back, knees and hips at 90°, arms up|Lower opposite arm and leg|Keep the back flat on the floor", "Back arching off the floor>Shorten the range|Moving fast>Slow, with an exhale"),
+  russianTwists: ex("Russian twists", "russian", "ball", "core", "Obliques and rotational core control.", "Sit tall and lean back about 45°, feet down or lifted|Rotate the ball side to side, eyes following it|Keep the chest proud the whole time", "Rounding the back>Tall chest; lean back less|Moving only the arms>Rotate the ribs, not just the hands"),
+  sixInches: ex("Six inches", "sixInches", "none", "core", "Lower abs and hip flexors.", "Lie on your back, hands under hips if needed|Lift straight legs 6 inches off the floor|Hold, low back pressed down", "Low back arching>Press it down|Holding your breath>Breathe steadily"),
+  squat: ex("Squat", "backSquat", "barbellBack", "quads", "Quads, glutes and adductors, with the trunk bracing. Builds the leg strength behind hills, surges and the final kick.", "Bar on the upper back (not the neck), feet shoulder-width, big breath and brace|Sit down and back with knees tracking over the toes, to thighs about parallel|Drive up through the whole foot, chest and hips rising together", "Knees caving in on the way up>Spread the floor with your feet; knees push out over the toes|Heels lifting and weight on the toes>Keep weight midfoot to heel; widen the stance or reduce depth slightly|Chest collapsing at the bottom>Brace before each rep and lead the drive with the upper back"),
+  shoulderPress: ex("Shoulder press", "press", "barbell", "shoulders", "Deltoids, triceps and upper back, with the core resisting arching. Supports a strong, relaxed arm carriage.", "Bar at chin height, grip just outside the shoulders, elbows slightly in front|Squeeze glutes and brace, then press straight up, moving the head back out of the way|Finish with the bar over the middle of the foot, biceps by the ears", "Leaning back and arching the low back>Squeeze glutes and keep ribs down; lighter weight if needed|Bar drifting forward away from the face>Press close to the face and push the head through at the top"),
+  bulgarian: ex("Bulgarian split squat", "bulgarian", "benchRear", "quads", "Quads and glutes of the front leg, with a hip-flexor stretch on the back leg. Single-leg strength that carries straight into the stride.", "Rear foot laces-down on the bench, front foot far enough forward to drop straight down|Lower until the back knee nearly touches the floor, torso slightly forward|Drive through the front heel; the back leg is just a kickstand", "Front knee caving in>Keep the knee over the 2nd and 3rd toes|Pushing off the back foot>Shift weight onto the front leg about 80/20|Stance too short so the heel lifts>Step the front foot farther out"),
+  bentRow: ex("Bent-over row", "bentRow", "barbell", "back", "Lats, rhomboids and rear shoulders, with the hamstrings holding the hinge. Builds posture that holds up late in races.", "Hinge to about 45°, soft knees, flat back|Row the bar to the lower ribs, elbows driving back|Squeeze the shoulder blades, lower under control", "Rounding the back>Chest proud and brace; reduce the weight|Heaving with the hips>Torso angle stays fixed; only the arms move"),
+  pushUps: ex("Push-ups", "pushUp", "none", "chest", "Chest, triceps and front shoulders, with the whole core holding a plank.", "Hands just outside the shoulders, body in a straight line|Lower the chest to about fist height, elbows at about 45°|Push the floor away to full lockout", "Hips sagging or piking>Squeeze glutes and brace as in a plank|Elbows flared straight out>Tuck them to about 45° to protect the shoulders|Half reps>Full range; drop to the knees if needed to keep the reps clean", { d: "3 × 25 (Coach Baker has also written 3 × 20)" }),
+  pullUps: ex("Pull-ups", "pullUp", "bar", "back", "Lats, biceps, grip and the shoulder blade muscles.", "Start from a full hang, shoulders active, not shrugged|Pull the elbows down to the ribs until the chin clears the bar|Lower all the way to straight arms", "Kipping or swinging>Strict reps; brace the core and cross the ankles|Half reps that stop short>Full hang to chin over the bar; use a band if needed", { d: "3 × max" }),
+  boxJumps: ex("Box jump series", "boxJump", "box", "full", "Glutes, quads and calves working together. Trains explosive power and soft landings.", "Swing the arms back as the hips load|Explode up and pull the knees to land on top of the box|Land soft in a half squat, stand tall, then step down", "Landing hard and loud>Land quietly with knees bent and over the toes|Jumping back down off the box>Step down to save the Achilles and knees|Box too high so you land in a deep squat>Pick a height you land on in a half squat", { d: "3 sets (reps per series aren't written down anywhere)" }),
+  jumpShrug: ex("Jump shrug", "jumpShrug", "barbell", "full", "Glutes, hamstrings, quads, calves and traps. Trains fast hip, knee and ankle extension together.", "Bar at mid-thigh, hips back, arms long|Jump straight up and shrug the shoulders to the ears|Land softly with knees bent", "Pulling with the arms>Arms stay long like ropes; the legs move the bar|Leaning back at the top>Jump straight up, bar close to the body"),
+  inclineDB: ex("Incline DB press", "incline", "incline", "chest", "Upper chest, front shoulders and triceps.", "Bench at about 30–45°, feet flat, shoulder blades pinched|Lower the dumbbells to the upper chest, elbows at about 45°|Press up and slightly in over the chest", "Elbows flared out at 90°>Tuck them to about 45°|Bouncing the weights at the bottom>Pause briefly, then press|Low back arching off the bench>Glutes on the bench, ribs down"),
+  jumpSquat: ex("Jump squat", "jumpSquat", "none", "quads", "Quads, glutes and calves. Explosive leg power.", "Squat to about half depth, arms back|Explode up, arms driving overhead|Land softly in a half squat and reset", "Landing stiff-legged>Land quietly with ankles, knees and hips bent|Knees caving in>Push the knees out on the load and the landing"),
+  dbFlys: ex("DB flys", "fly", "bench", "chest", "Chest and front shoulders.", "Lie flat, dumbbells over the chest, elbows slightly bent|Open the arms wide in an arc until you feel a chest stretch|Hug them back together over the chest", "Bending the elbows so it becomes a press>Lock in a soft bend and keep it|Going too heavy and too deep>Light weight; stop when the arms are level with the body"),
+  sideStepUp: ex("Side step-up", "stepUp", "box", "glutes", "Glute medius and quads. Strength for side-to-side hip control.", "Stand beside the box, near foot on top|Drive up through the box foot to stand tall|Lower the other foot slowly to the floor", "Pushing off the bottom foot>Lift the floor toes; the box leg does all the work|Knee caving in>Knee over toes the whole way|Dropping down fast>2-3 seconds down", { v: "Drawn from the side; the athlete stands beside the box." }),
+  lyingTricep: ex("Lying overhead tricep press", "tricep", "bench", "arms", "Triceps.", "Lie flat, dumbbells straight over the shoulders|Bend only at the elbows to lower behind the head|Extend back to straight arms", "Elbows flaring out>Keep elbows pointing up and in|Upper arms moving>Upper arms stay still; only the forearms move"),
+  trapDL: ex("Trap bar deadlift", "trapDL", "trapbar", "glutes", "Glutes, hamstrings, quads and back. Total-body strength with less strain on the low back.", "Stand in the center, hips back, grip the handles, chest up|Push the floor away and stand tall|Squeeze the glutes at the top; don't lean back", "Rounding the back>Chest up, brace before lifting|Hips rising first>Chest and hips rise together|Leaning back at the top>Stand tall and squeeze the glutes"),
+  runnersArms: ex("Runners arms", "runArms", "dumbbells", "shoulders", "Shoulders, upper back and the arm swing that balances the legs.", "Light dumbbells, elbows at about 90°|Swing from the shoulder, cheek to back pocket|Shoulders relaxed and down", "Arms crossing the body>Swing straight forward and back|Shrugging and tensing up>Relax the shoulders and hands"),
+  slRDL: ex("Single-leg RDL", "slRDL", "dumbbells", "hamstrings", "Hamstrings, glutes and ankle-foot balance.", "Soft knee on the standing leg|Hinge forward as the back leg lifts long, back flat|Stand tall by squeezing the standing-leg glute", "Rounding the back to reach lower>Hinge only as far as the back stays flat|Hip opening to the side>Point the back toes at the floor"),
+  pushPress: ex("Push press", "pushPress", "barbell", "shoulders", "Shoulders, triceps and leg drive.", "Bar in the front rack|Dip a few inches at the knees, torso upright|Drive up through the legs and press the bar overhead", "Dipping too deep or forward>Short, straight-down dip|Bar drifting forward>Keep it over the middle of the foot"),
+  hangClean: ex("Hang power clean", "clean", "barbell", "full", "Glutes, hamstrings, quads, calves, traps and upper back. Total-body power.", "Bar at mid-thigh, hips back, arms long|Jump and shrug, the bar stays close|Elbows whip around fast to catch the bar on the shoulders in a quarter squat", "Pulling early with the arms>Hips and legs move the bar first|Slow elbows so the bar crashes>Whip the elbows forward fast|Bar swinging away from the body>Keep it close"),
+  saDBRow: ex("Single-arm DB row", "dbRow", "benchRow", "back", "Lats and upper back.", "One knee and hand on the bench, back flat|Row the dumbbell to the hip|Lower to a long arm under control", "Rotating the torso to lift>Keep shoulders and hips square to the floor|Jerking the weight>Smooth pull and a slow lower")
+};
+const ALL6 = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const SEGS = [
+  { id: "act", name: "3:15 Activation", badge: "Mon–Sat", days: ALL6, dose: "Every practice at 3:15", ids: ["rollFoot", "hip9090", "kneePull", "hamRope", "sideRope", "actBridge", "bandKick", "bandClam", "monster"] },
+  { id: "wu1", name: "Warm Up 1", badge: "Pre-run", days: ALL6, dose: "Before the run", ids: ["bridge10", "sitRot", "squat5", "gluteEngage", "toeWalk", "heelWalk", "quadPull", "kneeHug", "crossGrab", "lungeTwist", "backLunge", "scoops", "straightKick", "buttKick", "aSkip", "sideShuffle", "carioca", "bSkip", "aSkipBack", "legSwing"] },
+  { id: "wu2", name: "Warm Up 2", badge: "Pre-run", days: ALL6, dose: "Before the run", ids: ["lunges", "sideLunge", "scoops", "kneeHug", "quadPull", "aSkip", "sideSkip", "bSkip"] },
+  { id: "wu3", name: "Warm Up 3", badge: "Pre-run", days: ALL6, dose: "Before the run", ids: ["highKneeWalk", "bounding", "straightLeg", "straightPop", "aSkip", "bSkip", "aSkipBack", "legSwing"] },
+  { id: "ply", name: "Plyos", badge: "Mon", days: ["Mon"], dose: "Mondays", ids: ["slHopFB", "slHopSS", "slHopDiag", "bounding", "skipsHeight", "figureSkaters", "squatJumps", "hurdleHops"] },
+  { id: "stp", name: "Steeple / L-Stretch", badge: "Mon", days: ["Mon"], dose: "10× each leg", ids: ["lHold", "lLift", "ironCross", "rollOver"] },
+  { id: "myr", name: "Myrtle", badge: "Mon · Tue · Fri", days: ["Mon", "Tue", "Fri"], dose: "10× each leg", ids: ["sideRaise", "sideRaiseIn", "sideRaiseOut", "clams", "revClams", "a4Straight", "a4Hinged", "a4Hydrant", "a4CircFront", "a4CircBack", "a4Donkey"] },
+  { id: "hur", name: "Hurdles", badge: "Mon · Tue · Fri", days: ["Mon", "Tue", "Fri"], dose: "2× through", ids: ["h2Front", "hSingle", "h2Back", "hPenguins", "hSideSkips", "overUnders"] },
+  { id: "fa", name: "Foot & Ankle", badge: "Mon", days: ["Mon"], dose: "Mondays", ids: ["toeVars", "calfRaise", "calfDown", "hipHike", "calfStretch"] },
+  { id: "lad", name: "Ladders", badge: "Tue · Fri", days: ["Tue", "Fri"], dose: "2× through", ids: ["ldSingle", "ldTwo", "ickey", "inOutHops", "hipTwist", "ldSideways", "ldInOuts", "ickeySide"] },
+  { id: "brg", name: "Bridges", badge: "Wed · Sat", days: ["Wed", "Sat"], dose: "10 each leg", ids: ["bridgeHold", "popUps", "slStraighten", "marching", "slPopUps", "slSide"] },
+  { id: "c1", name: "Core 1", badge: "Tue · Wed · Sat", days: ["Tue", "Wed", "Sat"], dose: "60-second planks", dd: "60 sec", ids: ["frontPlank", "sidePlank", "sidePlank2", "backPlank", "fullPlank", "forearmToFull", "walkingPlank", "shoulderTaps"] },
+  { id: "c2", name: "Core 2", badge: "Thu", days: ["Thu"], dose: "60 seconds each", dd: "60 sec", ids: ["crunches", "penguins", "lemonSqueezers", "bicycles", "vUp", "elbowKnee", "birdDog", "flutterKicks"] },
+  { id: "c3", name: "Core 3", badge: "Fri", days: ["Fri"], dose: "3 × 60-second circuit", dd: "3 × 60 sec circuit", ids: ["deadBug", "russianTwists", "sixInches"] },
+  { id: "l1", name: "Lift 1", badge: "Wed · Sat", days: ["Wed", "Sat"], dose: "3 × 6 weighted · 3 × 25 push-ups · 3 × max pull-ups", dd: "3 × 6", ids: ["squat", "shoulderPress", "bulgarian", "bentRow", "pushUps", "pullUps"] },
+  { id: "l2", name: "Lift 2", badge: "Wed · Sat", days: ["Wed", "Sat"], dose: "3 sets · usual 3 × 6 weighted · 3 × 25 push-ups · 3 × max pull-ups", dd: "3 × 6 (Coach Baker's usual)", ids: ["boxJumps", "pushUps", "pullUps", "jumpShrug", "inclineDB", "jumpSquat", "dbFlys", "sideStepUp", "lyingTricep"] },
+  { id: "l3", name: "Lift 3", badge: "Wed · Sat", days: ["Wed", "Sat"], dose: "3 sets", dd: "3 sets", ids: ["trapDL", "runnersArms", "slRDL", "pushPress", "pushUps", "pullUps"] },
+  { id: "l4", name: "Lift 4", badge: "Wed · Sat", days: ["Wed", "Sat"], dose: "3 sets", dd: "3 sets", ids: ["hangClean", "saDBRow", "lunges", "inclineDB", "pushUps", "pullUps"] }
+];
+const UNIQUE = Object.keys(EX).length;
+const ZL = { glutes: "Glutes", quads: "Quads", hamstrings: "Hamstrings", calves: "Calves, ankles and feet", hips: "Hips", core: "Core", shoulders: "Shoulders", chest: "Chest", back: "Back", arms: "Arms (triceps)", full: "Full body" };
+const FN = ["l", "tw", "nt", "ns", "ft", "fs", "na", "nf", "fa", "ff", "dx", "lf", "pl"];
+const FD = [0, 0, 4, 4, 4, 4, 8, 8, 8, 8, 0, 0, 0];
+const fv = (o) => FD.map((d, i) => o[FN[i]] !== undefined ? o[FN[i]] : d);
+const fr = (...a) => a.map((o) => ["", fv(o)]);
+const SQ = { nt: 16, ns: 3, ft: 16, fs: 3 };
+const FR = {
+  hip9090: fr({ nt: 48, ns: 70, ft: -22, fs: -45 }, { nt: -22, ns: -45, ft: 48, fs: 70 }),
+  sitRot: fr({}, { nt: 52, ns: 60 }, {}),
+  sideRope: fr({ nt: 45, ns: 45 }, {}),
+  standClam: fr({ nt: 22, ns: -6 }, { nt: 6 }),
+  monster: fr({ nt: 24, ns: 22, ft: 8, fs: 8 }, { nt: 8, ns: 8, ft: 24, fs: 22 }),
+  squat: fr(SQ, { nt: 6, ns: 5, ft: 6, fs: 5 }),
+  backSquat: fr(SQ, { nt: 6, ns: 5, ft: 6, fs: 5 }),
+  jumpSquat: fr(SQ, { nt: 3, ns: 3, ft: 3, fs: 3 }, SQ),
+  boxJump: fr(SQ, { nt: 3, ns: 3, ft: 3, fs: 3 }, SQ, {}, {}),
+  lungeTwist: fr({ nt: 6, ns: 6, ft: 6, fs: 6 }, { tw: 75, na: 55, nf: 55, fa: 55, ff: 55 }, {}),
+  press: fr({ na: 14, nf: 6, fa: 14, ff: 6 }, { na: 45, nf: 8, fa: 45, ff: 8 }),
+  pushPress: fr({ na: 25, nf: 8, fa: 25, ff: 8, nt: 8, ft: 8 }, { na: 12, nf: 8, fa: 12, ff: 8 }, { na: 25, nf: 8, fa: 25, ff: 8 }),
+  bentRow: fr({ na: 30, nf: 10, fa: 30, ff: 10 }, { na: 8, nf: 8, fa: 8, ff: 8 }),
+  pushUp: fr({ na: 45, nf: 40, fa: 45, ff: 40 }, { na: 12, nf: 8, fa: 12, ff: 8 }),
+  pullUp: fr({ na: 40, nf: 12, fa: 40, ff: 12 }, { na: 20, nf: 20, fa: 20, ff: 20 }),
+  incline: fr({ na: 8, nf: 8, fa: 8, ff: 8 }, { na: 55, nf: 20, fa: 55, ff: 20 }),
+  fly: fr({ na: 4, nf: 4, fa: 4, ff: 4 }, { na: 75, nf: 80, fa: 75, ff: 80 }),
+  russian: fr({ tw: 60, l: 10, na: 35, nf: 35, fa: -35, ff: -35 }, { tw: 60, l: -10, na: -35, nf: -35, fa: 35, ff: 35 }),
+  bicycle: fr({ tw: 35, l: 8, na: 60, nf: 20, fa: 60, ff: 20 }, { tw: 35, l: -8, na: 60, nf: 20, fa: 60, ff: 20 }),
+  elbowKnee: fr({ tw: 35, l: 8, na: 60, nf: 20, fa: 60, ff: 20 }, { na: 60, nf: 20, fa: 60, ff: 20 }, { tw: 35, l: -8, na: 60, nf: 20, fa: 60, ff: 20 }, { na: 60, nf: 20, fa: 60, ff: 20 }),
+  penguins: fr({ l: 14, na: 10, nf: 10, fa: 2, ff: 2 }, { l: -14, na: 2, nf: 2, fa: 10, ff: 10 }),
+  a4Hydrant: fr({ nt: 70, ns: 40 }, {}),
+  a4CircF: fr({ nt: 6 }, { nt: 55, ns: 30 }, { nt: 60, ns: 30 }, { nt: 15 }),
+  a4CircB: fr({ nt: 6 }, { nt: 15 }, { nt: 60, ns: 30 }, { nt: 55, ns: 30 }),
+  a4Donkey: fr({ nt: 4 }, { nt: 12 }),
+  ironCross: fr({ nt: -35, ns: -35 }, {}, {}),
+  hPenguin: fr({ nt: 40, ns: 40 }, { ft: 40, fs: 40 }),
+  ldSideways: fr({ nt: 18, ns: 18, ft: 5, fs: 5 }, { nt: 5, ns: 5, ft: 18, fs: 18 }),
+  ickeySide: fr({ nt: 18, ns: 18 }, { ft: 18, fs: 18 }, { nt: 22, ns: 22 }),
+  hipTwist: fr({ l: 6, pl: 8 }, { l: -6, pl: -8 }),
+  inOuts: fr({ nt: 3, ns: 3, ft: 12, fs: 12 }, { nt: 3, ns: 3, ft: 3, fs: 3 }, { nt: 18, ns: 18, ft: 3, fs: 3 }, { nt: 18, ns: 18, ft: 18, fs: 18 }),
+  hipHike: fr({ pl: -12, l: -3, nt: 2, ns: 2, ft: 6, fs: 6 }, { pl: 10, l: 3, ft: 6, fs: 6 }),
+  stepUp: fr({ nt: 20, ns: 6 }, { dx: 19, nt: 4, ns: 4 }),
+  slHopDiag: fr({ dx: -8 }, {}, { dx: 8 }, {})
+};
+const FA = new Set(["shuffle", "carioca", "sideSkip", "sideLunge", "slHopSS", "skaters", "hSide", "inOutHops", "sideRaise", "clam", "revClam", "sidePlank"]);
+const LAT = new Set(["ldSideways", "ickeySide", "monster"]);
+const HINGE = new Set(["slRDL", "dbRow", "bentRow"]);
+const S2 = {
+  shuffle: { k: [["Push apart, arms up", [12, 35, 55, 35, 55, 150, 10, 150, 10, 3]], ["Feet in, arms down", [12, 38, 58, 38, 58, 25, 10, 25, 10, 0]]], dur: 1 },
+  carioca: { k: [["Cross in front", [5, 30, 35, -20, 25, 50, 10, -30, 10]], ["Open", [5, 5, 20, 5, 20, 10, 10, 10, 10]], ["Cross behind", [5, -20, 25, 30, 35, -30, 10, 50, 10]], ["Open", [5, 5, 20, 5, 20, 10, 10, 10, 10]]], dur: 1.6 },
+  sideSkip: { k: [["Push and lift", [5, 25, 40, -10, 30, 120, 20, 120, 20, 8]], ["Land together", [5, 10, 35, 10, 35, 40, 20, 40, 20, 0]]], dur: 0.9 },
+  sideLunge: { k: [["Step wide, sit into hip", [40, 70, 90, 10, 15, 110, 20, 110, 20]], ["Push back to center", [8, 10, 15, 10, 15, 60, 20, 60, 20]]], dur: 2.4 },
+  slHopSS: { k: [["Land soft, one leg", [12, 35, 50, 20, 90, 30, 60, 30, 60]], ["Hop across", [5, 0, 5, 20, 90, 60, 60, 60, 60, 9]], ["Land soft", [12, 35, 50, 20, 90, 30, 60, 30, 60]], ["Hop back", [5, 0, 5, 20, 90, 60, 60, 60, 60, 9]]], dur: 1.4 },
+  skaters: { k: [["Land on one leg, sit into hip", [30, 40, 60, -30, 75, 40, 40, -20, 40]], ["Bound sideways", [10, 10, 20, 10, 20, 0, 30, 0, 30, 12]], ["Land on the other leg", [30, 40, 60, -30, 75, 40, 40, -20, 40]], ["Bound back", [10, 10, 20, 10, 20, 0, 30, 0, 30, 12]]], dur: 2 },
+  hSide: { k: [["Lift knees, skip over", [5, 40, 70, -10, 40, 110, 20, 110, 20, 8]], ["Land", [5, 5, 15, -3, 15, 40, 20, 40, 20, 0]]], dur: 1 },
+  inOutHops: { k: [["Land feet wide", [8, 12, 25, 12, 25, 30, 90, 30, 90]], ["Hop", [5, 6, 10, 6, 10, 30, 90, 30, 90, 7, 50, 50]], ["Land feet together", [8, 12, 25, 12, 25, 30, 90, 30, 90]], ["Hop", [5, 6, 10, 6, 10, 30, 90, 30, 90, 7, 50, 50]]], dur: 1 },
+  sideRaise: { k: [["Lift top leg", sl(98, 0)], ["Lower slowly", sl(93, 0)]], dur: 2.4 },
+  clam: { k: [["Open top knee", [-90, 128, 145, 125, 150, 0, 0, 0, 0]], ["Close with control", [-90, 125, 150, 125, 150, 0, 0, 0, 0]]], dur: 2.4 },
+  revClam: { k: [["Lift top foot, knees together", [-90, 125, 110, 125, 150, 0, 0, 0, 0]], ["Lower the foot", [-90, 125, 150, 125, 150, 0, 0, 0, 0]]], dur: 2.4 }
+};
+const R = Math.PI / 180;
+const DF = [0, 0, 0, 0, 0, 0, 10, 0, 10, 0, 90, 90, 0];
+const DA = [0, 0, 0, 0, 10, 0, 90];
+const GM = { W: 520, H: 340, GY: 308, SC: 1.12 };
+const GS = { W: 230, H: 210, GY: 196, SC: 0.78 };
+const go = (p, a, l) => [p[0] + Math.sin(a * R) * l, p[1] - Math.cos(a * R) * l];
+function lerpK(k, p, D) {
+  const n = k.length;
+  const x = (p % 1 + 1) % 1 * n;
+  const i = Math.floor(x) % n;
+  const f = x - Math.floor(x);
+  const e = (1 - Math.cos(Math.PI * f)) / 2;
+  const a = k[i][1], b = k[(i + 1) % n][1];
+  return { v: D.map((d, j) => {
+    const av = j < a.length ? a[j] : d;
+    const bv = j < b.length ? b[j] : d;
+    return av + (bv - av) * e;
+  }), i };
+}
+function pose(mo, t) {
+  const n = mo.k.length;
+  if (!mo.alt) {
+    const r = lerpK(mo.k, t, DF);
+    return { q: r.v, label: mo.k[(r.i + 1) % n][0] };
+  }
+  const A = lerpK(mo.k, t, DA), B = lerpK(mo.k, t + 0.5, DA);
+  return { q: [A.v[0], A.v[1], A.v[2], B.v[1], B.v[2], A.v[3], A.v[4], B.v[3], B.v[4], Math.max(A.v[5], B.v[5]), A.v[6], B.v[6], 0], label: mo.k[(A.i + 1) % n][0] };
+}
+function fk(q, mo, base) {
+  const [tr, nTh, nKn, fTh, fKn, nUa, nEl, fUa, fEl, lift, nAn, fAn, dx] = q;
+  const hip = [dx, 0];
+  const sh = go(hip, 180 - tr, 52);
+  const hd = go(sh, 180 - Math.max(-100, Math.min(100, tr)), 15);
+  const leg = (th, kn, an) => {
+    const k = go(hip, th, 44);
+    const a = go(k, th - kn, 42);
+    return [k, a, go(a, th - kn + an, 13)];
+  };
+  const arm = (ua, el) => {
+    const w = ua - tr;
+    const e = go(sh, w, 30);
+    return [e, go(e, w + el, 28)];
+  };
+  const [nk, na, nt] = leg(nTh, nKn, nAn);
+  const [fkn, fa, ft] = leg(fTh, fKn, fAn);
+  const [ne, nh] = arm(nUa, nEl);
+  const [fe, fh] = arm(fUa, fEl);
+  const j = { hip, sh, hd, nk, na, nt, fk: fkn, fa, ft, ne, nh, fe, fh, hn: hip, hf: hip, sn: sh, sf: sh };
+  const pts = [hip, sh, nk, na, nt, fkn, fa, ft, ne, nh, fe, fh];
+  let shift = 0;
+  if (mo.anchor === "hands")
+    shift = 178 - nh[1];
+  else {
+    let mn = hd[1] - 10;
+    for (const p of pts)
+      mn = Math.min(mn, p[1]);
+    shift = -mn + lift + base;
+  }
+  for (const p of [...pts, hd])
+    p[1] += shift;
+  return j;
+}
+function isLying(e, mo) {
+  if (HINGE.has(e.m))
+    return false;
+  let s = 0;
+  for (const k of mo.k)
+    s += Math.abs(k[1][0]);
+  return s / mo.k.length >= 55;
+}
+function fjoints(q, f, mo, e, base) {
+  const [tr, nTh, nKn, fTh, fKn, nUa, nEl, fUa, fEl, lift] = q;
+  const [lean, tw, nt, ns, ft, fs, na, nf, fa, ff, dx, lf, pl] = f;
+  const ly = isLying(e, mo);
+  const ref = ly ? tr : 0;
+  const c = (a) => Math.cos(a * R), s = (a) => Math.sin(a * R);
+  const pw = 9;
+  const hip = [0, 0];
+  const hn = [pw * c(pl), -pw * s(pl)];
+  const hf = [-pw * c(pl), pw * s(pl)];
+  const up = 52 * (ly ? 1 : c(tr));
+  const sh = [up * s(lean), up * c(lean)];
+  const sw = 17 * c(tw);
+  const sn = [sh[0] + sw * c(lean), sh[1] - sw * s(lean)];
+  const sf = [sh[0] - sw * c(lean), sh[1] + sw * s(lean)];
+  const hd = [sh[0] + 14 * s(lean), sh[1] + 14 * c(lean)];
+  const seg = (o, sg, a, ab, L) => [o[0] + sg * L * s(ab), o[1] - L * c(ab) * c(a)];
+  const leg = (o, sg, th, kn, a1, a2) => {
+    const k = seg(o, sg, th + ref, a1, 44);
+    const a = seg(k, sg, th - kn + ref, a2, 42);
+    return [k, a, [a[0] + sg * 6, a[1] - 1]];
+  };
+  const arm = (o, sg, ua, el, a1, a2) => {
+    const A = ua - tr + ref;
+    const e1 = seg(o, sg, A, a1, 30);
+    return [e1, seg(e1, sg, A + el, a2, 28)];
+  };
+  const [nk, na2, nt2] = leg(hn, 1, nTh, nKn, nt, ns);
+  const [fkn, fa2, ft2] = leg(hf, -1, fTh, fKn, ft, fs);
+  const [ne, nh] = arm(sn, 1, nUa, nEl, na, nf);
+  const [fe, fh] = arm(sf, -1, fUa, fEl, fa, ff);
+  const pts = [hip, hn, hf, sh, sn, sf, hd, nk, na2, nt2, fkn, fa2, ft2, ne, nh, fe, fh];
+  let sy = 0;
+  if (ly)
+    sy = 130;
+  else if (mo.anchor === "hands")
+    sy = 178 - Math.max(nh[1], fh[1]);
+  else {
+    const mn = e.m === "hipHike" ? na2[1] : Math.min(na2[1], fa2[1]);
+    sy = -mn + 1 + base + lift + lf;
+  }
+  for (const p of pts) {
+    p[0] += dx;
+    p[1] += sy;
+  }
+  return { hip, sh, hd, nk, na: na2, nt: nt2, fk: fkn, fa: fa2, ft: ft2, ne, nh, fe, fh, hn, hf, sn, sf };
+}
+function plan(e, view) {
+  const m = M[e.m] ?? M.stand;
+  if (!FA.has(e.m))
+    return { proj: view === "front", mo: m };
+  return { proj: false, mo: view === "side" ? S2[e.m] ?? m : m };
+}
+function centerOf(mo, base) {
+  let s = 0;
+  for (const t of [0, 0.25, 0.5, 0.75]) {
+    const j = fk(pose(mo, t).q, mo, base);
+    const xs = Object.values(j).map((p) => p[0]);
+    s += (Math.min(...xs) + Math.max(...xs)) / 2;
+  }
+  return s / 4;
+}
+function centerFor(e, view) {
+  const p = plan(e, view);
+  return p.proj ? 0 : centerOf(p.mo, e.p === "step" ? 14 : 0);
+}
+function stills(e) {
+  const mo = M[e.m] ?? M.stand;
+  const n = mo.k.length;
+  if (n >= 3)
+    return mo.k.slice(0, 4).map((k, i) => ({ p: i / n, label: k[0] }));
+  const a = mo.k[0], b = mo.k[1];
+  if (a[1].every((v, i) => Math.abs(v - b[1][i]) < 3))
+    return [{ p: 0, label: a[0] + " (side)", view: "side" }, { p: 0, label: a[0] + " (front)", view: "front" }];
+  const low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+  return [{ p: 0, label: a[0] }, { p: 0.25, label: "Moving to: " + low(b[0]) }, { p: 0.5, label: b[0] }, { p: 0.75, label: "Moving to: " + low(a[0]) }];
+}
+function render(cv, view, e, t, cx0, th, g) {
+  const { W, H, GY, SC } = g;
+  const pn = plan(e, view);
+  const mo = pn.mo;
+  const front = pn.proj;
+  const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
+  if (cv.width !== Math.round(W * dpr)) {
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+  }
+  const c = cv.getContext("2d");
+  if (!c)
+    return;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.fillStyle = th.bg.subtle;
+  c.fillRect(0, 0, W, H);
+  const fl = !front && e.f ? -1 : 1;
+  const X = (x) => W / 2 + fl * (x - cx0) * SC;
+  const Y = (y) => GY - y * SC;
+  const base = e.p === "step" ? 14 : 0;
+  const { q } = pose(mo, t);
+  const frk = front ? FR[e.m] : undefined;
+  const ly = front && isLying(e, mo);
+  const j = front ? fjoints(q, frk ? lerpK(frk, t, FD).v : FD, mo, e, base) : fk(q, mo, base);
+  const ink = th.text.primary, soft = th.text.tertiary, hi = th.dataviz.categorical[0], acc = th.dataviz.categorical[1];
+  const lw = (v) => v * Math.max(0.8, SC);
+  const line = (a, b, w, col, off = 0) => {
+    let ox = 0, oy = 0;
+    if (off) {
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const L = Math.hypot(dx, dy) || 1;
+      ox = -dy / L * off * fl;
+      oy = dx / L * off;
+    }
+    c.strokeStyle = col;
+    c.lineWidth = lw(w);
+    c.lineCap = "round";
+    c.beginPath();
+    c.moveTo(X(a[0] + ox), Y(a[1] + oy));
+    c.lineTo(X(b[0] + ox), Y(b[1] + oy));
+    c.stroke();
+  };
+  const rect = (x1, x2, y1, y2, fill) => {
+    c.fillStyle = fill;
+    const a = X(x1), b = X(x2);
+    c.fillRect(Math.min(a, b), Y(y2), Math.abs(b - a), (y2 - y1) * SC);
+  };
+  const circ = (p, r, fill, stroke) => {
+    c.beginPath();
+    c.arc(X(p[0]), Y(p[1]), r * SC, 0, Math.PI * 2);
+    c.fillStyle = fill;
+    c.fill();
+    if (stroke) {
+      c.strokeStyle = stroke;
+      c.lineWidth = 2;
+      c.stroke();
+    }
+  };
+  const wrap = (v, m) => (v % m + m) % m;
+  const mvF = front ? LAT.has(e.m) ? M[e.m].mv ?? 0 : 0 : mo.mv ?? 0;
+  const scroll = t * mvF * 70;
+  const pf = th.fill.secondary;
+  if (!ly) {
+    c.strokeStyle = th.border.strong;
+    c.lineWidth = 2;
+    c.beginPath();
+    c.moveTo(0, Y(0));
+    c.lineTo(W, Y(0));
+    c.stroke();
+  } else if (e.p !== "bench" && e.p !== "incline")
+    rect(-62, 62, 22, 236, pf);
+  if (e.p === "ladder" && (!front || LAT.has(e.m))) {
+    for (let i = -10;i <= 10; i++) {
+      const x = cx0 + i * 34 - wrap(scroll, 34);
+      line([x, -1], [x, 4], 3, soft);
+    }
+    line([cx0 - 400, 0], [cx0 + 400, 0], 2, soft);
+  } else if (e.p === "ladder") {
+    line([-48, 1], [48, 1], 3, soft);
+    line([-48, 0], [-48, 7], 3, soft);
+    line([48, 0], [48, 7], 3, soft);
+    line([-48, 4], [48, 4], 2, soft);
+  } else if (e.p === "hurdle" && !front) {
+    for (let i = -4;i <= 4; i++) {
+      const x = cx0 + 55 + i * 110 - wrap(scroll, 110);
+      line([x, 0], [x, 34], 3, soft);
+      line([x - 6, 34], [x + 6, 34], 5, soft);
+    }
+  } else if (e.p === "hurdle") {
+    line([-52, 0], [-52, 34], 3, soft);
+    line([52, 0], [52, 34], 3, soft);
+    line([-52, 34], [52, 34], 4, soft);
+  } else if (mvF) {
+    for (let i = -10;i <= 10; i++) {
+      const x = cx0 + i * 40 - wrap(scroll, 40);
+      line([x, -2], [x - 6, -8], 2, th.border.default);
+    }
+  }
+  if (mo.box) {
+    if (!front)
+      rect(mo.box[0], mo.box[1], 0, 32, pf);
+    else if (e.m === "stepUp")
+      rect(6, 58, 0, 32, pf);
+    else
+      rect(-45, 45, 0, 32, pf);
+  }
+  if (e.p === "step") {
+    if (front) {
+      const mx = e.m === "hipHike" ? j.na[0] : 0;
+      rect(mx - 36, mx + 36, 0, 14, pf);
+    } else
+      rect(Math.min(j.na[0], j.fa[0], j.nt[0], j.ft[0]) - 10, Math.max(j.nt[0], j.ft[0]) + 6, 0, 14, pf);
+  }
+  if (e.p === "bench") {
+    if (front)
+      rect(-22, 22, j.hip[1] - 16, j.hd[1] + 14, pf);
+    else
+      rect(Math.min(j.hip[0], j.sh[0]) - 10, Math.max(j.hip[0], j.sh[0]) + 10, 0, Math.min(j.hip[1], j.sh[1]) - 7, pf);
+  }
+  if (e.p === "incline") {
+    if (front)
+      rect(-22, 22, j.hip[1] - 16, j.hd[1] + 14, pf);
+    else {
+      rect(j.hip[0] - 14, j.hip[0] + 16, 0, j.hip[1] - 7, pf);
+      line([j.hip[0] - 6, j.hip[1] - 6], [j.sh[0] - 8, j.sh[1] - 4], 8, pf);
+    }
+  }
+  if (e.p === "benchRear") {
+    if (front)
+      rect(-30, 30, 0, Math.min(j.fa[1], j.ft[1]) - 3, pf);
+    else
+      rect(j.fa[0] - 22, j.fa[0] + 8, 0, Math.min(j.fa[1], j.ft[1]) - 5, pf);
+  }
+  if (e.p === "benchRow" && !front)
+    rect(Math.min(j.fk[0], j.fh[0]) - 14, Math.max(j.fk[0], j.fh[0]) + 14, 0, Math.min(j.fk[1], j.fh[1]) - 5, pf);
+  if (e.p === "benchRow" && front)
+    rect(-26, 26, 0, Math.min(j.fk[1], j.fa[1]) - 2, pf);
+  if (e.p === "wall") {
+    const wx = front ? 70 : Math.max(j.nh[0], j.fh[0]) + 4;
+    line([wx, 0], [wx, 230], 6, pf);
+  }
+  if (e.p === "bar") {
+    if (front)
+      line([-70, j.nh[1] + 3], [70, j.nh[1] + 3], 4, soft);
+    else
+      line([j.nh[0] - 70, j.nh[1] + 3], [j.nh[0] + 70, j.nh[1] + 3], 4, soft);
+  }
+  const zone = e.z;
+  const pulse = 0.55 + 0.45 * Math.sin(t * Math.PI * 4);
+  const limb = (a, b, cc, col) => {
+    line(a, b, 7, col);
+    line(b, cc, 7, col);
+  };
+  c.globalAlpha = front ? 1 : 0.35;
+  limb(j.sf, j.fe, j.fh, ink);
+  limb(j.hf, j.fk, j.fa, ink);
+  line(j.fa, j.ft, 5, ink);
+  c.globalAlpha = 1;
+  if (front) {
+    line(j.hn, j.hf, 8, ink);
+    line(j.sn, j.sf, 8, ink);
+  }
+  line(j.hip, j.sh, 9, ink);
+  circ(j.hd, 10, ink);
+  limb(j.hn, j.nk, j.na, ink);
+  line(j.na, j.nt, 5, ink);
+  limb(j.sn, j.ne, j.nh, ink);
+  c.globalAlpha = pulse;
+  const fa = front ? 1 : 0.45;
+  const both = (f, near, far) => {
+    f(near[0], near[1]);
+    c.globalAlpha = pulse * fa;
+    f(far[0], far[1]);
+    c.globalAlpha = pulse;
+  };
+  const all = zone === "full";
+  const o = front ? 0 : 2.5;
+  if (zone === "glutes" || zone === "hips" || all) {
+    circ(j.hn, 8, hi);
+    if (front)
+      circ(j.hf, 8, hi);
+  }
+  if (zone === "quads" || zone === "hips" || all)
+    both((a, b) => line(a, b, 5, hi, o), [j.hn, j.nk], [j.hf, j.fk]);
+  if (zone === "hamstrings" || zone === "glutes")
+    both((a, b) => line(a, b, 5, hi, -o), [j.hn, j.nk], [j.hf, j.fk]);
+  if (zone === "calves" || all) {
+    both((a, b) => line(a, b, 5, hi, -o * 0.8), [j.nk, j.na], [j.fk, j.fa]);
+    line(j.na, j.nt, 4, hi);
+    if (front)
+      line(j.fa, j.ft, 4, hi);
+  }
+  if (zone === "core" || zone === "back" || all)
+    line(j.hip, j.sh, front ? 8 : 5, hi, front ? 0 : zone === "back" ? -3 : 3);
+  if (zone === "chest")
+    line([(j.hip[0] + j.sh[0] * 2) / 3, (j.hip[1] + j.sh[1] * 2) / 3], j.sh, front ? 9 : 6, hi, front ? 0 : 3);
+  if (zone === "shoulders" || zone === "chest" || zone === "back" || all) {
+    circ(j.sn, 6, hi);
+    if (front)
+      circ(j.sf, 6, hi);
+    both((a, b) => line(a, b, 5, hi), [j.sn, j.ne], [j.sf, j.fe]);
+  }
+  if (zone === "arms" || all)
+    both((a, b) => line(a, b, 5, hi), [j.ne, j.nh], [j.fe, j.fh]);
+  c.globalAlpha = 1;
+  const plate = (p, r) => circ(p, r, pf, soft);
+  const db = (h) => {
+    line([h[0] - 7, h[1]], [h[0] + 7, h[1]], 4, soft);
+    circ([h[0] - 7, h[1]], 4.5, soft);
+    circ([h[0] + 7, h[1]], 4.5, soft);
+  };
+  const bar = (a, b) => {
+    const y = (a[1] + b[1]) / 2;
+    const l = Math.min(a[0], b[0]) - 22, r = Math.max(a[0], b[0]) + 22;
+    line([l, y], [r, y], 3, soft);
+    line([l + 3, y - 17], [l + 3, y + 17], 6, soft);
+    line([r - 3, y - 17], [r - 3, y + 17], 6, soft);
+  };
+  if (front) {
+    if (e.p === "barbell")
+      bar(j.nh, j.fh);
+    if (e.p === "barbellBack")
+      bar(j.sn, j.sf);
+    if (e.p === "trapbar") {
+      line([j.fh[0] - 8, j.fh[1]], [j.nh[0] + 8, j.nh[1]], 3, soft);
+      line([j.fh[0] - 12, j.fh[1] - 10], [j.fh[0] - 12, j.fh[1] + 10], 6, soft);
+      line([j.nh[0] + 12, j.nh[1] - 10], [j.nh[0] + 12, j.nh[1] + 10], 6, soft);
+    }
+    if (e.p === "dumbbells" || e.p === "incline" || e.p === "bench") {
+      db(j.fh);
+      db(j.nh);
+    }
+    if (e.p === "benchRow" || e.p === "benchRear")
+      db(j.nh);
+    if (e.p === "rope")
+      line(j.nh, j.nt, 2, acc);
+    if (e.p === "band")
+      line(j.nk, j.fk, 3, acc);
+    if (e.p === "bandAnkle")
+      line(j.na, j.fa, 3, acc);
+    if (e.p === "ball")
+      circ([(j.nh[0] + j.fh[0]) / 2, (j.nh[1] + j.fh[1]) / 2], 9, acc);
+    if (e.p === "ballFoot")
+      circ([j.na[0], j.na[1] - 5], 6, acc);
+    return;
+  }
+  if (e.p === "barbell" || e.p === "trapbar")
+    plate(j.nh, e.p === "trapbar" ? 14 : 16);
+  if (e.p === "barbellBack")
+    plate([j.sh[0] - 3, j.sh[1] + 2], 16);
+  if (e.p === "dumbbells") {
+    db(j.fh);
+    db(j.nh);
+  }
+  if (e.p === "incline" || e.p === "bench") {
+    if (e.m !== "dbRow") {
+      db(j.fh);
+      db(j.nh);
+    }
+  }
+  if (e.p === "benchRow" || e.p === "benchRear") {
+    db(j.nh);
+    if (e.p === "benchRear")
+      line([j.fh[0] - 7, j.fh[1]], [j.fh[0] + 7, j.fh[1]], 4, soft);
+  }
+  if (e.p === "rope")
+    line(j.nh, j.nt, 2, acc);
+  if (e.p === "band")
+    line(j.nk, j.fk, 3, acc);
+  if (e.p === "bandAnkle")
+    line(j.na, j.fa, 3, acc);
+  if (e.p === "ball")
+    circ(j.nh, 9, acc);
+  if (e.p === "ballFoot")
+    circ([(j.na[0] + j.nt[0]) / 2, Math.min(j.na[1], j.nt[1]) - 5], 6, acc);
+  if (e.p === "bar")
+    circ(j.nh, 3, soft);
+}
+
+</script>
+<script>
+(function () {
+  var DAYS = ["All", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var state = { day: "All", seg: "act", idx: 0, view: "both", playing: true, speed: 1, q: "", t: 0, label: "", active: 0 };
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var themeMode = "auto";
+  try { themeMode = localStorage.getItem("chd-theme") || "auto"; } catch (x) {}
+  function applyTheme() { if (themeMode === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", themeMode); $("themeBtn").textContent = "Theme: " + themeMode.charAt(0).toUpperCase() + themeMode.slice(1); }
+  $("themeBtn").onclick = function () { themeMode = themeMode === "auto" ? "light" : themeMode === "light" ? "dark" : "auto"; try { localStorage.setItem("chd-theme", themeMode); } catch (x) {} applyTheme(); drawStills(); };
+  function cv(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
+  function theme() { return { bg: { subtle: cv("--sub") }, text: { primary: cv("--text"), secondary: cv("--text2"), tertiary: cv("--text3") }, border: { default: cv("--bdef"), strong: cv("--bstrong") }, fill: { secondary: cv("--fill") }, dataviz: { categorical: [cv("--blue"), cv("--yellow")] } }; }
+  $("sum").textContent = "All " + SEGS.length + " segments and " + UNIQUE + " exercises from Coach Baker's program, in his order. Pick a day or segment, watch the move from the side and the front, then read what it targets, how to do it, and the common mistakes to fix.";
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; }
+  function segsFor(d) { return SEGS.filter(function (s) { return d === "All" || s.days.indexOf(d) >= 0; }); }
+  function curSeg() { return SEGS.filter(function (s) { return s.id === state.seg; })[0] || SEGS[0]; }
+  function curEx() { var s = curSeg(); return EX[s.ids[Math.min(state.idx, s.ids.length - 1)]]; }
+  var mainCanvases = {}; var stillList = []; var cxs = { side: 0, front: 0 };
+  function buildDays() {
+    var box = $("days"); box.innerHTML = "";
+    DAYS.forEach(function (d) { var b = el("button", "btn" + (state.day === d ? " on" : ""), d + " (" + segsFor(d).length + ")"); b.onclick = function () { state.day = d; var l = segsFor(d); if (!l.some(function (s) { return s.id === state.seg; })) { state.seg = l[0].id; state.idx = 0; } refresh(); }; box.appendChild(b); });
+  }
+  function buildSegSel() {
+    var s = $("segSel"); s.innerHTML = "";
+    segsFor(state.day).forEach(function (g) { var o = el("option", "", (SEGS.indexOf(g) + 1) + ". " + g.name + " · " + g.badge + " · " + g.ids.length + " exercises"); o.value = g.id; if (g.id === state.seg) o.selected = true; s.appendChild(o); });
+    s.onchange = function () { state.seg = s.value; state.idx = 0; refresh(); };
+  }
+  function buildSearch() {
+    var r = $("results"); r.innerHTML = ""; var q = state.q.trim().toLowerCase(); if (q.length < 2) return;
+    var out = [];
+    SEGS.forEach(function (sg) { sg.ids.forEach(function (id, n) { var x = EX[id]; if ((x.n + " " + x.t + " " + ZL[x.z]).toLowerCase().indexOf(q) >= 0) out.push({ sid: sg.id, n: n, label: x.n + " · " + sg.name }); }); });
+    out.slice(0, 12).forEach(function (o) { var b = el("button", "item", o.label); b.onclick = function () { var sg = SEGS.filter(function (s) { return s.id === o.sid; })[0]; if (state.day !== "All" && sg.days.indexOf(state.day) < 0) state.day = "All"; state.seg = o.sid; state.idx = o.n; state.q = ""; $("q").value = ""; refresh(); }; r.appendChild(b); });
+  }
+  function buildList() {
+    var s = curSeg(); var box = $("exList"); box.innerHTML = "";
+    s.ids.forEach(function (id, n) { var b = el("button", "item" + (n === state.idx ? " on" : "")); var sp = el("span", "n", String(n + 1)); b.appendChild(sp); b.appendChild(document.createTextNode(EX[id].n)); b.onclick = function () { state.idx = n; refresh(); }; box.appendChild(b); });
+    $("segTitle").textContent = (SEGS.indexOf(s) + 1) + ". " + s.name; $("segCap").textContent = s.badge + " · " + s.dose;
+  }
+  function step(dir) {
+    var s = curSeg(); var n = state.idx + dir;
+    if (n >= 0 && n < s.ids.length) { state.idx = n; refresh(); return; }
+    var l = segsFor(state.day); var k = l.indexOf(s); var ns = l[(k + dir + l.length) % l.length];
+    state.seg = ns.id; state.idx = dir > 0 ? 0 : ns.ids.length - 1; refresh();
+  }
+  $("prev").onclick = function () { step(-1); }; $("next").onclick = function () { step(1); };
+  $("q").oninput = function (ev) { state.q = ev.target.value; buildSearch(); };
+  function buildViews() {
+    var box = $("views"); box.innerHTML = "";
+    [["both", "Side + Front"], ["side", "Side"], ["front", "Front"]].forEach(function (p) { var b = el("button", "btn" + (state.view === p[0] ? " on" : ""), p[1]); b.onclick = function () { state.view = p[0]; buildViews(); buildCanvases(); drawStills(); }; box.appendChild(b); });
+    var sp = $("speeds"); sp.innerHTML = "";
+    [0.5, 1, 1.5].forEach(function (v) { var b = el("button", "btn" + (state.speed === v ? " on" : ""), v + "x"); b.onclick = function () { state.speed = v; buildViews(); }; sp.appendChild(b); });
+  }
+  function buildCanvases() {
+    var box = $("canvases"); box.innerHTML = ""; mainCanvases = {};
+    [["side", "Side View"], ["front", "Front View"]].forEach(function (p) {
+      if (state.view !== "both" && state.view !== p[0]) return;
+      var w = el("div", "v"); var l = el("b", "", p[1]); var c = document.createElement("canvas"); w.appendChild(l); w.appendChild(c); box.appendChild(w); mainCanvases[p[0]] = c;
+    });
+  }
+  function primary(e) { return state.view === "both" ? (FA.has(e.m) ? "front" : "side") : state.view; }
+  var sts = [];
+  function buildStills() {
+    var e = curEx(); sts = stills(e); var box = $("stills"); box.innerHTML = ""; stillList = [];
+    var prim = primary(e);
+    $("stillsTitle").textContent = "Keyframe stills" + (sts.some(function (x) { return x.view; }) ? "" : " · " + (prim === "front" ? "Front View" : "Side View"));
+    sts.forEach(function (x, i) {
+      var b = el("button", "still"); var c = document.createElement("canvas"); b.appendChild(c);
+      var l = el("div", "l"); var s1 = el("strong", "", String(i + 1)); l.appendChild(s1); l.appendChild(el("span", "", x.label)); b.appendChild(l);
+      b.onclick = function () { state.t = x.p; state.playing = false; $("play").textContent = "Play"; };
+      box.appendChild(b); stillList.push({ cv: c, btn: b, s: x });
+    });
+    drawStills();
+  }
+  function drawStills() {
+    var e = curEx(); var th = theme(); var prim = primary(e);
+    stillList.forEach(function (o) { var v = o.s.view || prim; render(o.cv, v, e, o.s.p, centerFor(e, v), th, GS); });
+  }
+  function buildInfo() {
+    var s = curSeg(); var e = curEx(); var i = Math.min(state.idx, s.ids.length - 1);
+    var dose = e.d || s.dd || s.dose;
+    $("exTitle").textContent = (i + 1) + ". " + e.n; $("exDose").textContent = "Dose: " + dose;
+    $("zone").textContent = ZL[e.z];
+    $("tTitle").textContent = "What " + e.n + " targets";
+    var apps = SEGS.filter(function (g) { return g.ids.indexOf(s.ids[i]) >= 0; }).map(function (g) { return g.name; }).join(", ");
+    var dl = $("targets"); dl.innerHTML = "";
+    [["Highlighted zone", ZL[e.z]], ["Muscles and purpose", e.t], ["Dose", dose], ["Appears in", apps]].forEach(function (p) { dl.appendChild(el("dt", "", p[0])); dl.appendChild(el("dd", "", p[1])); });
+    var ol = $("cues"); ol.innerHTML = ""; e.c.forEach(function (c) { ol.appendChild(el("li", "", c)); });
+    var tb = $("mist"); tb.innerHTML = ""; e.x.forEach(function (m) { var tr = el("tr"); tr.appendChild(el("td", "", m[0])); tr.appendChild(el("td", "", m[1])); tb.appendChild(tr); });
+    cxs = { side: centerFor(e, "side"), front: centerFor(e, "front") };
+  }
+  function refresh() { state.t = 0; state.playing = true; state.label = ""; $("play").textContent = "Pause"; buildDays(); buildSegSel(); buildSearch(); buildList(); buildViews(); buildCanvases(); buildInfo(); buildStills(); }
+  $("play").onclick = function () { state.playing = !state.playing; $("play").textContent = state.playing ? "Pause" : "Play"; };
+  var last = performance.now();
+  function loop(now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    var e = curEx(); var mo = M[e.m] || M.stand;
+    if (state.playing) state.t += dt * state.speed / (mo.dur || 1.6);
+    var th = theme();
+    if (mainCanvases.side) render(mainCanvases.side, "side", e, state.t, cxs.side, th, GM);
+    if (mainCanvases.front) render(mainCanvases.front, "front", e, state.t, cxs.front, th, GM);
+    var lab = pose(mo, state.t).label; if (lab !== state.label) { state.label = lab; $("phase").textContent = lab; }
+    var fr = ((state.t % 1) + 1) % 1, best = 0, bd = 9;
+    sts.forEach(function (x, i) { var d = Math.abs(x.p - fr); var dd = Math.min(d, 1 - d); if (dd < bd - 1e-6) { bd = dd; best = i; } });
+    if (best !== state.active || stillList.some(function (o, i) { return o.btn.classList.contains("on") !== (i === best); })) { state.active = best; stillList.forEach(function (o, i) { o.btn.classList.toggle("on", i === best); }); }
+    requestAnimationFrame(loop);
+  }
+  if (window.matchMedia) { try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawStills); } catch (x) {} }
+  applyTheme(); refresh(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
