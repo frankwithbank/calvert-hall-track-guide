@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B365D">
+<meta name="description" content="Understanding the mechanics, rhythm and feel of a good running stride">
+<title>The Art and Science of Running Well</title>
+<style>
+
+:root{--navy:#1B365D;--navy2:#2c4a78;--gold:#B08D3E;--gold-soft:#f6efdc;--slate:#5b6777;--ink:#1d2430;--ink2:#3b4452;--bg:#fbfaf7;--card:#fff;--line:#e4e1d8;--rule:#c9a85a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:14px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:50}
+.page{max-width:700px;margin:0 auto;padding:28px 20px 72px}
+.hero{padding:18px 0 22px;border-bottom:1px solid var(--line);position:relative}
+.hero::after{content:"";position:absolute;left:0;bottom:-1px;width:64px;height:3px;background:var(--gold)}
+.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:34px;line-height:1.15;color:var(--navy);margin:0 0 10px;letter-spacing:-.01em}
+.sub{font-size:18px;line-height:1.45;color:var(--slate);margin:0 0 14px;font-style:italic;font-family:Georgia,"Times New Roman",serif}
+.byline{margin:0;font-weight:600;color:var(--navy);font-size:15.5px}
+.toc{margin:18px 0 6px}
+.toc details{border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.toc summary{cursor:pointer;padding:11px 16px;font-weight:600;color:var(--navy);font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+.toc details[open] summary::after{content:"\2212"}
+.toclist{display:grid;grid-template-columns:1fr;gap:2px;padding:0 10px 10px}
+.toclist a{display:block;padding:8px 8px;color:var(--ink2);text-decoration:none;border-radius:8px;font-size:15px}
+.toclist a:hover,.toclist a:focus{background:var(--gold-soft);color:var(--navy)}
+.intro p:first-child::first-letter{font-family:Georgia,serif;float:left;font-size:54px;line-height:.85;padding:6px 8px 0 0;color:var(--navy)}
+p{margin:0 0 16px}
+.basics{margin:26px 0 30px;background:var(--navy);color:#fff;border-radius:16px;padding:22px 20px 18px;box-shadow:0 6px 20px rgba(27,54,93,.14)}
+.basics h2{font-family:Georgia,serif;font-size:22px;margin:0 0 12px;color:#fff;line-height:1.25}
+.basics ol{margin:0;padding:0;list-style:none;counter-reset:b}
+.basics li{counter-increment:b;position:relative;padding:9px 0 9px 40px;border-top:1px solid rgba(255,255,255,.12);line-height:1.5}
+.basics li:first-child{border-top:0}
+.basics li::before{content:counter(b);position:absolute;left:0;top:9px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.basics .b{font-weight:700;color:#f3dfab}
+.sec{padding-top:8px}
+.sec h2{font-family:Georgia,serif;font-size:25px;line-height:1.25;color:var(--navy);margin:34px 0 14px;padding-top:22px;border-top:1px solid var(--line)}
+.sec h2 .num{display:inline-block;min-width:30px;color:var(--gold);font-weight:700;margin-right:4px}
+.plain{margin:18px 0 8px;padding:14px 16px 14px 18px;background:#f4f2ea;border-left:4px solid var(--gold);border-radius:0 12px 12px 0;color:var(--ink);line-height:1.55}
+.plain .pl{font-weight:700;color:var(--navy)}
+.tblsub{color:var(--slate);font-style:italic;margin:18px 0 8px}
+.tblwrap{margin:14px 0 22px}
+.tblcap{font-family:Georgia,serif;font-weight:700;font-size:19px;color:var(--navy);margin-bottom:8px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px;line-height:1.45}
+th,td{padding:9px 10px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+thead th{background:var(--navy);color:#fff;border-top:0;font-weight:600;font-size:13.5px;letter-spacing:.02em}
+tbody th{font-weight:600;color:var(--navy)}
+tbody tr:nth-child(even) td,tbody tr:nth-child(even) th{background:#f7f6f1}
+.spectrum table{font-size:13.5px}
+.spectrum th,.spectrum td{padding:8px 7px}
+.spectrum tbody th{white-space:normal}
+.dcards{display:none}
+.dcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.dcard h3{margin:0 0 8px;font-size:17.5px;color:var(--navy);line-height:1.3}
+.dl{margin-top:8px}
+.dlh{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:2px}
+.dl p{margin:0;font-size:15.5px;line-height:1.5}
+.remember th,.remember td{padding:8px 12px}
+.end{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+.totop{position:fixed;right:14px;bottom:16px;background:var(--navy);color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.totop.show{opacity:.92;pointer-events:auto}
+@media (min-width:640px){
+  body{font-size:17px}
+  .page{padding:44px 28px 80px}
+  h1{font-size:44px}
+  .toclist{grid-template-columns:1fr 1fr}
+}
+@media (max-width:639px){
+  .drills3 table{display:none}
+  .drills3 .dcards{display:block}
+  .drills3 .tblcap{display:none}
+}
+@media (max-width:380px){
+  .page{padding-left:14px;padding-right:14px}
+  .spectrum table{font-size:12.5px}
+  .spectrum th,.spectrum td{padding:7px 5px}
+}
+@media print{
+  @page{margin:0.7in 0.75in}
+  body{background:#fff;font-size:11pt;line-height:1.5;color:#000}
+  .page{max-width:none;padding:0}
+  .progress,.totop,.toc{display:none!important}
+  h1{font-size:26pt}
+  .hero{padding-top:0}
+  .basics{background:#fff;color:#000;border:1.5pt solid #1B365D;box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  .basics h2{color:#1B365D}
+  .basics .b{color:#1B365D}
+  .basics li{border-top-color:#ccc}
+  .sec h2{break-after:avoid;page-break-after:avoid;margin-top:20pt}
+  p,.plain{orphans:3;widows:3}
+  .plain{break-inside:avoid;page-break-inside:avoid;background:#f4f2ea!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tblwrap,.dcard{break-inside:avoid;page-break-inside:avoid}
+  thead{display:table-header-group}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .drills3 table{display:table!important}
+  .drills3 .dcards{display:none!important}
+  .drills3 .tblcap{display:block!important}
+  a{color:inherit;text-decoration:none}
+}
+
+.keepwith,.keepprev{margin:0}
+@media print{
+  .keepwith,.keepprev{break-inside:avoid;page-break-inside:avoid}
+  .end{display:none}
+  h1{text-wrap:balance}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<article class="page">
+<header class="hero">
+  <div class="eyebrow">Calvert Hall Distance</div>
+  <h1>The Art and Science of Running Well</h1>
+  <p class="sub">Understanding the mechanics, rhythm and feel of a good running stride</p>
+  <p class="byline">Coach Frank “Tank” Glover</p>
+</header>
+<nav class="toc" aria-label="Contents">
+  <details>
+    <summary>Contents</summary>
+    <div class="toclist"><a href="#basics">The five basics</a><a href="#s1">1. Your hips: the center of everything</a><a href="#s2">2. Your thighs: the scissors</a><a href="#s3">3. Your knees and heels: through, not just up</a><a href="#s4">4. Your lower legs: the whip</a><a href="#s5">5. Your feet: don’t reach for the ground</a><a href="#s6">6. Your calves and Achilles tendons: the springs</a><a href="#s7">7. Your quadriceps and knees: yield, but don’t collapse</a><a href="#s8">8. Your upper body: purposeful relaxation</a><a href="#s9">9. Your stride: a moment of violence and a moment of peace</a><a href="#s10">10. The spectrum of running: the 800, 1600 and 3200</a><a href="#s11">11. Why we do the drills and exercises: building the athlete</a><a href="#feel">What I want you to feel when you run</a><a href="#remember">A few things to remember</a></div>
+  </details>
+</nav>
+<div class="intro">
+<p>Running is pretty simple at its core. You want to move forward as efficiently as possible without wasting energy. Everyone has a slightly different build and natural stride, yet a few basics help every runner, especially late in a race when you are tired.</p>
+<p>There is a big difference between running fast and trying hard to run fast. Watch a world-class runner and you see an ease to the way they move. They cover a lot of ground in very little time while looking composed. Their feet are quick, their stride is fluid, and their upper body stays quiet. They are working just as hard as anyone out there, they just waste very little of that effort.</p>
+<p>Whether you run the 800, 1600 or 3200, the mechanics of good running are the same. You just dial them up or down depending on the speed of the race.</p>
+<p>This guide breaks down the physics, biomechanics and rhythm of a good stride so the work we do in practice makes sense. When you understand what your body is actually doing when you run, it is much easier to see how getting stronger, more mobile, more coordinated and more resilient translates directly onto the track.</p>
+</div>
+<section class="basics" id="basics"><h2>The short version: five basics</h2><ol><li><span class="b">Run tall.</span> Keep your head up and look ahead. Avoid slouching or bending at the waist.</li><li><span class="b">Stay relaxed.</span> Keep your shoulders, hands and face loose, even when you are running hard.</li><li><span class="b">Use your arms.</span> Let them swing forward and back to drive your rhythm.</li><li><span class="b">Do not overstride.</span> Avoid reaching way out in front with your feet.</li><li><span class="b">Run smoothly.</span> Let your stride feel natural and controlled rather than forced.</li></ol>
+</section>
+<p>You should not have to think about all of these things every time you run. We build the strength, mobility and habits in practice so they show up automatically when it counts. Here is a closer look at how each piece works.</p>
+<section class="sec" id="s1"><h2><span class="num">1</span>Your hips: the center of everything</h2>
+<p>Your hips are the center of your running mechanics. Some of the largest and strongest muscles in your body work there, and your hips are the platform your legs move from.</p>
+<p>Your glutes drive your thighs backward, and your hip flexors bring them forward. Your pelvis has to stay steady so the force you put into the ground actually moves you forward instead of leaking out to the side.</p>
+<p>Run tall. Picture a string attached to the top of your head gently pulling you upward. You want a slight natural lean forward from the ankles, without bending at the waist or sitting down into your stride.</p>
+<div class="keepprev"><p>Picture your hips gliding along an invisible rail around the track. Your legs are working hard underneath you while your hips travel smoothly forward.</p>
+<aside class="plain"><span class="pl">In plain English:</span> Keep your hips tall and forward. Don’t sit in your stride. Your legs should carry your body forward, not drag it along behind them.</aside></div>
+</section>
+<section class="sec" id="s2"><h2><span class="num">2</span>Your thighs: the scissors</h2>
+<p>Start thinking about running with your thighs instead of your feet.</p>
+<p>Picture the two blades of a pair of scissors, with your hips as the hinge. As one thigh moves forward, the other moves backward in a steady, rhythmic exchange.</p>
+<p>In biomechanics, that is alternating hip flexion and extension. As you speed up, your thighs move through a bigger range of motion and switch places faster.</p>
+<p>A common mistake is thinking that running faster means reaching farther out with your feet. What you actually want is a quick, strong exchange of the thighs and more push off the ground.</p>
+<div class="keepprev"><p>You earn stride length through good mechanics and force into the ground, not by reaching out in front of yourself.</p>
+<aside class="plain"><span class="pl">In plain English:</span> Think of your thighs like scissors. Open and close them quickly and smoothly, and let your feet follow.</aside></div>
+</section>
+<section class="sec" id="s3"><h2><span class="num">3</span>Your knees and heels: through, not just up</h2>
+<p>You’ve probably heard a coach tell you to drive your knees. Here is what that actually means.</p>
+<p>Your knee comes up because your thigh swings forward from the hip. You don’t want to force your knees up like you’re marching in a parade.</p>
+<p>As your leg swings back behind you, your knee bends and your heel folds up closer to your body. That shortens the leg and cuts down rotational inertia, which makes it much easier to swing forward quickly.</p>
+<p>Think about a figure skater spinning on the ice. When they pull their arms in tight, they spin faster. The same idea applies when your leg recovers.</p>
+<p>Let your knee bend and your heel fold up naturally. Don’t try to kick yourself in the backside, and don’t drag a long, stiff leg around from behind you.</p>
+<div class="keepprev"><p>The faster you run, the higher that heel recovery will naturally get.</p>
+<aside class="plain"><span class="pl">In plain English:</span> Bring your knee through and let your heel fold naturally. A compact leg moves faster than a long one.</aside></div>
+</section>
+<section class="sec" id="s4"><h2><span class="num">4</span>Your lower legs: the whip</h2>
+<p>A good running stride has a whip-like feel to it.</p>
+<p>The motion starts at the hip, travels through the thigh and knee, and finishes at the foot. Each part of the leg speeds up and slows down in sequence.</p>
+<p>As your thigh comes forward, your lower leg unfolds. Your hamstrings then slow it down and pull it back for ground contact.</p>
+<p>You don’t want to kick your lower leg out in front of you, and you don’t want to hold it stiff through the stride either.</p>
+<p>Think about cracking a whip. You can’t crack a whip if the whole thing is rigid. The snap comes from timing and looseness.</p>
+<div class="keepprev"><p>Your lower legs work the same way. They need control, and they also need to stay loose enough to flow.</p>
+<aside class="plain"><span class="pl">In plain English:</span> Drive the movement from your hips and thighs, and let your lower legs whip through naturally.</aside></div>
+</section>
+<section class="sec" id="s5"><h2><span class="num">5</span>Your feet: don’t reach for the ground</h2>
+<p>Every time your foot hits the ground, you either keep your momentum going or you fight it.</p>
+<p>When you land too far out in front of your body, you create braking force. You slow yourself down on every step and then have to speed right back up.</p>
+<p>Picture driving a car while tapping the brakes every few seconds and hitting the gas again. You’d still get where you’re going, you’d just burn through a lot of fuel doing it.</p>
+<p>Running works the exact same way.</p>
+<p>As your foot comes down, it should already be moving backward relative to your body. You want to land reasonably close to your center of mass, even though a small amount of forward placement is normal.</p>
+<p>Keep your ankle ready for contact, with your toes lightly pulled up toward your shin as the leg swings through. That is called dorsiflexion.</p>
+<div class="keepprev"><p>Don’t force yourself onto your tiptoes, don’t overthink your foot strike, and don’t paw aggressively at the track.</p>
+<aside class="plain"><span class="pl">In plain English:</span> Picture the track as a conveyor belt moving under you. Keep it moving backward instead of reaching out in front and hitting the brakes.</aside></div>
+</section>
+<section class="sec" id="s6"><h2><span class="num">6</span>Your calves and Achilles tendons: the springs</h2>
+<p>You have a built-in spring in each of your lower legs.</p>
+<p>When your foot hits the ground, your calf muscles tighten and your Achilles tendon stretches, storing elastic energy. As you roll through the step, that tendon snaps back and returns some of that energy for free.</p>
+<p>Exercise physiologists call this the stretch-shortening cycle.</p>
+<p>Think about bouncing a basketball. You don’t pick the ball up off the floor every time. You push it down, it compresses, and it pops right back into your hand.</p>
+<p>Your stride should have that same elastic feel.</p>
+<p>You shouldn’t feel like you’re doing thousands of individual calf raises around the track. Your muscles are working, sure, while your tendons do a lot of the heavy lifting by recycling energy from one step into the next.</p>
+<div class="keepprev"><p>The longer the race, the more that free energy adds up.</p>
+<aside class="plain"><span class="pl">In plain English:</span> Run on springs. Let the ground load you up and pop you back. Stay springy without bouncing up and down.</aside></div>
+</section>
+<section class="sec" id="s7"><h2><span class="num">7</span>Your quadriceps and knees: yield, but don’t collapse</h2>
+<p>When your foot hits the ground, your knee bends a bit to take the impact. Your quads control that bend and hold you up as your body passes over your foot.</p>
+<p>You want enough give to absorb the landing and enough strength to keep from sinking into every step.</p>
+<p>Think about a properly inflated tire compared to a half-flat one. Both roll over a bump, while the half-flat tire squishes too much and takes way more energy to keep moving.</p>
+<p>You don’t want locked knees, and you also don’t want to do a mini-squat every time your foot touches down.</p>
+<div class="keepprev"><p>In biomechanics, leg stiffness describes how much the leg compresses under force, rather than tight or locked muscles.</p>
+<aside class="plain"><span class="pl">In plain English:</span> Be strong enough to take the ground without collapsing into it. Think firm spring, not a stiff pole or a wet noodle.</aside></div>
+</section>
+<section class="sec" id="s8"><h2><span class="num">8</span>Your upper body: purposeful relaxation</h2>
+<p>Think about a boxer throwing a punch.</p>
+<p>A good boxer doesn’t stand there with every muscle clenched. He stays loose and fires hard at the exact moment he needs the power.</p>
+<p>Good running feels the same way.</p>
+<p>Your arms should swing smoothly from the shoulders to balance the rotation of your legs. Keep your hands, jaw, neck and shoulders loose.</p>
+<p>Picture holding a potato chip between your thumb and index finger. Hold it firm enough not to drop it, and light enough not to crush it.</p>
+<p>That is how relaxed your hands should feel.</p>
+<p>Every tight muscle you don’t need burns energy. If you’re clenching your fists, grinding your jaw and hiking your shoulders up by your ears, you’re spending fuel on things that do nothing to make you faster.</p>
+<div class="keepprev"><p>Effort and tension are two different things, and you have to learn to feel the difference.</p>
+<aside class="plain"><span class="pl">In plain English:</span> Run hard without running tight. You can be giving everything you’ve got and still stay loose.</aside></div>
+</section>
+<section class="sec" id="s9"><h2><span class="num">9</span>Your stride: a moment of violence and a moment of peace</h2>
+<p>Every running stride has a clear contrast built into it.</p>
+<p>The instant your foot hits the ground, you put real force into the track in a fraction of a second. The moment you leave the ground, you recover, reset your legs and get ready to hit it again.</p>
+<p>There is a moment of violence and a moment of peace in every step. Force and release. Tension and relaxation.</p>
+<p>You can’t push off the ground when you’re in the air, so use that split second to stay loose and set up the next contact.</p>
+<p>When you switch between those two states cleanly, your whole stride locks into a rhythm.</p>
+<div class="keepprev"><p>Good running almost feels musical. You shouldn’t feel like you’re muscling out every individual step. One stride should flow right into the next.</p>
+<aside class="plain"><span class="pl">In plain English:</span> Be powerful when your foot is on the ground, and stay loose when you’re in the air. Find the rhythm between the two.</aside></div>
+</section>
+<section class="sec" id="s10"><h2><span class="num">10</span>The spectrum of running: the 800, 1600 and 3200</h2>
+<p>Think of the 800, 1600 and 3200 as sitting along one narrow spectrum of running mechanics, rather than three completely different ways to run.</p>
+<p>Think about a sports car driving at different speeds. The engine, transmission and suspension don’t change. The car just runs in a different gear depending on how fast it’s going.</p>
+<p>You’re the same way.</p>
+<p>As you run faster, you put more peak force into the ground, spend less time on the track, and move your legs through a bigger range of motion.</p>
+<p>As you run farther at a slower pace, economy matters more. You keep your movements tighter so you preserve momentum and hold a steady rhythm.</p>
+<p>The scissors still work. The whip still works. The springs still work. You’re just dialing them up or down to fit the speed.</p>
+<div class="keepwith"><p class="tblsub">How the same core mechanics shift across events.</p>
+<div class="tblwrap spectrum"><div class="tblcap">The mechanical spectrum</div><table><thead><tr><th scope="col">Mechanic</th><th scope="col">800m</th><th scope="col">1600m</th><th scope="col">3200m</th></tr></thead><tbody><tr><th scope="row">Thigh exchange</th><td>Aggressive</td><td>Decisive</td><td>Compact</td></tr><tr><th scope="row">Knee lift</th><td>More pronounced</td><td>Moderate</td><td>Naturally lower</td></tr><tr><th scope="row">Heel recovery</th><td>Higher</td><td>Moderate</td><td>Generally lower</td></tr><tr><th scope="row">Hip extension</th><td>Greater</td><td>Moderate</td><td>More compact</td></tr><tr><th scope="row">Ground contact</th><td>Shorter</td><td>Intermediate</td><td>Longer</td></tr><tr><th scope="row">Peak force</th><td>Higher</td><td>Intermediate</td><td>Generally lower</td></tr><tr><th scope="row">Arm action</th><td>Powerful</td><td>Rhythmic</td><td>Economical</td></tr><tr><th scope="row">Stride sensation</th><td>Bounding</td><td>Floating</td><td>Rolling</td></tr><tr><th scope="row">Primary emphasis</th><td>Power</td><td>Rhythm</td><td>Economy</td></tr></tbody></table></div>
+<p>These are general patterns, not rigid rules. Your actual speed, your build and your natural athleticism will all shape how you look.</p>
+<p>This is also why distance runners need to practice running fast. You want access to your full range of athleticism, even if you spend most of a race using only part of it.</p>
+<p>When you hit the bell lap of a 3200 and it’s time to race, you should be able to open your stride, drive your thighs harder, pump your arms and shift right into those middle-distance mechanics.</p>
+<p>You’re still running the same way, just in a faster gear.</p>
+</section>
+<section class="sec" id="s11"><h2><span class="num">11</span>Why we do the drills and exercises: building the athlete</h2>
+<p>Every week you put a lot of time into activation, warm-ups, skips, ladders, hurdles, plyos, Myrtle, bridges, core and lifts. It is worth knowing why all of that is on the schedule, so it never feels like a black box or a checklist you just have to get through.</p>
+<p>First, not everything we do is a running-form drill. We do all of this extra work to develop better, stronger, more coordinated and more injury-resistant athletes. Better running mechanics are one big part of that, alongside preparing your muscles, tendons and joints to handle the repeated stress of running week after week.</p>
+<p>Different exercises build different qualities. Some train movement and coordination. Others build mobility, strength, balance or explosive power. Together, they give you the physical capacity to actually hold good mechanics when you are running fast or when you are exhausted late in a race.</p>
+<div class="tblwrap drills3"><table><thead><tr><th scope="col">What it builds</th><th scope="col">Our drills and exercises</th><th scope="col">How it carries over to running</th></tr></thead><tbody><tr><th scope="row">Movement &amp; coordination</th><td>A-Skips, B-Skips, Back A-Skips, High Knee Walks, Runners Arms, Ladders, Strides</td><td>Practices tall posture, quick thigh exchange, responsive feet and relaxed arm rhythm so those patterns show up naturally at speed.</td></tr><tr><th scope="row">Mobility &amp; range of motion</th><td>Activation, Myrtle, Leg Swings, Hurdle Mobility, Steeples</td><td>Opens up your hips, glutes and hamstrings so your legs can swing freely without fighting stiffness or compensating with your back.</td></tr><tr><th scope="row">Strength, stability &amp; injury resistance</th><td>Bridges, Core 1, 2 and 3, Foot &amp; Ankle work, Bulgarian Split Squats, Single-Leg RDLs, Side Step-Ups</td><td>Keeps your pelvis steady, strengthens your feet and legs one side at a time, and helps your body absorb thousands of steps without breaking down.</td></tr><tr><th scope="row">Power &amp; athleticism</th><td>Bounding, Skips for Height, Single-Leg Hops, Hurdle Hops, Squat Jumps, Box Jumps, Jump Squats</td><td>Trains your legs and Achilles tendons to take impact cleanly without collapsing and turn that force straight back into propulsion.</td></tr></tbody></table><div class="dcards"><article class="dcard"><h3>Movement &amp; coordination</h3><div class="dl"><div class="dlh">Our drills and exercises</div><p>A-Skips, B-Skips, Back A-Skips, High Knee Walks, Runners Arms, Ladders, Strides</p></div><div class="dl"><div class="dlh">How it carries over to running</div><p>Practices tall posture, quick thigh exchange, responsive feet and relaxed arm rhythm so those patterns show up naturally at speed.</p></div></article><article class="dcard"><h3>Mobility &amp; range of motion</h3><div class="dl"><div class="dlh">Our drills and exercises</div><p>Activation, Myrtle, Leg Swings, Hurdle Mobility, Steeples</p></div><div class="dl"><div class="dlh">How it carries over to running</div><p>Opens up your hips, glutes and hamstrings so your legs can swing freely without fighting stiffness or compensating with your back.</p></div></article><article class="dcard"><h3>Strength, stability &amp; injury resistance</h3><div class="dl"><div class="dlh">Our drills and exercises</div><p>Bridges, Core 1, 2 and 3, Foot &amp; Ankle work, Bulgarian Split Squats, Single-Leg RDLs, Side Step-Ups</p></div><div class="dl"><div class="dlh">How it carries over to running</div><p>Keeps your pelvis steady, strengthens your feet and legs one side at a time, and helps your body absorb thousands of steps without breaking down.</p></div></article><article class="dcard"><h3>Power &amp; athleticism</h3><div class="dl"><div class="dlh">Our drills and exercises</div><p>Bounding, Skips for Height, Single-Leg Hops, Hurdle Hops, Squat Jumps, Box Jumps, Jump Squats</p></div><div class="dl"><div class="dlh">How it carries over to running</div><p>Trains your legs and Achilles tendons to take impact cleanly without collapsing and turn that force straight back into propulsion.</p></div></article></div></div></div>
+<p>The most important part is doing every exercise with good technique instead of just going through the motions. Pay attention to the purpose of the drill, feel the muscles and joints that are supposed to be working, and do it right.</p>
+<div class="keepprev"><p>None of this changes your running overnight. Doing these things well, day after day, is what builds a stronger, healthier, faster athlete.</p>
+<aside class="plain"><span class="pl">In plain English:</span> We do drills and lifts to build a stronger, more coordinated, more durable athlete. Do them with focus and good technique every day, and that work will carry right over into how you run.</aside></div>
+</section>
+<section class="sec" id="feel"><h2>What I want you to feel when you run</h2>
+<p>I want you to feel tall, strong and springy.</p>
+<p>I want your thighs moving like scissors, your lower legs moving like whips, and your ankles and calves working like springs.</p>
+<p>I want your hips gliding forward while your legs work underneath you. Your feet should feel quick without feeling rushed, and your stride should feel long without reaching.</p>
+<p>Every step should feed right into the next one.</p>
+<p>When you get tired, when you come off that last turn and your body is screaming at you, your instinct will be to strain. You’ll want to clench your fists, hike your shoulders, reach with your legs and try to muscle out speed by sheer willpower.</p>
+<p>That is the exact moment you need to remember this stuff.</p>
+<p>Come back to your rhythm. Keep your hips tall. Exchange your thighs. Relax your face. Keep your feet springy.</p>
+<p>You can’t always control how much a race hurts, while you can control how you hold your form while it hurts.</p>
+<p>At the end of the day, good running is about holding speed without holding unnecessary tension.</p>
+</section>
+<section class="sec" id="remember"><h2>A few things to remember</h2>
+<div class="tblwrap remember"><table><thead><tr><th scope="col">Body part</th><th scope="col">What to think about</th></tr></thead><tbody><tr><th scope="row">Hips</th><td>Tall, stable and traveling forward</td></tr><tr><th scope="row">Thighs</th><td>Quick, rhythmic scissor action</td></tr><tr><th scope="row">Knees</th><td>Drive through, not artificially up</td></tr><tr><th scope="row">Heels</th><td>Fold and recover naturally</td></tr><tr><th scope="row">Lower legs</th><td>Fluid and whip-like</td></tr><tr><th scope="row">Feet</th><td>Alert, quick and underneath you</td></tr><tr><th scope="row">Calves and Achilles</th><td>Load and recoil like springs</td></tr><tr><th scope="row">Quadriceps</th><td>Accept force without collapsing</td></tr><tr><th scope="row">Arms</th><td>Purposeful and rhythmic</td></tr><tr><th scope="row">Face and shoulders</th><td>Relaxed</td></tr></tbody></table></div>
+<p>I don’t expect you to think about all of this while you’re running. In fact, I don’t want you to.</p>
+<p>We work on these pieces in drills, lifts, strides and practice so that eventually they become habits you don’t have to think about at all.</p>
+<p>Everyone has a slightly different build and natural stride. The goal is to help you become a stronger, more resilient, more efficient runner within your own athleticism, since no two runners are going to look identical.</p>
+<p>More than anything, I want you to develop a feel for good running. I want you to know when you’re moving well, when you’re wasting energy, and when you’re fighting your own body.</p>
+<p>Half of running well is learning what to stop doing.</p>
+<p>Fast, fluid, elastic and composed. That is what we are after.</p></section>
+
+<footer class="end">Calvert Hall Distance</footer>
+</article>
+<a class="totop" id="totop" href="#" aria-label="Back to top">Top</a>
+<script>
+
+(function(){
+  var bar = document.getElementById('progress');
+  var top = document.getElementById('totop');
+  function upd(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var y = window.scrollY || h.scrollTop;
+    bar.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + '%';
+    if (y > 700) top.classList.add('show'); else top.classList.remove('show');
+  }
+  window.addEventListener('scroll', upd, {passive:true});
+  window.addEventListener('resize', upd);
+  upd();
+  top.addEventListener('click', function(e){ e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); });
+  var toc = document.querySelector('.toc details');
+  document.querySelectorAll('.toclist a').forEach(function(a){
+    a.addEventListener('click', function(){ if (toc) toc.open = false; });
+  });
+})();
+
+</script>
+</body>
+</html>
