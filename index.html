@@ -38,6 +38,16 @@ select,input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--bd
 .chip:hover,.daycard .hd:hover{background:var(--fill)}
 .liftgrp{display:flex;flex-direction:column;gap:4px;margin-top:4px}
 .liftgrp .lh{border:0;background:transparent;padding:2px 0;text-align:left;cursor:pointer;font-weight:600;font-size:15px}
+.dayhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.dayhead h3{margin:0}
+.resetbtn{border:1px solid var(--bdef);background:transparent;color:var(--text2);border-radius:999px;padding:3px 10px;font-size:13px;cursor:pointer}
+.resetbtn:hover{background:var(--fill)}
+.daypart{margin-top:14px}
+.partlabel{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);margin:0 0 8px;padding-bottom:4px;border-bottom:1px solid var(--bdef)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:1px solid var(--bdef);background:var(--sub);color:var(--text);border-radius:999px;padding:4px 12px;font-size:14px;cursor:pointer}
+.pill.on{background:var(--btn);color:var(--btntext);border-color:var(--btn)}
+.daycard .hd .d{margin-left:0}
 .results{display:flex;flex-direction:column;gap:2px;margin-top:8px;max-height:320px;overflow:auto}
 .seghead{font-size:14px;font-weight:600;margin:16px 0 6px}
 .seggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
@@ -121,8 +131,8 @@ dt{color:var(--text2)}dd{margin:0}
   <h2>Standard Practice by Day</h2>
   <div class="muted">Tap a day to see Coach Baker's standard segment sequence, then tap any segment or drill to open its animation.</div>
   <div class="seg" id="dayTabs" style="margin-top:10px"></div>
-  <h3 id="dayTitle" style="margin-top:14px"></h3>
-  <div class="daygrid" id="dayPlan"></div>
+  <div class="dayhead"><h3 id="dayTitle"></h3><button class="resetbtn" id="dayReset" type="button" hidden>Reset defaults</button></div>
+  <div id="dayPlan"></div>
 
   <h2 id="segTitle"></h2>
   <div class="muted" id="segCap"></div>
@@ -195,7 +205,7 @@ const M = {
   toeWalk: { alt: true, mv: 0.8, dur: 1.4, k: [["Step high on the toes", [2, 22, 8, -25, 20, 0, 35]], ["Push through", [2, -15, 8, 25, 20, 0, 35]]] },
   heelWalk: { alt: true, mv: 0.8, dur: 1.4, k: [["Step on heels, toes up", [0, 20, 2, -25, 20, 0, 128]], ["Next step", [0, -12, 2, 25, 20, 0, 128]]] },
   toeVars: { alt: true, mv: 0.7, dur: 2.4, k: [["Toes (straight, in, out)", [2, 20, 8, -20, 20, 0, 35]], ["Roll through", [2, -12, 8, 20, 20, 0, 90]], ["Heels (straight, in, out)", [0, 20, 2, -20, 20, 0, 125]], ["Roll through", [2, -12, 8, 20, 20, 0, 90]]] },
-  quadPull: { alt: true, mv: 0.6, dur: 2.6, k: [["Pull heel to glute", [3, -5, 160, -30, 10, 0, 40]], ["Step through", [3, 20, 10, 15, 20, 0, 90]]] },
+  quadPull: { alt: true, mv: 0.6, dur: 2.6, k: [["Pull heel to glute", [2, -12, 150, -45, 75, 0, 30]], ["Lower the heel, step down tall", [2, -18, 35, -10, 15, 0, 80]], ["Stand tall, other heel coming up", [2, 0, 4, 10, 15, 0, 90]], ["Stand tall", [2, 12, 6, 20, 25, 0, 90]]] },
   kneeHug: { alt: true, mv: 0.6, dur: 2.6, k: [["Hug knee to chest", [0, 120, 130, 55, 120, 0, 60]], ["Step down", [0, -8, 5, 10, 20, 0, 90]]] },
   crossGrab: { dur: 3.6, k: [["Step tall", [0, 0, 0, 0, 0, 0, 10, 0, 10]], ["Lift and externally rotate hip (shin crosses body)", [0, 80, 90, 0, 0, 30, 60, 20, 60]], ["Cradle pull (ankle to opposite hip, knee out)", [0, 95, 100, 0, 0, 40, 70, 30, 70]], ["Step and switch", [0, 20, 10, -10, 5, 0, 10, 0, 10]]] },
   lungeTwist: { dur: 3.6, k: [["Step forward", [0, 40, 25, -15, 10, 90, 90, 90, 90]], ["Drop into lunge", [0, 85, 90, -15, 100, 90, 90, 90, 90]], ["Twist torso over lead leg", [0, 85, 90, -15, 100, -40, 0, 60, 0]], ["Untwist and step through", [0, 0, 0, 0, 0, 90, 0, 90, 0]]] },
@@ -207,11 +217,11 @@ const M = {
   aSkip: { alt: true, mv: 1, dur: 1, k: [["Drive knee up, toes up", [3, 85, 100, -50, 90, 6, 100]], ["Punch foot down under hip", [3, -8, 8, 45, 90, 0, 90]]] },
   aSkipBack: { alt: true, mv: -0.8, dur: 1, k: [["Drive knee up", [0, 80, 100, -45, 90, 5, 100]], ["Punch down under hip", [0, -6, 8, 40, 90, 0, 90]]] },
   skipHeight: { alt: true, mv: 0.6, dur: 1.2, k: [["Explode up, knee high", [3, 95, 105, -70, 90, 20, 100]], ["Push off the ground", [3, -10, 8, 60, 90, 0, 60]]] },
-  bSkip: { alt: true, mv: 1, dur: 1.2, k: [["Drive knee up", [3, 85, 100, -50, 90, 6, 100]], ["Extend lower leg", [3, 70, 8, -30, 90, 4, 95]], ["Claw back under hip", [3, -10, 8, 45, 90, 0, 90]]] },
+  bSkip: { alt: true, mv: 1, dur: 1.2, k: [["Drive knee up", [3, 85, 100, -45, 90, 6, 100]], ["Extend lower leg", [3, 62, 6, -30, 90, 5, 95]], ["Paw down under hip", [3, 0, 6, 10, 90, 0, 90]], ["Stance, tall", [3, -12, 6, 40, 90, 3, 90]], ["Push off tall", [3, -22, 12, 35, 90, 6, 75]], ["Recover heel up behind", [3, -5, 95, -10, 90, 5, 40]]] },
   highKneeWalk: { alt: true, mv: 0.5, dur: 1.9, k: [["Knee to hip height", [0, 90, 100, -40, 90, 0, 100]], ["Step down on the ball", [0, -8, 5, 40, 90, 0, 75]]] },
   bounding: { alt: true, mv: 1.8, dur: 1.1, k: [["Drive knee, float", [10, 80, 90, -60, 90, 16, 100]], ["Push long off the ground", [10, -35, 10, 55, 90, 10, 60]]] },
-  straightLeg: { alt: true, mv: 1.1, dur: 0.8, k: [["Sweep straight leg forward", [-3, 45, 2, -35, 90, 3, 100]], ["Paw down under hip", [-3, -25, 2, 35, 90, 0, 90]]] },
-  straightPop: { alt: true, mv: 1.1, dur: 0.9, k: [["Pop up, stiff ankle", [-3, 45, 2, -35, 90, 10, 100]], ["Paw down", [-3, -25, 2, 35, 90, 0, 80]]] },
+  straightLeg: { alt: true, mv: 1.1, dur: 0.7, k: [["Swing straight leg forward", [-2, 38, 3, -30, 90, 0, 95]], ["Pull straight down under hip", [-2, -8, 3, 28, 90, 0, 90]], ["Push back, straight leg", [-2, -28, 4, 34, 90, 0, 80]], ["Swing through, straight", [-2, 5, 4, -5, 90, 0, 95]]] },
+  straightPop: { alt: true, mv: 1.1, dur: 1, k: [["Pop up off the ball of the foot", [-2, 62, 4, -30, 90, 26, 100]], ["Snap straight leg down", [-2, 20, 3, 10, 90, 10, 92]], ["Punch down under the hip", [-2, -14, 3, 30, 90, 0, 80]], ["Drive up again, knee straight", [-2, 25, 4, -12, 90, 8, 95]]] },
   shuffle: { k: [["Push apart, arms up", [0, 18, 10, -18, 10, 165, 10, 165, 10, 3]], ["Feet in, arms down", [0, 4, 12, -4, 12, 25, 10, 25, 10, 0]]], mv: 1, dur: 1 },
   carioca: { k: [["Cross in front", [0, 25, 15, -15, 5, 60, 10, -60, 10]], ["Open", [0, -5, 5, 10, 5, 0, 10, 0, 10]], ["Cross behind", [0, -25, 15, 15, 5, -60, 10, 60, 10]], ["Open", [0, 5, 5, -10, 5, 0, 10, 0, 10]]], mv: 1, dur: 1.6 },
   sideSkip: { k: [["Push and lift", [0, 20, 25, -15, 15, 150, 20, 150, 20, 8]], ["Land together", [0, 4, 15, -4, 15, 40, 20, 40, 20, 0]]], mv: 1, dur: 0.9 },
@@ -422,7 +432,7 @@ const EX = {
 };
 const ALL6 = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const SEGS = [
-  { id: "act", name: "3:15 Activation", badge: "Mon–Sat", days: ALL6, dose: "Every practice at 3:15", ids: ["rollFoot", "hip9090", "kneePull", "hamRope", "sideRope", "actBridge", "bandKick", "bandClam", "monster"] },
+  { id: "act", name: "Activation", badge: "Mon–Sat", days: ALL6, dose: "Every practice at 3:15", ids: ["rollFoot", "hip9090", "kneePull", "hamRope", "sideRope", "actBridge", "bandKick", "bandClam", "monster"] },
   { id: "wu1", name: "Warm Up 1", badge: "Pre-run", days: ALL6, dose: "Before the run", ids: ["bridge10", "sitRot", "squat5", "gluteEngage", "toeWalk", "heelWalk", "quadPull", "kneeHug", "crossGrab", "lungeTwist", "backLunge", "scoops", "straightKick", "buttKick", "aSkip", "sideShuffle", "carioca", "bSkip", "aSkipBack", "legSwing"] },
   { id: "wu2", name: "Warm Up 2", badge: "Pre-run", days: ALL6, dose: "Before the run", ids: ["lunges", "sideLunge", "scoops", "kneeHug", "quadPull", "aSkip", "sideSkip", "bSkip"] },
   { id: "wu3", name: "Warm Up 3", badge: "Pre-run", days: ALL6, dose: "Before the run", ids: ["highKneeWalk", "bounding", "straightLeg", "straightPop", "aSkip", "bSkip", "aSkipBack", "legSwing"] },
@@ -994,8 +1004,106 @@ const LT_F = [
   { l: "", p: { hip: [0, 56], sh: [3, 108], hd: [8, 124], hn: [9, 56], hf: [-9, 56], sn: [12, 105], sf: [-4, 111], nk: [18, 50], na: [20, 4], nt: [26, 2], fk: [-16, 12], fa: [-18, 6], ft: [-12, 12], ne: [22, 86], nh: [44, 70], fe: [4, 84], fh: [40, 66] }, a: 1 },
   { l: "", p: { hip: [0, 86], sh: [0, 138], hd: [0, 154], hn: [9, 86], hf: [-9, 86], sn: [17, 138], sf: [-17, 138], nk: [12, 44], na: [13, 2], nt: [19, 0], fk: [-12, 44], fa: [-13, 2], ft: [-19, 0], ne: [22, 110], nh: [25, 84], fe: [-22, 110], fh: [-25, 84] } }
 ];
+// ---------- Lateral drills drawn from explicit joint positions (front view faces the camera, body travels across the frame) ----------
+const lfr = (hx, hy, N, Rr, arms) => {
+  const sw = 17, hw = 9, sy = hy + 52;
+  let ne, nh, fe, fh;
+  if (arms === "hips") { ne = [hx + sw + 12, sy - 24]; nh = [hx + hw + 3, hy + 8]; fe = [hx - sw - 12, sy - 24]; fh = [hx - hw - 3, hy + 8]; }
+  else if (arms === "up") { ne = [hx + sw + 14, sy + 18]; nh = [hx + sw + 18, sy + 46]; fe = [hx - sw - 14, sy + 18]; fh = [hx - sw - 18, sy + 46]; }
+  else if (arms === "down") { ne = [hx + sw + 6, sy - 28]; nh = [hx + sw + 8, sy - 52]; fe = [hx - sw - 6, sy - 28]; fh = [hx - sw - 8, sy - 52]; }
+  else { ne = [hx + sw + 22, sy - 12]; nh = [hx + sw + 44, sy - 4]; fe = [hx - sw - 22, sy - 12]; fh = [hx - sw - 44, sy - 4]; }
+  return { hip: [hx, hy], sh: [hx, sy], hd: [hx, sy + 15], hn: [hx + hw, hy], hf: [hx - hw, hy], sn: [hx + sw, sy], sf: [hx - sw, sy],
+    nk: [N[0], N[1]], na: [N[2], N[3]], nt: [N[4], N[5]], fk: [Rr[0], Rr[1]], fa: [Rr[2], Rr[3]], ft: [Rr[4], Rr[5]], ne, nh, fe, fh };
+};
+const latStand = (hjx, s) => [hjx + s * 3, 43, hjx + s * 4, 2, hjx + s * 12, 0];
+const latStance = (hjx, fx, bow) => [hjx + (fx - hjx) * 0.48 + bow, 41, fx, 3, fx + Math.sign(fx - hjx || 1) * 7, 1];
+const latCross = (kx, ky, ax, tx) => [kx, ky, ax, 4, tx, 2];
+// Carioca, front view. Near leg is on screen right. Travel right for four beats, then back to the left.
+const CAR_F = [
+  { l: "Lead leg steps out", p: lfr(-64, 81, latStance(-55, -36, 5), latStance(-73, -84, -5), "out") },
+  { l: "Trail leg crosses in front", p: lfr(-38, 81, latStance(-29, -44, -3), latCross(-22, 44, -16, -10), "out") },
+  { l: "Lead leg steps out again", p: lfr(-12, 81, latStance(-3, 16, 5), latStance(-21, -32, -5), "out") },
+  { l: "Trail leg crosses behind", p: lfr(14, 81, latStance(23, 8, -3), latCross(30, 44, 36, 42), "out") },
+  { l: "Lead leg steps out", p: lfr(40, 81, latStance(49, 60, 5), latStance(31, 12, -5), "out") },
+  { l: "Trail leg crosses in front", p: lfr(14, 81, latCross(-2, 44, -8, -14), latStance(5, 20, 3), "out") },
+  { l: "Lead leg steps out again", p: lfr(-12, 81, latStance(-3, 8, 5), latStance(-21, -40, -5), "out") },
+  { l: "Trail leg crosses behind", p: lfr(-38, 81, latCross(-54, 44, -60, -66), latStance(-29, -32, -3), "out") }
+];
+// Carioca, side view. Profile, body shifts across the screen; the trail foot swings forward across the lead leg, then behind it.
+const carSide = (l, hx, near, far, twist) => ({ l, p: sideP({ hip: [hx, 82], sh: [hx + 1 + twist, 134], hd: [hx + 2 + twist, 150],
+  nk: [near[0], near[1]], na: [near[2], near[3]], nt: [near[4], near[5]],
+  fk: [far[0], far[1]], fa: [far[2], far[3]], ft: [far[4], far[5]],
+  ne: [hx + 4, 110], nh: [hx + 30, 118], fe: [hx - 4, 110], fh: [hx - 30, 116] }) });
+const CAR_S = [
+  carSide("Lead leg steps out", -64, [-52, 42, -44, 3, -34, 1], [-76, 42, -84, 3, -75, 1], 0),
+  carSide("Trail leg crosses in front", -38, [-44, 41, -48, 3, -39, 1], [-16, 52, -4, 12, 6, 10], 3),
+  carSide("Lead leg steps out again", -12, [0, 42, 8, 3, 18, 1], [-24, 42, -32, 3, -23, 1], 0),
+  carSide("Trail leg crosses behind", 14, [20, 41, 24, 3, 34, 1], [-6, 46, -22, 8, -32, 6], -3),
+  carSide("Lead leg steps out", 40, [28, 42, 20, 3, 29, 1], [52, 42, 60, 3, 70, 1], 0),
+  carSide("Trail leg crosses in front", 14, [-8, 52, -20, 12, -30, 10], [20, 41, 24, 3, 15, 1], 3),
+  carSide("Lead leg steps out again", -12, [-24, 42, -32, 3, -23, 1], [0, 42, 8, 3, 18, 1], 0),
+  carSide("Trail leg crosses behind", -38, [-18, 46, -2, 8, 8, 6], [-44, 41, -48, 3, -58, 1], -3)
+];
+// Side skips, front view facing camera. Lead knee drives out and up, trail leg lifts toward it, arms swing up, land light.
+const sskLand = (hx) => lfr(hx, 82, [hx + 12, 41, hx + 13, 4, hx + 20, 2], [hx - 12, 41, hx - 13, 4, hx - 20, 2], "down");
+const sskAirR = (hx) => lfr(hx, 96, [hx + 42, 92, hx + 50, 54, hx + 58, 50], [hx + 14, 74, hx + 26, 38, hx + 34, 35], "up");
+const sskAirL = (hx) => lfr(hx, 96, [hx - 14, 74, hx - 26, 38, hx - 34, 35], [hx - 42, 92, hx - 50, 54, hx - 58, 50], "up");
+const SSK_F = [
+  { l: "Push off", p: sskLand(-72) },
+  { l: "Lead leg drives out and up", p: sskAirR(-54) },
+  { l: "Land light on the balls", p: sskLand(-36) },
+  { l: "Lead leg drives out and up", p: sskAirR(-18) },
+  { l: "Land light on the balls", p: sskLand(0) },
+  { l: "Turn: lead leg drives out left", p: sskAirL(18) },
+  { l: "Land light on the balls", p: sskLand(0) },
+  { l: "Lead leg drives out and up", p: sskAirL(-18) },
+  { l: "Land light on the balls", p: sskLand(-36) },
+  { l: "Lead leg drives out and up", p: sskAirL(-54) }
+];
+const sskSide = (l, hx, hy, n, f, arms) => ({ l, p: sideP({ hip: [hx, hy], sh: [hx + 1, hy + 52], hd: [hx + 2, hy + 67],
+  nk: [n[0], n[1]], na: [n[2], n[3]], nt: [n[4], n[5]], fk: [f[0], f[1]], fa: [f[2], f[3]], ft: [f[4], f[5]],
+  ne: arms === "up" ? [hx + 8, hy + 72] : [hx + 5, hy + 26], nh: arms === "up" ? [hx + 10, hy + 98] : [hx + 8, hy + 2],
+  fe: arms === "up" ? [hx - 7, hy + 72] : [hx - 6, hy + 26], fh: arms === "up" ? [hx - 9, hy + 98] : [hx - 9, hy + 2] }) });
+const sskSLand = (hx) => [[hx + 3, 41, hx + 2, 4, hx + 13, 1], [hx - 4, 41, hx - 6, 4, hx + 5, 1]];
+const sskSAir = (hx, dir) => dir > 0
+  ? [[hx + 30, 84, hx + 34, 46, hx + 44, 43], [hx + 6, 66, hx - 4, 32, hx + 6, 29]]
+  : [[hx + 6, 66, hx - 4, 32, hx + 6, 29], [hx + 30, 84, hx + 34, 46, hx + 44, 43]];
+const SSK_S = [
+  sskSide("Push off", -72, 82, sskSLand(-72)[0], sskSLand(-72)[1], "down"),
+  sskSide("Skip up", -54, 96, sskSAir(-54, 1)[0], sskSAir(-54, 1)[1], "up"),
+  sskSide("Land", -36, 82, sskSLand(-36)[0], sskSLand(-36)[1], "down"),
+  sskSide("Skip up", -18, 96, sskSAir(-18, 1)[0], sskSAir(-18, 1)[1], "up"),
+  sskSide("Land", 0, 82, sskSLand(0)[0], sskSLand(0)[1], "down"),
+  sskSide("Skip up", 18, 96, sskSAir(18, -1)[0], sskSAir(18, -1)[1], "up"),
+  sskSide("Land", 0, 82, sskSLand(0)[0], sskSLand(0)[1], "down"),
+  sskSide("Skip up", -18, 96, sskSAir(-18, -1)[0], sskSAir(-18, -1)[1], "up"),
+  sskSide("Land", -36, 82, sskSLand(-36)[0], sskSLand(-36)[1], "down"),
+  sskSide("Skip up", -54, 96, sskSAir(-54, -1)[0], sskSAir(-54, -1)[1], "up")
+];
+// Side lunges, front view facing camera, toes forward. Step wide, sit back over the bent leg, other leg straight, push back, switch sides.
+const SLU_F = [
+  { l: "Stand tall", p: lfr(0, 86, latStand(9, 1), latStand(-9, -1), "hips") },
+  { l: "Step wide to the right", p: lfr(14, 82, [40, 42, 52, 3, 60, 1], [-30, 42, -48, 2, -56, 0], "hips") },
+  { l: "Sit back over the right hip", p: lfr(26, 58, [56, 34, 54, 3, 62, 1], [-22, 30, -50, 2, -58, 0], "hips") },
+  { l: "Push back to center", p: lfr(0, 86, latStand(9, 1), latStand(-9, -1), "hips") },
+  { l: "Step wide to the left", p: lfr(-14, 82, [30, 42, 48, 2, 56, 0], [-40, 42, -52, 3, -60, 1], "hips") },
+  { l: "Sit back over the left hip", p: lfr(-26, 58, [22, 30, 50, 2, 58, 0], [-56, 34, -54, 3, -62, 1], "hips") }
+];
+const sluArms = (hx, hy) => ({ ne: [hx - 16, hy + 30], nh: [hx - 4, hy + 8], fe: [hx - 18, hy + 30], fh: [hx - 6, hy + 7] });
+const sluSide = (l, o, hx, hy) => ({ l, p: sideP({ ...o, ...sluArms(hx, hy) }) });
+const SLU_S = [
+  sluSide("Stand tall", { hip: [0, 86], sh: [1, 138], hd: [2, 154], nk: [2, 43], na: [1, 2], nt: [13, 0], fk: [-2, 43], fa: [-3, 2], ft: [9, 0] }, 0, 86),
+  sluSide("Step wide to the side", { hip: [0, 82], sh: [1, 134], hd: [2, 150], nk: [12, 42], na: [20, 3], nt: [32, 1], fk: [-12, 42], fa: [-22, 2], ft: [-30, 0] }, 0, 82),
+  sluSide("Sit back over the hip", { hip: [-14, 58], sh: [-10, 110], hd: [-8, 126], nk: [20, 34], na: [22, 3], nt: [34, 1], fk: [-30, 30], fa: [-52, 2], ft: [-62, 0] }, -14, 58),
+  sluSide("Push back to center", { hip: [0, 86], sh: [1, 138], hd: [2, 154], nk: [2, 43], na: [1, 2], nt: [13, 0], fk: [-2, 43], fa: [-3, 2], ft: [9, 0] }, 0, 86),
+  sluSide("Step wide to the other side", { hip: [0, 82], sh: [1, 134], hd: [2, 150], nk: [-12, 42], na: [-22, 2], nt: [-30, 0], fk: [12, 42], fa: [20, 3], ft: [32, 1] }, 0, 82),
+  sluSide("Sit back over the hip", { hip: [-14, 58], sh: [-10, 110], hd: [-8, 126], nk: [-30, 30], na: [-52, 2], nt: [-62, 0], fk: [20, 34], fa: [22, 3], ft: [34, 1] }, -14, 58)
+];
 const CUSTOM = {
   crossGrab: { side: rig(CG_S, 3.6), front: rig(CG_F, 3.6) },
+  carioca: { side: rig(CAR_S, 3.2), front: rig(CAR_F, 3.2) },
+  sideSkip: { side: rig(SSK_S, 2.4), front: rig(SSK_F, 2.4) },
+  sideLunge: { side: rig(SLU_S, 3.6), front: rig(SLU_F, 3.6) },
   lungeTwist: { side: rig(LT_S, 3.6), front: rig(LT_F, 3.6) }
 };
 function lerpC(k, p) {
@@ -2078,28 +2186,73 @@ const todayDay = () => {
   function jump(sid, n) { state.seg = sid; state.idx = n; refresh(); scrollToEl("player"); }
   $("backEx").onclick = function () { scrollToEl("exListWrap"); };
   $("backSeg").onclick = function () { scrollToEl("segGrid"); };
+  var DAYPICKS = {};
+  var PICK_DEFAULTS = { Mon: { wu: "wu1" }, Tue: { wu: "wu1", core: "c1" }, Wed: { wu: "wu3", lift: "l1", core: "c1" }, Thu: { wu: "wu1", core: "c2" }, Fri: { wu: "wu1", core: "c3" }, Sat: { wu: "wu3", lift: "l2", core: "c1" } };
+  var POST = {
+    Mon: [{ sid: "ply" }, { sid: "stp", label: "Steeple drills" }, { sid: "myr", skip: ["revClams"], note: "Monday's Myrtle list skips Reverse clams." }, { sid: "hur" }, { sid: "fa" }],
+    Tue: [{ sid: "lad" }, { sid: "myr" }, { sid: "hur" }, { pick: "core" }],
+    Wed: [{ sid: "brg" }, { pick: "lift" }, { pick: "core" }],
+    Thu: [{ pick: "core" }],
+    Fri: [{ sid: "lad" }, { sid: "myr" }, { sid: "hur" }, { pick: "core" }],
+    Sat: [{ sid: "brg" }, { pick: "lift" }, { pick: "core" }]
+  };
+  var PICKS = {
+    wu: { label: "Warm-up", ids: ["wu1", "wu2", "wu3"] },
+    core: { label: "Core", ids: ["c1", "c2", "c3"] },
+    lift: { label: "Lift", ids: ["l1", "l2", "l3", "l4"] }
+  };
+  try { DAYPICKS = JSON.parse(localStorage.getItem("chd-daypicks") || "{}") || {}; } catch (x) { DAYPICKS = {}; }
+  function savePicks() { try { localStorage.setItem("chd-daypicks", JSON.stringify(DAYPICKS)); } catch (x) {} }
+  function pickOf(day, kind) { var d = DAYPICKS[day] || {}; var v = d[kind]; return PICKS[kind].ids.indexOf(v) >= 0 ? v : PICK_DEFAULTS[day][kind]; }
+  function dayChanged(day) { var d = DAYPICKS[day] || {}; return Object.keys(PICK_DEFAULTS[day]).some(function (k) { return d[k] && d[k] !== PICK_DEFAULTS[day][k]; }); }
+  $("dayReset").onclick = function () { delete DAYPICKS[state.planDay]; savePicks(); buildDays(); };
   function buildDays() {
     var tabs = $("dayTabs"); tabs.innerHTML = "";
-    DAYS6.forEach(function (d) { var b = el("button", "btn" + (state.planDay === d ? " on" : ""), d); b.onclick = function () { state.planDay = d; buildDays(); }; tabs.appendChild(b); });
-    var plan = PLAN[state.planDay]; var box = $("dayPlan"); box.innerHTML = "";
-    $("dayTitle").textContent = DAYNAME[state.planDay] + "'s standard practice · " + plan.length + " segments";
+    var day = state.planDay;
+    DAYS6.forEach(function (d) { var b = el("button", "btn" + (day === d ? " on" : ""), d); b.onclick = function () { state.planDay = d; buildDays(); }; tabs.appendChild(b); });
+    var box = $("dayPlan"); box.innerHTML = "";
+    $("dayTitle").textContent = DAYNAME[day] + "'s standard practice";
+    $("dayReset").hidden = !dayChanged(day);
     var segOf = function (id) { return SEGS.filter(function (s) { return s.id === id; })[0]; };
     var chips = function (sid, ids) { var box2 = el("div", "chips"); var s = segOf(sid); ids.forEach(function (id) { var c = el("button", "chip", EX[id].n); c.onclick = function () { jump(sid, s.ids.indexOf(id)); }; box2.appendChild(c); }); return box2; };
-    plan.forEach(function (it, k) {
-      var s = segOf(it.sid); var ids = idsOf(it);
+    var plainCard = function (it, k) {
+      var s = segOf(it.sid); var ids = s.ids.filter(function (id) { return (it.skip || []).indexOf(id) < 0; });
       var card = el("div", "daycard");
-      var hd = el("button", "hd"); hd.appendChild(el("span", "n", String(k + 1))); hd.appendChild(document.createTextNode(it.label || s.name));
-      hd.appendChild(el("span", "d", it.lifts ? "Lift 1, 2, 3 or 4 · " + s.dose : ids.length + " exercises · " + s.dose));
+      var hd = el("button", "hd"); hd.appendChild(el("span", "n", String(k))); hd.appendChild(document.createTextNode(it.label || s.name));
+      hd.appendChild(el("span", "d", ids.length + " exercises · " + s.dose));
       hd.onclick = function () { jump(it.sid, 0); };
-      card.appendChild(hd);
-      if (it.lifts) {
-        var lg = el("div", "liftgrp");
-        LIFTS.forEach(function (lid) { var ls = segOf(lid); var lb = el("button", "lh", ls.name); lb.onclick = function () { jump(lid, 0); }; lg.appendChild(lb); lg.appendChild(chips(lid, ls.ids)); });
-        card.appendChild(lg);
-      } else card.appendChild(chips(it.sid, ids));
+      card.appendChild(hd); card.appendChild(chips(it.sid, ids));
       if (it.note) card.appendChild(el("div", "muted", it.note));
-      box.appendChild(card);
-    });
+      return card;
+    };
+    var pickCard = function (kind, k) {
+      var sel = pickOf(day, kind); var s = segOf(sel);
+      var card = el("div", "daycard");
+      var pills = el("div", "pills"); pills.setAttribute("role", "group"); pills.setAttribute("aria-label", PICKS[kind].label + " choice");
+      PICKS[kind].ids.forEach(function (pid) {
+        var ps = segOf(pid); var b = el("button", "pill" + (pid === sel ? " on" : ""), ps.name); b.type = "button";
+        b.setAttribute("aria-pressed", pid === sel ? "true" : "false");
+        b.onclick = function () { DAYPICKS[day] = DAYPICKS[day] || {}; DAYPICKS[day][kind] = pid; savePicks(); buildDays(); };
+        pills.appendChild(b);
+      });
+      card.appendChild(pills);
+      var hd = el("button", "hd"); hd.appendChild(el("span", "n", String(k))); hd.appendChild(document.createTextNode(s.name));
+      hd.appendChild(el("span", "d", s.ids.length + " exercises · " + s.dose));
+      hd.onclick = function () { jump(sel, 0); };
+      card.appendChild(hd); card.appendChild(chips(sel, s.ids));
+      if (kind === "wu") card.appendChild(el("div", "muted", "Pre-run. Pick whichever warm-up Coach Baker calls that day."));
+      if (kind === "core" && day === "Thu" && sel === "c2") card.appendChild(el("div", "muted", "The schedule also lists foam roll and stretch after Core 2."));
+      if (kind === "lift") card.appendChild(el("div", "muted", "The schedule just says \"Lift\". Pick the lift for the day."));
+      return card;
+    };
+    var group = function (label, items, start) {
+      var part = el("div", "daypart"); part.appendChild(el("div", "partlabel", label));
+      var grid = el("div", "daygrid"); var k = start;
+      items.forEach(function (it) { grid.appendChild(it.pick ? pickCard(it.pick, k) : plainCard(it, k)); k++; });
+      part.appendChild(grid); box.appendChild(part); return k;
+    };
+    var next = group("Pre-run", [{ sid: "act" }, { pick: "wu" }], 1);
+    group("Post-run", POST[day], next);
   }
   function refresh() { state.t = 0; state.playing = true; state.label = ""; $("play").textContent = "Pause"; buildSegGrid(); buildSearch(); buildDays(); buildVariants(); buildList(); buildViews(); buildCanvases(); buildInfo(); buildStills(); }
   $("play").onclick = function () { state.playing = !state.playing; $("play").textContent = state.playing ? "Pause" : "Play"; };
