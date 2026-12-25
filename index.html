@@ -3,26 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B0C">
+<script>
+(function(){var t="dark";try{var v=localStorage.getItem("chd-theme");if(v==="light"||v==="dark")t=v;}catch(e){}document.documentElement.setAttribute("data-theme",t);})();
+</script>
 <title>Calvert Hall Distance Drills and Lifts</title>
 <style>
-:root{--bg:#fff;--sub:#f3f3f3;--text:#111;--text2:#555;--text3:#8d8d8d;--bdef:#d8d8d8;--bstrong:#a0a0a0;--fill:#e2e2e2;--blue:#2f6bff;--yellow:#e0a000;--btn:#111;--btntext:#fff;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0e0f;--sub:#1a1a1c;--text:#f2f2f2;--text2:#b0b0b0;--text3:#7a7a7a;--bdef:#34343a;--bstrong:#5a5a62;--fill:#2c2c30;--blue:#6e9bff;--yellow:#f0b429;--btn:#f2f2f2;--btntext:#111}}
-:root[data-theme=dark]{--bg:#0e0e0f;--sub:#1a1a1c;--text:#f2f2f2;--text2:#b0b0b0;--text3:#7a7a7a;--bdef:#34343a;--bstrong:#5a5a62;--fill:#2c2c30;--blue:#6e9bff;--yellow:#f0b429;--btn:#f2f2f2;--btntext:#111}
+/* Calvert Hall College High School colors: Cardinal Red #A70229 and Gold #FAC219 (calverthall.com site palette), Black, White. Dark is the default theme. */
+:root{color-scheme:light;--bg:#fff;--sub:#f5f4f4;--text:#111;--text2:#4d4d4d;--text3:#6b6b6b;--bdef:#d9d6d6;--bstrong:#9c9696;--fill:#e8e5e5;--blue:#A70229;--yellow:#7A5800;--gold:#FAC219;--accent:#A70229;--accenttext:#fff;--btn:#111;--btntext:#fff;--footL:#111111;--footR:#A70229;--footLtxt:#ffffff;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0B0B0C;--sub:#161618;--text:#f2f2f2;--text2:#bdbdbd;--text3:#9a9a9a;--bdef:#34343a;--bstrong:#5a5a62;--fill:#2a2a2e;--blue:#FF5C70;--yellow:#FAC219;--gold:#FAC219;--accent:#A70229;--accenttext:#fff;--btn:#f2f2f2;--btntext:#111;--footL:#F2F2F2;--footR:#E8233F;--footLtxt:#111111}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0B0B0C;--sub:#161618;--text:#f2f2f2;--text2:#bdbdbd;--text3:#9a9a9a;--bdef:#34343a;--bstrong:#5a5a62;--fill:#2a2a2e;--blue:#FF5C70;--yellow:#FAC219;--gold:#FAC219;--accent:#A70229;--accenttext:#fff;--btn:#f2f2f2;--btntext:#111;--footL:#F2F2F2;--footR:#E8233F;--footLtxt:#111111}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 html,body{overflow-x:hidden;max-width:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5}
 .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+h1::before{content:"";display:inline-block;width:6px;height:.85em;background:var(--accent);border-radius:2px;margin-right:10px;vertical-align:-.08em}
 h2{font-size:22px;margin:28px 0 10px}
 h3{font-size:18px;margin:0 0 4px}
 .muted{color:var(--text2);font-size:14px}
-.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:12px;border-bottom:3px solid var(--gold);box-shadow:0 3px 0 -1px var(--accent)}
 button,select,input{font:inherit;color:inherit}
 .btn{border:1px solid var(--bdef);background:var(--fill);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer}
-.btn.primary{background:var(--btn);color:var(--btntext);border-color:var(--btn)}
-.btn.on{background:var(--btn);color:var(--btntext);border-color:var(--btn)}
+.btn.primary{background:var(--accent);color:var(--accenttext);border-color:var(--accent)}
+.btn.on{background:var(--accent);color:var(--accenttext);border-color:var(--accent)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg .btn{padding:6px 12px;font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:14px}
@@ -43,22 +49,25 @@ select,input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--bd
 .resetbtn{border:1px solid var(--bdef);background:transparent;color:var(--text2);border-radius:999px;padding:3px 10px;font-size:13px;cursor:pointer}
 .resetbtn:hover{background:var(--fill)}
 .daypart{margin-top:14px}
-.partlabel{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);margin:0 0 8px;padding-bottom:4px;border-bottom:1px solid var(--bdef)}
+.partlabel{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);margin:0 0 8px;padding-bottom:4px;border-bottom:1px solid var(--bdef);box-shadow:0 1px 0 0 transparent}
+.partlabel::before{content:"";display:inline-block;width:18px;height:3px;background:var(--gold);border-radius:2px;margin:0 8px 3px 0;vertical-align:middle}
 .pills{display:flex;flex-wrap:wrap;gap:6px}
 .pill{border:1px solid var(--bdef);background:var(--sub);color:var(--text);border-radius:999px;padding:4px 12px;font-size:14px;cursor:pointer}
-.pill.on{background:var(--btn);color:var(--btntext);border-color:var(--btn)}
+.pill.on{background:var(--accent);color:var(--accenttext);border-color:var(--gold)}
 .daycard .hd .d{margin-left:0}
 .results{display:flex;flex-direction:column;gap:2px;margin-top:8px;max-height:320px;overflow:auto}
 .seghead{font-size:14px;font-weight:600;margin:16px 0 6px}
 .seggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
 .segbtn{display:block;width:100%;text-align:left;border:1px solid var(--bdef);background:transparent;border-radius:10px;padding:8px 10px;cursor:pointer;font-size:15px}
 .segbtn:hover{background:var(--fill)}
-.segbtn.on{background:var(--fill);border-color:var(--bstrong);font-weight:600}
+.segbtn.on{background:var(--accent);border-color:var(--accent);color:var(--accenttext);font-weight:600}
+.segbtn.on .n,.segbtn.on .d{color:var(--accenttext)}
 .segbtn .n{color:var(--text3);margin-right:8px}
 .segbtn .d{display:block;margin-left:22px;font-size:13px;color:var(--text2);font-weight:400}
 .item{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:8px;padding:8px 10px;cursor:pointer;font-size:16px}
 .item:hover{background:var(--fill)}
-.item.on{background:var(--fill);font-weight:600}
+.item.on{background:var(--accent);color:var(--accenttext);font-weight:600}
+.item.on .n,.item.on .d{color:var(--accenttext)}
 .rhead{font-size:13px;font-weight:600;color:var(--text2);margin:8px 2px 2px}
 .item.grp{border:1px solid var(--bdef);border-radius:10px;margin-bottom:2px}
 .item.grp strong{font-weight:600}
@@ -105,10 +114,11 @@ dl{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;margin:0}
 dt{color:var(--text2)}dd{margin:0}
 @media(max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
 .foot{margin-top:36px;color:var(--text3);font-size:13px}
-.rwlink{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border:1px solid var(--bdef);border-radius:999px;background:var(--sub);color:var(--text);text-decoration:none;font-size:14px;font-weight:600;line-height:1.3;max-width:100%}
-.rwlink:hover{border-color:var(--bstrong)}
+.rwlink{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border:1px solid var(--gold);border-left:4px solid var(--gold);border-radius:999px;background:var(--sub);color:var(--text);text-decoration:none;font-size:14px;font-weight:600;line-height:1.3;max-width:100%}
+.rwlink:hover{border-color:var(--blue)}
 .rwlink .rwicon{display:inline-flex;color:var(--blue)}
 .rwlink .rwarrow{color:var(--text3)}
+.btn:focus-visible,.pill:focus-visible,.segbtn:focus-visible,.item:focus-visible,.chip:focus-visible,.still:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -118,7 +128,7 @@ dt{color:var(--text2)}dd{margin:0}
       <h1>Calvert Hall Distance Drills and Lifts</h1>
       <div class="muted" id="sum"></div>
     </div>
-    <button class="btn" id="themeBtn" title="Switch light / dark">Theme: Auto</button>
+    <button class="btn" id="themeBtn" title="Switch light / dark">Theme: Dark</button>
   </div>
   <a class="rwlink" href="./running-well.html"><span class="rwicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M9 8h7M9 12h5"/></svg></span>The Art and Science of Running Well<span class="rwarrow" aria-hidden="true">&rarr;</span></a>
   <div class="row" style="margin-top:22px">
@@ -1726,7 +1736,7 @@ function ladState(sp, t) {
   }
   return { tau, s, fr, cam: sp.c0 + sp.B / sp.P * tau, feet };
 }
-const LCOL = { L: "#2563EB", R: "#E11D48" };
+const LCOL = { get L() { return getComputedStyle(document.documentElement).getPropertyValue("--footL").trim() || "#111111"; }, get R() { return getComputedStyle(document.documentElement).getPropertyValue("--footR").trim() || "#A70229"; } };
 function drawLadder(cv, view, e, t, th, g) {
   const sp = LAD[e.m];
   const st = ladState(sp, t);
@@ -1744,7 +1754,7 @@ function drawLadder(cv, view, e, t, th, g) {
   c.fillStyle = th.bg.subtle;
   c.fillRect(0, 0, W, H);
   const ink = th.text.primary, soft = th.text.tertiary, sec = th.text.secondary;
-  const YL = "#FFC400", YD = "#7A5A00";
+  const YL = "#FAC219", YD = "#7A5800";
   const seg = (x1, y1, x2, y2, w, col) => {
     c.strokeStyle = col;
     c.lineWidth = w;
@@ -1787,7 +1797,7 @@ function drawLadder(cv, view, e, t, th, g) {
       return;
     seg(14, 17, 30, 17, 11, "#ffffff");
     seg(14, 17, 30, 17, 8, LCOL.L);
-    txt("L", 22, 17, 9, "#fff", "center");
+    txt("L", 22, 17, 9, getComputedStyle(document.documentElement).getPropertyValue("--footLtxt").trim() || "#fff", "center");
     txt("left foot", 38, 17, 11, sec, "left");
     seg(14, 35, 30, 35, 11, "#ffffff");
     seg(14, 35, 30, 35, 8, LCOL.R);
@@ -1873,7 +1883,7 @@ function drawLadder(cv, view, e, t, th, g) {
         const px = sx(F.x), py = sy(F.y);
         for (let k = 3;k >= 1; k--) {
           c.globalAlpha = a * (k === 1 ? 0.9 : k === 2 ? 0.45 : 0.2);
-          c.strokeStyle = k === 1 ? "#FFE066" : LCOL[F.f];
+          c.strokeStyle = k === 1 ? "#FAC219" : LCOL[F.f];
           c.lineWidth = k === 1 ? 3 : 4;
           c.beginPath();
           c.arc(px, py, (0.44 + 0.1 * k) * Lb, 0, Math.PI * 2);
@@ -1893,7 +1903,7 @@ function drawLadder(cv, view, e, t, th, g) {
       }
       seg(px - dx * hl, py - dy * hl, px + dx * hl, py + dy * hl, w + 4, th.bg.subtle);
       seg(px - dx * hl, py - dy * hl, px + dx * hl, py + dy * hl, w, LCOL[F.f]);
-      txt(F.f, px, py, Math.round(w * 0.82), "#ffffff", "center");
+      txt(F.f, px, py, Math.round(w * 0.82), F.f === "L" ? (getComputedStyle(document.documentElement).getPropertyValue("--footLtxt").trim() || "#ffffff") : "#ffffff", "center");
     }
     if (main) {
       legend();
@@ -2011,7 +2021,7 @@ function drawLadder(cv, view, e, t, th, g) {
       const gx = X(F.y, F.x), gy = Y(0, F.x);
       for (let k = 1;k <= 3; k++) {
         c.globalAlpha = a * (k === 1 ? 0.95 : k === 2 ? 0.5 : 0.25);
-        c.strokeStyle = k === 1 ? "#FFE066" : LCOL[F.f];
+        c.strokeStyle = k === 1 ? "#FAC219" : LCOL[F.f];
         c.lineWidth = 3;
         c.beginPath();
         c.ellipse(gx + 4, gy, (9 + 5 * k) * SC, (3 + 1.6 * k) * SC, 0, 0, Math.PI * 2);
@@ -2055,10 +2065,10 @@ const todayDay = () => {
   var state = { seg: "act", idx: 0, view: "both", variant: "bw", planDay: todayDay(), playing: true, speed: 1, q: "", t: 0, label: "", active: 0 };
   var $ = function (id) { return document.getElementById(id); };
   var root = document.documentElement;
-  var themeMode = "auto";
-  try { themeMode = localStorage.getItem("chd-theme") || "auto"; } catch (x) {}
-  function applyTheme() { if (themeMode === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", themeMode); $("themeBtn").textContent = "Theme: " + themeMode.charAt(0).toUpperCase() + themeMode.slice(1); }
-  $("themeBtn").onclick = function () { themeMode = themeMode === "auto" ? "light" : themeMode === "light" ? "dark" : "auto"; try { localStorage.setItem("chd-theme", themeMode); } catch (x) {} applyTheme(); drawStills(); };
+  var themeMode = "dark";
+  try { var savedTheme = localStorage.getItem("chd-theme"); if (savedTheme === "light" || savedTheme === "dark") themeMode = savedTheme; } catch (x) {}
+  function applyTheme() { root.setAttribute("data-theme", themeMode); var tm = document.querySelector('meta[name="theme-color"]'); if (tm) tm.setAttribute("content", themeMode === "light" ? "#A70229" : "#0B0B0C"); $("themeBtn").textContent = "Theme: " + themeMode.charAt(0).toUpperCase() + themeMode.slice(1); }
+  $("themeBtn").onclick = function () { themeMode = themeMode === "dark" ? "light" : "dark"; try { localStorage.setItem("chd-theme", themeMode); } catch (x) {} applyTheme(); drawStills(); };
   function cv(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
   function theme() { return { bg: { subtle: cv("--sub") }, text: { primary: cv("--text"), secondary: cv("--text2"), tertiary: cv("--text3") }, border: { default: cv("--bdef"), strong: cv("--bstrong") }, fill: { secondary: cv("--fill") }, dataviz: { categorical: [cv("--blue"), cv("--yellow")] } }; }
   $("sum").textContent = "All " + SEGS.length + " segments and " + UNIQUE + " exercises from Coach Baker's program, in his order. Pick a segment or search, watch the move from the side and the front, then read what it targets, how to do it, and the common mistakes to fix.";
