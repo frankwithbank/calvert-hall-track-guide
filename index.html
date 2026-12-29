@@ -25,12 +25,25 @@ h2{font-size:22px;margin:28px 0 10px}
 h3{font-size:18px;margin:0 0 4px}
 .muted{color:var(--text2);font-size:14px}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:12px;border-bottom:3px solid var(--gold);box-shadow:0 3px 0 -1px var(--accent)}
+.top-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+.anim-pref{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.anim-pref .lbl{font-size:12px;color:var(--text2);margin-right:2px}
 button,select,input{font:inherit;color:inherit}
 .btn{border:1px solid var(--bdef);background:var(--fill);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer}
 .btn.primary{background:var(--accent);color:var(--accenttext);border-color:var(--accent)}
 .btn.on{background:var(--accent);color:var(--accenttext);border-color:var(--accent)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg .btn{padding:6px 12px;font-size:14px}
+#player.is-3d .classic-only{display:none!important}
+#player:not(.is-3d) .ttf-only{display:none!important}
+.ttf-stage{position:relative;width:100%;aspect-ratio:1/1;max-height:min(72vh,560px);margin-top:8px;border-radius:12px;border:1px solid var(--bdef);background:var(--sub);overflow:hidden;touch-action:none}
+.ttf-stage canvas{width:100%;height:100%;display:block;border:0;border-radius:0;max-width:none}
+.ttf-msg{position:absolute;inset:auto 12px 12px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--bdef);font-size:13px;color:var(--text2)}
+.ttf-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ttf-chips .chip.on{background:var(--accent);color:var(--accenttext);border-color:var(--gold)}
+.ttf-note{font-size:13px;color:var(--text2);margin-top:6px}
+.anim-toggle .btn{min-width:4.5rem}
+.anim-toggle[hidden],#ttfPanel[hidden],.ttf-msg[hidden]{display:none!important}
 .row{display:flex;flex-wrap:wrap;gap:14px}
 .row>label{flex:1 1 280px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--text2)}
 select,input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--bdef);border-radius:10px;background:var(--sub);font-size:16px}
@@ -119,6 +132,7 @@ dt{color:var(--text2)}dd{margin:0}
 .rwlink .rwicon{display:inline-flex;color:var(--blue)}
 .rwlink .rwarrow{color:var(--text3)}
 .btn:focus-visible,.pill:focus-visible,.segbtn:focus-visible,.item:focus-visible,.chip:focus-visible,.still:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:430px){.top{flex-wrap:wrap}.top-actions{width:100%;align-items:stretch}.anim-pref{justify-content:flex-start}.ttf-stage{max-height:min(70vh,420px)}}
 </style>
 </head>
 <body>
@@ -128,7 +142,14 @@ dt{color:var(--text2)}dd{margin:0}
       <h1>Calvert Hall Distance Drills and Lifts</h1>
       <div class="muted" id="sum"></div>
     </div>
-    <button class="btn" id="themeBtn" title="Switch light / dark">Theme: Dark</button>
+    <div class="top-actions">
+      <div class="anim-pref" id="animPref" role="group" aria-label="Preferred animation style">
+        <span class="lbl">Prefer</span>
+        <button type="button" class="btn" data-anim="3d" id="pref3d">3D</button>
+        <button type="button" class="btn" data-anim="classic" id="prefClassic">Classic</button>
+      </div>
+      <button class="btn" id="themeBtn" title="Switch light / dark">Theme: Dark</button>
+    </div>
   </div>
   <a class="rwlink" href="./running-well.html"><span class="rwicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M9 8h7M9 12h5"/></svg></span>The Art and Science of Running Well<span class="rwarrow" aria-hidden="true">&rarr;</span></a>
   <div class="row" style="margin-top:22px">
@@ -155,16 +176,35 @@ dt{color:var(--text2)}dd{margin:0}
       <h3 id="exTitle"></h3>
       <div class="muted" id="exDose"></div>
       <div class="seg" id="variants" style="margin-top:10px"></div>
-      <div class="seg" id="views" style="margin-top:10px"></div>
-      <div class="views" id="canvases"></div>
-      <div class="ctrl">
+      <div class="seg anim-toggle" id="animToggle" style="margin-top:10px" role="group" aria-label="Animation view" hidden>
+        <button type="button" class="btn" data-view="3d" id="view3d">3D</button>
+        <button type="button" class="btn" data-view="classic" id="viewClassic">Classic</button>
+      </div>
+      <div class="seg classic-only" id="views" style="margin-top:10px"></div>
+      <div class="views classic-only" id="canvases"></div>
+      <div class="ctrl classic-only">
         <button class="btn primary" id="play">Pause</button>
         <div class="seg" id="speeds"></div>
       </div>
-      <div class="info"><span><span class="muted">Phase </span><strong id="phase"></strong></span><span><span class="muted">Highlighted </span><strong id="zone"></strong></span></div>
-      <h3 id="stillsTitle" style="margin-top:14px">Keyframe stills</h3>
-      <div class="muted">Tap a still to pause on that exact pose. The outlined one is closest to the animation right now; Play resumes from there.</div>
-      <div class="stills" id="stills"></div>
+      <div class="info classic-only"><span><span class="muted">Phase </span><strong id="phase"></strong></span><span><span class="muted">Highlighted </span><strong id="zone"></strong></span></div>
+      <h3 id="stillsTitle" class="classic-only" style="margin-top:14px">Keyframe stills</h3>
+      <div class="muted classic-only">Tap a still to pause on that exact pose. The outlined one is closest to the animation right now; Play resumes from there.</div>
+      <div class="stills classic-only" id="stills"></div>
+      <div class="ttf-only" id="ttfPanel" hidden>
+        <div class="ttf-stage" id="ttfStage">
+          <canvas id="ttfCanvas" aria-label="Interactive 3D exercise. Drag to rotate, pinch or scroll to zoom."></canvas>
+          <div class="ttf-msg" id="ttfMsg" hidden></div>
+        </div>
+        <div class="ttf-note" id="ttfHint">Drag to rotate. Tap a muscle chip to isolate it. Open a mistake to compare wrong and correct form.</div>
+        <div class="ctrl">
+          <button class="btn primary" id="ttfPlay" type="button">Pause</button>
+          <div class="seg" id="ttfSpeeds"></div>
+          <div class="seg" id="ttfSex" role="group" aria-label="Body model"></div>
+        </div>
+        <div class="ttf-chips" id="ttfMuscles" role="group" aria-label="Working muscles"></div>
+        <div class="ttf-chips" id="ttfMistakes" role="group" aria-label="Common mistakes"></div>
+        <div class="info"><span><span class="muted">3D model </span><strong id="ttfName"></strong></span><span><span class="muted">Highlighted </span><strong id="zone3d"></strong></span></div>
+      </div>
       <div class="vid" id="video"></div>
     </div>
   </div>
@@ -175,7 +215,7 @@ dt{color:var(--text2)}dd{margin:0}
   <ol id="cues"></ol>
   <h2>Common mistakes and fixes</h2>
   <table><thead><tr><th>Common mistake</th><th>Fix / what to focus on</th></tr></thead><tbody id="mist"></tbody></table>
-  <div class="foot">Each figure is a simplified stick athlete drawn from the side and from the front at the same time. Standing moves are drawn facing you; floor moves (planks, bridges, all-4s, bench work) are drawn from above with the head at the top; side-lying moves show the leg lifting toward the ceiling. Sets and reps come from Coach Baker's schedule and the team GroupMe; where a number was never written down, this guide says so. Made for Calvert Hall distance runners.</div>
+  <div class="foot">Each figure is a simplified stick athlete drawn from the side and from the front at the same time. Standing moves are drawn facing you; floor moves (planks, bridges, all-4s, bench work) are drawn from above with the head at the top; side-lying moves show the leg lifting toward the ceiling. Where a lift or strength move has a matching TalktoFit 3D model, you can switch between 3D and Classic. Running drills without a match keep the Classic stick animation. Sets and reps come from Coach Baker's schedule and the team GroupMe; where a number was never written down, this guide says so. 3D models: TalktoFit 3D Exercises (MIT). See <a href="./LICENSES.md">LICENSES.md</a>. Made for Calvert Hall distance runners.</div>
 </div>
 <script>
 const hold = (a, l1 = "Brace and hold", l2 = "Breathe, stay tight") => ({ k: [[l1, a], [l2, a.map((v, i) => i === 0 ? v + 1.5 : v)]], dur: 3 });
@@ -2062,20 +2102,229 @@ const todayDay = () => {
 </script>
 <script>
 (function () {
+  var TTF_DATA_BASE = "https://cdn.jsdelivr.net/gh/cihataykas/talktofit-3d-exercises@v2.2.4/data";
+  var TTF_MAP = {"squat":"barbell-squat","shoulderPress":"barbell-overhead-press","bulgarian":"bulgarian-split-squat","bentRow":"barbell-bent-over-row","pushUps":"push-up","pullUps":"pull-ups","boxJumps":"box-jump","inclineDB":"dumbbell-incline-bench-press","jumpSquat":"jump-squats","dbFlys":"dumbbell-chest-fly","lyingTricep":"dumbbell-skullcrusher","trapDL":"trap-bar-deadlift","slRDL":"single-leg-dumbbell-romanian-deadlift","hangClean":"hang-power-clean","saDBRow":"dumbbell-single-arm-row","lunges":"forward-lunge","frontPlank":"front-plank-on-elbows","sidePlank":"elbow-side-plank","sidePlank2":"elbow-side-plank","fullPlank":"hand-plank","crunches":"crunches","bicycles":"bicycle-crunches","vUp":"v-up","birdDog":"bird-dog","deadBug":"dead-bug","russianTwists":"bodyweight-russian-twist","squat5":"bodyweight-squat","backLunge":"bodyweight-reverse-lunge","sideLunge":"bodyweight-alternating-lateral-lunge","lungeTwist":"walking-lunge-with-twist","calfDown":"eccentric-calf-lowers","actBridge":"glute-bridge","bridge10":"glute-bridge","bridgeHold":"glute-bridge","monster":"banded-monster-walk","a4Hydrant":"fire-hydrants","hip9090":"90-90-hip-switches","squatJumps":"jump-squats"};
+  var TTF_SEGS = {};
+  SEGS.forEach(function (sg) { TTF_SEGS[sg.id] = sg.ids.some(function (id) { return !!TTF_MAP[id]; }); });
   var state = { seg: "act", idx: 0, view: "both", variant: "bw", planDay: todayDay(), playing: true, speed: 1, q: "", t: 0, label: "", active: 0 };
   var $ = function (id) { return document.getElementById(id); };
   var root = document.documentElement;
   var themeMode = "dark";
   try { var savedTheme = localStorage.getItem("chd-theme"); if (savedTheme === "light" || savedTheme === "dark") themeMode = savedTheme; } catch (x) {}
-  function applyTheme() { root.setAttribute("data-theme", themeMode); var tm = document.querySelector('meta[name="theme-color"]'); if (tm) tm.setAttribute("content", themeMode === "light" ? "#A70229" : "#0B0B0C"); $("themeBtn").textContent = "Theme: " + themeMode.charAt(0).toUpperCase() + themeMode.slice(1); }
+  var animPref = "3d";
+  try { var savedAnim = localStorage.getItem("chd-anim-pref"); if (savedAnim === "3d" || savedAnim === "classic") animPref = savedAnim; } catch (x) {}
+  var ttfSex = "male";
+  var ttfSpeed = 1;
+  var ttfPlayer = null;
+  var ttfMod = null;
+  var ttfCatalog = null;
+  var ttfLoadToken = 0;
+  var ttfMuscle = 0;
+  var ttfMistake = null;
+  var ttfWrong = true;
+  var ttfSessionClassic = false;
+  function webglOk() {
+    try {
+      var c = document.createElement("canvas");
+      return !!(c.getContext("webgl") || c.getContext("experimental-webgl"));
+    } catch (e) { return false; }
+  }
+  function curExId() { var s = curSeg(); return s.ids[Math.min(state.idx, s.ids.length - 1)]; }
+  function segHasTtf() { return !!TTF_SEGS[state.seg]; }
+  function exHasTtf() { return !!TTF_MAP[curExId()]; }
+  function want3d() { return segHasTtf() && exHasTtf() && animPref === "3d" && !ttfSessionClassic && webglOk(); }
+  function saveAnimPref(v) { animPref = v; ttfSessionClassic = false; try { localStorage.setItem("chd-anim-pref", v); } catch (x) {} }
+  function applyTheme() {
+    root.setAttribute("data-theme", themeMode);
+    var tm = document.querySelector('meta[name="theme-color"]');
+    if (tm) tm.setAttribute("content", themeMode === "light" ? "#A70229" : "#0B0B0C");
+    $("themeBtn").textContent = "Theme: " + themeMode.charAt(0).toUpperCase() + themeMode.slice(1);
+    if (ttfPlayer) {
+      ttfPlayer.setColors(themeMode === "dark" ? "#FF5C70" : "#A70229", themeMode === "dark" ? "#0B0B0C" : "#FFFFFF");
+    }
+  }
+  function paintAnimPref() {
+    $("pref3d").classList.toggle("on", animPref === "3d");
+    $("prefClassic").classList.toggle("on", animPref === "classic");
+  }
+  function paintViewToggle() {
+    var show = segHasTtf() && exHasTtf();
+    $("animToggle").hidden = !show;
+    var showing3d = want3d();
+    $("view3d").classList.toggle("on", showing3d);
+    $("viewClassic").classList.toggle("on", !showing3d);
+  }
   $("themeBtn").onclick = function () { themeMode = themeMode === "dark" ? "light" : "dark"; try { localStorage.setItem("chd-theme", themeMode); } catch (x) {} applyTheme(); drawStills(); };
+  $("pref3d").onclick = function () { saveAnimPref("3d"); paintAnimPref(); syncAnimMode(); };
+  $("prefClassic").onclick = function () { saveAnimPref("classic"); paintAnimPref(); syncAnimMode(); };
+  $("view3d").onclick = function () { saveAnimPref("3d"); paintAnimPref(); syncAnimMode(); };
+  $("viewClassic").onclick = function () { saveAnimPref("classic"); paintAnimPref(); syncAnimMode(); };
   function cv(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
   function theme() { return { bg: { subtle: cv("--sub") }, text: { primary: cv("--text"), secondary: cv("--text2"), tertiary: cv("--text3") }, border: { default: cv("--bdef"), strong: cv("--bstrong") }, fill: { secondary: cv("--fill") }, dataviz: { categorical: [cv("--blue"), cv("--yellow")] } }; }
-  $("sum").textContent = "All " + SEGS.length + " segments and " + UNIQUE + " exercises from Coach Baker's program, in his order. Pick a segment or search, watch the move from the side and the front, then read what it targets, how to do it, and the common mistakes to fix.";
+  $("sum").textContent = "All " + SEGS.length + " segments and " + UNIQUE + " exercises from Coach Baker's program, in his order. Pick a segment or search, watch the move from the side and the front, then read what it targets, how to do it, and the common mistakes to fix. Prefer 3D or Classic for lifts that have a matching model.";
   function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; }
   function curSeg() { return SEGS.filter(function (s) { return s.id === state.seg; })[0] || SEGS[0]; }
   function curEx() { var s = curSeg(); return EX[s.ids[Math.min(state.idx, s.ids.length - 1)]]; }
   var mainCanvases = {}; var stillList = []; var cxs = { side: 0, front: 0 };
+  function setTtfMsg(text) {
+    var m = $("ttfMsg");
+    if (!text) { m.hidden = true; m.textContent = ""; return; }
+    m.hidden = false; m.textContent = text;
+  }
+  function disposeTtf() {
+    if (ttfPlayer) { try { ttfPlayer.dispose(); } catch (e) {} ttfPlayer = null; }
+  }
+  function ensureCatalog() {
+    if (ttfCatalog) return Promise.resolve(ttfCatalog);
+    return fetch("./talktofit/catalog-subset.json").then(function (r) {
+      if (!r.ok) throw new Error("catalog " + r.status);
+      return r.json();
+    }).then(function (data) {
+      var by = {};
+      (data.exercises || []).forEach(function (e) { by[e.id] = e; });
+      ttfCatalog = by;
+      return ttfCatalog;
+    });
+  }
+  function ensurePlayer() {
+    if (ttfMod && ttfPlayer) return Promise.resolve(ttfPlayer);
+    return import("./talktofit/exercise-player.js").then(function (mod) {
+      ttfMod = mod;
+      if (!ttfPlayer) {
+        ttfPlayer = new mod.ExercisePlayer($("ttfCanvas"), {
+          data: TTF_DATA_BASE,
+          accent: themeMode === "dark" ? "#FF5C70" : "#A70229",
+          background: themeMode === "dark" ? "#0B0B0C" : "#FFFFFF",
+          onMuscle: function (m) {
+            ttfMuscle = m;
+            if (ttfPlayer) ttfPlayer.select(m);
+            paintTtfMuscles();
+          }
+        });
+      }
+      return ttfPlayer;
+    });
+  }
+  function paintTtfMuscles() {
+    var box = $("ttfMuscles"); box.innerHTML = "";
+    var tid = TTF_MAP[curExId()]; var meta = ttfCatalog && ttfCatalog[tid];
+    if (!meta) return;
+    var all = el("button", "chip" + (ttfMuscle === 0 ? " on" : ""), "All muscles");
+    all.type = "button";
+    all.onclick = function () { ttfMuscle = 0; if (ttfPlayer) ttfPlayer.select(0); paintTtfMuscles(); };
+    box.appendChild(all);
+    (meta.muscles || []).forEach(function (m, i) {
+      var b = el("button", "chip" + (ttfMuscle === i + 1 ? " on" : ""), m.name);
+      b.type = "button";
+      b.onclick = function () { ttfMuscle = i + 1; if (ttfPlayer) ttfPlayer.select(i + 1); paintTtfMuscles(); };
+      box.appendChild(b);
+    });
+  }
+  function paintTtfMistakes() {
+    var box = $("ttfMistakes"); box.innerHTML = "";
+    var tid = TTF_MAP[curExId()]; var meta = ttfCatalog && ttfCatalog[tid];
+    if (!meta) return;
+    var good = el("button", "chip" + (!ttfMistake ? " on" : ""), "Correct form");
+    good.type = "button";
+    good.onclick = function () {
+      ttfMistake = null; ttfWrong = true;
+      if (ttfPlayer) ttfPlayer.compare(null);
+      paintTtfMistakes();
+    };
+    box.appendChild(good);
+    (meta.mistakes || []).forEach(function (m) {
+      var b = el("button", "chip" + (ttfMistake && ttfMistake.id === m.id ? " on" : ""), m.label);
+      b.type = "button";
+      b.onclick = function () {
+        if (ttfMistake && ttfMistake.id === m.id) {
+          ttfWrong = !ttfWrong;
+        } else {
+          ttfMistake = { id: m.id, region: m.region }; ttfWrong = true;
+        }
+        if (ttfPlayer) ttfPlayer.compare(ttfMistake, ttfWrong);
+        paintTtfMistakes();
+      };
+      box.appendChild(b);
+    });
+    if (ttfMistake) {
+      var mode = el("button", "chip", ttfWrong ? "Showing mistake" : "Showing fix");
+      mode.type = "button";
+      mode.onclick = function () {
+        ttfWrong = !ttfWrong;
+        if (ttfPlayer) ttfPlayer.compare(ttfMistake, ttfWrong);
+        paintTtfMistakes();
+      };
+      box.appendChild(mode);
+    }
+  }
+  function paintTtfControls() {
+    var sp = $("ttfSpeeds"); sp.innerHTML = "";
+    [0.25, 0.5, 1].forEach(function (v) {
+      var b = el("button", "btn" + (ttfSpeed === v ? " on" : ""), v + "x");
+      b.type = "button";
+      b.onclick = function () { ttfSpeed = v; if (ttfPlayer) ttfPlayer.speed = v; paintTtfControls(); };
+      sp.appendChild(b);
+    });
+    var sx = $("ttfSex"); sx.innerHTML = "";
+    [["male", "Male"], ["female", "Female"]].forEach(function (p) {
+      var b = el("button", "btn" + (ttfSex === p[0] ? " on" : ""), p[1]);
+      b.type = "button";
+      b.onclick = function () { ttfSex = p[0]; paintTtfControls(); loadTtfExercise(); };
+      sx.appendChild(b);
+    });
+    $("ttfPlay").textContent = ttfPlayer && ttfPlayer.playing ? "Pause" : "Play";
+  }
+  function loadTtfExercise() {
+    if (!want3d()) return;
+    var tid = TTF_MAP[curExId()];
+    var token = ++ttfLoadToken;
+    setTtfMsg("Loading 3D model…");
+    Promise.all([ensureCatalog(), ensurePlayer()]).then(function (pair) {
+      if (token !== ttfLoadToken) return;
+      var meta = pair[0][tid];
+      var player = pair[1];
+      $("ttfName").textContent = meta ? meta.name : tid;
+      $("zone3d").textContent = ZL[curEx().z];
+      ttfMuscle = 0; ttfMistake = null; ttfWrong = true;
+      var shares = (meta && meta.muscles || []).map(function (m) { return m.share; });
+      player.speed = ttfSpeed;
+      return player.load(tid, ttfSex, shares).then(function (ok) {
+        if (token !== ttfLoadToken) return;
+        if (!ok) throw new Error("aborted");
+        setTtfMsg("");
+        player.play();
+        paintTtfControls();
+        paintTtfMuscles();
+        paintTtfMistakes();
+      });
+    }).catch(function () {
+      if (token !== ttfLoadToken) return;
+      ttfSessionClassic = true;
+      disposeTtf();
+      setTtfMsg("");
+      paintViewToggle();
+      $("player").classList.remove("is-3d");
+      $("ttfPanel").hidden = true;
+    });
+  }
+  function syncAnimMode() {
+    paintViewToggle();
+    var use3d = want3d();
+    $("player").classList.toggle("is-3d", use3d);
+    $("ttfPanel").hidden = !use3d;
+    if (!use3d) {
+      disposeTtf();
+      setTtfMsg("");
+      return;
+    }
+    ttfSessionClassic = false;
+    loadTtfExercise();
+  }
+  $("ttfPlay").onclick = function () {
+    if (!ttfPlayer) return;
+    if (ttfPlayer.playing) { ttfPlayer.pause(); $("ttfPlay").textContent = "Play"; }
+    else { ttfPlayer.play(); $("ttfPlay").textContent = "Pause"; }
+  };
   function buildSegGrid() {
     var box = $("segGrid"); box.innerHTML = "";
     SEGS.forEach(function (g, k) {
@@ -2264,11 +2513,17 @@ const todayDay = () => {
     var next = group("Pre-run", [{ sid: "act" }, { pick: "wu" }], 1);
     group("Post-run", POST[day], next);
   }
-  function refresh() { state.t = 0; state.playing = true; state.label = ""; $("play").textContent = "Pause"; buildSegGrid(); buildSearch(); buildDays(); buildVariants(); buildList(); buildViews(); buildCanvases(); buildInfo(); buildStills(); }
+  function refresh() {
+    state.t = 0; state.playing = true; state.label = ""; $("play").textContent = "Pause";
+    ttfSessionClassic = false;
+    buildSegGrid(); buildSearch(); buildDays(); buildVariants(); buildList(); buildViews(); buildCanvases(); buildInfo(); buildStills();
+    paintAnimPref(); syncAnimMode();
+  }
   $("play").onclick = function () { state.playing = !state.playing; $("play").textContent = state.playing ? "Pause" : "Play"; };
   var last = performance.now();
   function loop(now) {
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if ($("player").classList.contains("is-3d")) { requestAnimationFrame(loop); return; }
     var e = curEx(); var mo = M[e.m] || M.stand;
     if (state.playing) state.t += dt * state.speed / (LAD[e.m] ? LAD[e.m].dur : (mo.dur || 1.6));
     var th = theme(); VARIANT = state.variant;
@@ -2282,7 +2537,7 @@ const todayDay = () => {
     requestAnimationFrame(loop);
   }
   if (window.matchMedia) { try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawStills); } catch (x) {} }
-  applyTheme(); refresh(); requestAnimationFrame(loop);
+  applyTheme(); paintAnimPref(); refresh(); requestAnimationFrame(loop);
 })();
 </script>
 </body>
