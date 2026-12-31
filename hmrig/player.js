@@ -209,6 +209,8 @@ export class RigPlayer {
     this._label = "";
     this._last = performance.now();
     this._onMuscle = opts.onMuscle || null;
+    this._propMeshes = new Map();
+    this._propAttach = new Map();
     this._setupRenderer();
     this._bindPointer();
   }
@@ -246,6 +248,7 @@ export class RigPlayer {
     this.clock = 0;
     this.muscle = 0;
     this._userOrbit = false;
+    this._setupProps(clip);
     this._applyHighlight();
     this._fitCameraToClip();
     this._sample(0);
@@ -416,13 +419,20 @@ export class RigPlayer {
 
   _expandMuscleRef(id) {
     const group = (this._meta.groups || []).find((g) => g.id === id);
-    if (group) return group.structures.slice();
-    const ids = new Set([id]);
-    if (!id.endsWith("_r") && !id.endsWith("_l")) {
-      ids.add(id + "_r");
-      ids.add(id + "_l");
+    const out = group ? group.structures.slice() : [];
+    if (!group) {
+      const ids = new Set([id]);
+      if (!id.endsWith("_r") && !id.endsWith("_l")) {
+        ids.add(id + "_r");
+        ids.add(id + "_l");
+      }
+      out.push(...ids);
     }
-    return [...ids];
+    // Plantar fascia rides with foot-muscle highlights for roll-foot cues.
+    if (id === "foot_muscles") {
+      out.push("plantar_aponeurosis_r", "plantar_aponeurosis_l", "long_plantar_ligament_r", "long_plantar_ligament_l");
+    }
+    return out;
   }
 
   _muscleList() {
@@ -524,9 +534,107 @@ export class RigPlayer {
     this._root.updateMatrixWorld(true);
     this._applyFloorContact(stance);
     this._root.updateMatrixWorld(true);
+    this._updateProps(a, b, u);
+    this._seatPropContact();
     this._label = u < 0.5 ? a.label || "" : b.label || "";
     if (updateCamera) this._updateCamera();
     return { rootT, stance };
+  }
+
+  _setupProps(clip) {
+    for (const mesh of this._propMeshes.values()) {
+      this.scene.remove(mesh);
+      mesh.geometry?.dispose?.();
+      mesh.material?.dispose?.();
+    }
+    this._propMeshes.clear();
+    this._propAttach = new Map();
+    for (const def of clip.props || []) {
+      if (def.kind !== "sphere") continue;
+      const r = def.radius || 0.035;
+      const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(r, 24, 16),
+        new THREE.MeshStandardMaterial({
+          color: new THREE.Color(def.color || "#9a6b42"),
+          roughness: 0.78,
+          metalness: 0.05,
+        })
+      );
+      mesh.castShadow = false;
+      mesh.receiveShadow = false;
+      this.scene.add(mesh);
+      const id = def.id || "ball";
+      this._propMeshes.set(id, mesh);
+      if (def.attach) this._propAttach.set(id, def.attach);
+    }
+  }
+
+  _updateProps(a, b, u) {
+    if (!this._propMeshes.size) return;
+    const ap = a.props || {};
+    const bp = b.props || {};
+    for (const [id, mesh] of this._propMeshes) {
+      const pa = ap[id];
+      const pb = bp[id] || pa;
+      if (!pa && !pb) {
+        mesh.visible = false;
+        continue;
+      }
+      mesh.visible = true;
+      const from = pa || pb;
+      const to = pb || pa;
+      const x = from[0] + (to[0] - from[0]) * u;
+      const y = from[1] + (to[1] - from[1]) * u;
+      const z = from[2] + (to[2] - from[2]) * u;
+      mesh.userData.propLocal = [x, y, z];
+      this._placePropMesh(id, mesh, x, y, z);
+    }
+  }
+
+  _placePropMesh(id, mesh, x, y, z) {
+    const attach = this._propAttach.get(id);
+    if (attach) {
+      const bone = this._bones.get(attach);
+      if (bone) {
+        bone.getWorldPosition(_v);
+        bone.getWorldQuaternion(_q);
+        // Local offset in the attached foot frame; keep the ball on the floor.
+        _v2.set(x, 0, z).applyQuaternion(_q).add(_v);
+        const radius = mesh.geometry?.parameters?.radius || 0.035;
+        mesh.position.set(_v2.x, Math.max(y, radius), _v2.z);
+        return;
+      }
+    }
+    mesh.position.set(x, y, z);
+  }
+
+  _seatPropContact() {
+    // Lift only the attached rolling foot onto the ball; plant foot stays pinned.
+    if (!this._propAttach?.size) return;
+    for (const [id, boneName] of this._propAttach) {
+      const mesh = this._propMeshes.get(id);
+      const bone = this._bones.get(boneName);
+      if (!mesh?.visible || !bone) continue;
+      const radius = mesh.geometry?.parameters?.radius || 0.035;
+      bone.getWorldPosition(_v);
+      const sole = _v.y - SOLE;
+      const top = mesh.position.y + radius * 0.9;
+      const need = top - sole;
+      if (need <= 0.002) continue;
+      const parent = bone.parent;
+      if (!parent) continue;
+      const before = bone.getWorldPosition(new THREE.Vector3());
+      const after = before.clone().add(new THREE.Vector3(0, need, 0));
+      parent.worldToLocal(after);
+      parent.worldToLocal(before);
+      bone.position.add(after.sub(before));
+      this._root.updateMatrixWorld(true);
+      // Re-pin support foot, then refresh ball under the seated foot.
+      this._applyFloorContact(true);
+      this._root.updateMatrixWorld(true);
+      const loc = mesh.userData.propLocal || [0, radius, 0];
+      this._placePropMesh(id, mesh, loc[0], loc[1], loc[2]);
+    }
   }
 
   _soleY(side) {
@@ -556,6 +664,16 @@ export class RigPlayer {
     if (mode === "side") {
       const y = Math.min(this._bodyPointY("pelvis"), this._soleY("_l"), this._soleY("_r"));
       rootBone.position.y += 0.02 - y;
+      return;
+    }
+    if (mode === "plantLeft") {
+      const yl = this._soleY("_l");
+      rootBone.position.y -= yl;
+      return;
+    }
+    if (mode === "plantRight") {
+      const yr = this._soleY("_r");
+      rootBone.position.y -= yr;
       return;
     }
     const yr = this._soleY("_r");
@@ -600,6 +718,9 @@ export class RigPlayer {
       _v2.set(0, -SOLE, 0.08).applyQuaternion(foot.getWorldQuaternion(new THREE.Quaternion())).add(_v);
       box.expandByPoint(_v2);
     }
+    for (const mesh of this._propMeshes.values()) {
+      if (mesh.visible) box.expandByPoint(mesh.position);
+    }
     return box;
   }
 
@@ -629,6 +750,22 @@ export class RigPlayer {
       // Elevated oblique side view so a square canvas still shows both legs.
       this._theta = Math.PI * 0.42;
       this._phi = 0.78;
+    } else if (view === "front") {
+      // Face-on start; follow lateral travel so shoulders stay readable.
+      this._theta = 0.08;
+      this._phi = 0.16;
+      this._camTarget.y = Math.max(0.85, center.y);
+    } else if (view === "foot") {
+      // Oblique lower-body close-up: foot, ball, and shin stay clear.
+      this._theta = 0.55;
+      this._phi = 0.32;
+      const foot = this._bones.get("foot_r") || this._bones.get("foot_l");
+      if (foot) {
+        foot.getWorldPosition(_v);
+        this._camTarget.set(_v.x, Math.max(0.28, _v.y + 0.18), _v.z);
+      } else {
+        this._camTarget.set(center.x, 0.35, center.z);
+      }
     } else if (view === "lateral") {
       // Front-quarter so square shoulders read clearly while traveling sideways.
       this._theta = 0.48;
@@ -650,9 +787,11 @@ export class RigPlayer {
     const fitH = padH / (2 * Math.tan(vFov / 2));
     const fitW = padW / (2 * Math.tan(hFov / 2));
     if (view === "lying") this._radius = Math.max(fitH, fitW) * 1.12;
+    else if (view === "front") this._radius = Math.max(fitH * 1.1, Math.min(fitW * 0.95, fitH * 1.35));
+    else if (view === "foot") this._radius = Math.max(1.15, Math.min(fitH, fitW) * 0.55);
     else if (view === "lateral") this._radius = Math.max(fitH * 1.08, Math.min(fitW * 0.95, fitH * 1.3));
     else this._radius = Math.max(fitH * 1.18, Math.min(fitW * 1.08, fitH * 1.4));
-    this._radius = Math.max(1.7, Math.min(this._radius, 4.8));
+    this._radius = Math.max(view === "foot" ? 1.05 : 1.7, Math.min(this._radius, 4.8));
     this._floor.scale.setScalar(Math.max(1.3, maxW * 0.85));
     this._followCamera = true;
     this._updateCamera(true);
@@ -675,6 +814,9 @@ export class RigPlayer {
       _v.y += dy;
       points.push(_v.clone());
     }
+    for (const mesh of this._propMeshes.values()) {
+      if (mesh.visible) points.push(mesh.position.clone());
+    }
     const worstOf = () => {
       let worst = 0;
       for (const p of points) {
@@ -688,8 +830,9 @@ export class RigPlayer {
       if (worstOf() <= 0.86) break;
       this._radius *= 1.06;
     }
+    const view = this.clip.view || "stand";
     // Lying bodies are thin on a square canvas; nudge in until they fill it.
-    if ((this.clip.view || "stand") === "lying") {
+    if (view === "lying") {
       for (let guard = 0; guard < 10; guard++) {
         this._updateCamera(true);
         const w = worstOf();
@@ -697,22 +840,47 @@ export class RigPlayer {
         this._radius *= 0.94;
       }
     }
+    if (view === "foot") {
+      for (let guard = 0; guard < 8; guard++) {
+        this._updateCamera(true);
+        const w = worstOf();
+        if (w >= 0.72) break;
+        this._radius *= 0.94;
+      }
+    }
   }
 
   _updateCamera(force = false) {
     if ((this._followCamera || force) && !this._userOrbit && this._bones) {
-      const box = this._worldBounds();
-      if (!box.isEmpty()) {
-        box.getCenter(_v2);
-        if (force) this._camTarget.copy(_v2);
-        else this._camTarget.lerp(_v2, 0.25);
+      const view = this.clip?.view || "stand";
+      if (view === "foot") {
+        const foot = this._bones.get("foot_r") || this._bones.get("foot_l");
+        const shin = this._bones.get("shin_r") || this._bones.get("shin_l");
+        if (foot) {
+          foot.getWorldPosition(_v);
+          if (shin) {
+            shin.getWorldPosition(_v2);
+            _v.lerp(_v2, 0.35);
+          }
+          _v.y = Math.max(0.22, _v.y);
+          if (force) this._camTarget.copy(_v);
+          else this._camTarget.lerp(_v, 0.2);
+        }
+      } else {
+        const box = this._worldBounds();
+        if (!box.isEmpty()) {
+          box.getCenter(_v2);
+          if (view === "front") _v2.y = Math.max(0.85, _v2.y);
+          if (force) this._camTarget.copy(_v2);
+          else this._camTarget.lerp(_v2, 0.25);
+        }
       }
     }
     const target = this._camTarget;
     const x = target.x + this._radius * Math.sin(this._theta) * Math.cos(this._phi);
     const y = target.y + this._radius * Math.sin(this._phi);
     const z = target.z + this._radius * Math.cos(this._theta) * Math.cos(this._phi);
-    this.camera.position.set(x, Math.max(0.12, y), z);
+    this.camera.position.set(x, Math.max(0.08, y), z);
     this.camera.lookAt(target);
   }
 
