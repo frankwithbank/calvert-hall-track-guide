@@ -134,6 +134,14 @@ dt{color:var(--text2)}dd{margin:0}
 .btn:focus-visible,.pill:focus-visible,.segbtn:focus-visible,.item:focus-visible,.chip:focus-visible,.still:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media(max-width:430px){.top{flex-wrap:wrap}.top-actions{width:100%;align-items:stretch}.anim-pref{justify-content:flex-start}.ttf-stage{max-height:min(70vh,420px)}}
 </style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+  }
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -203,7 +211,7 @@ dt{color:var(--text2)}dd{margin:0}
         </div>
         <div class="ttf-chips" id="ttfMuscles" role="group" aria-label="Working muscles"></div>
         <div class="ttf-chips" id="ttfMistakes" role="group" aria-label="Common mistakes"></div>
-        <div class="info"><span><span class="muted">3D model </span><strong id="ttfName"></strong></span><span><span class="muted">Highlighted </span><strong id="zone3d"></strong></span></div>
+        <div class="info"><span><span class="muted">3D model </span><strong id="ttfName"></strong></span><span><span class="muted">Phase </span><strong id="rigPhase"></strong></span><span><span class="muted">Highlighted </span><strong id="zone3d"></strong></span></div>
       </div>
       <div class="vid" id="video"></div>
     </div>
@@ -215,7 +223,7 @@ dt{color:var(--text2)}dd{margin:0}
   <ol id="cues"></ol>
   <h2>Common mistakes and fixes</h2>
   <table><thead><tr><th>Common mistake</th><th>Fix / what to focus on</th></tr></thead><tbody id="mist"></tbody></table>
-  <div class="foot">Each figure is a simplified stick athlete drawn from the side and from the front at the same time. Standing moves are drawn facing you; floor moves (planks, bridges, all-4s, bench work) are drawn from above with the head at the top; side-lying moves show the leg lifting toward the ceiling. Where a lift or strength move has a matching TalktoFit 3D model, you can switch between 3D and Classic. Running drills without a match keep the Classic stick animation. Sets and reps come from Coach Baker's schedule and the team GroupMe; where a number was never written down, this guide says so. 3D models: TalktoFit 3D Exercises (MIT). See <a href="./LICENSES.md">LICENSES.md</a>. Made for Calvert Hall distance runners.</div>
+  <div class="foot">Each figure is a simplified stick athlete drawn from the side and from the front at the same time. Standing moves are drawn facing you; floor moves (planks, bridges, all-4s, bench work) are drawn from above with the head at the top; side-lying moves show the leg lifting toward the ceiling. Where a move has a 3D model, you can switch between 3D and Classic. TalktoFit covers matched lifts and core; human-muscle-rig covers the remaining drills and gaps. Sets and reps come from Coach Baker's schedule and the team GroupMe; where a number was never written down, this guide says so. 3D models: TalktoFit 3D Exercises (MIT) and human-muscle-rig (MIT / CC BY 4.0). See <a href="./LICENSES.md">LICENSES.md</a>. Made for Calvert Hall distance runners.</div>
 </div>
 <script>
 const hold = (a, l1 = "Brace and hold", l2 = "Breathe, stay tight") => ({ k: [[l1, a], [l2, a.map((v, i) => i === 0 ? v + 1.5 : v)]], dur: 3 });
@@ -2104,8 +2112,9 @@ const todayDay = () => {
 (function () {
   var TTF_DATA_BASE = "https://cdn.jsdelivr.net/gh/cihataykas/talktofit-3d-exercises@v2.2.4/data";
   var TTF_MAP = {"squat":"barbell-squat","shoulderPress":"barbell-overhead-press","bulgarian":"bulgarian-split-squat","bentRow":"barbell-bent-over-row","pushUps":"push-up","pullUps":"pull-ups","boxJumps":"box-jump","inclineDB":"dumbbell-incline-bench-press","jumpSquat":"jump-squats","dbFlys":"dumbbell-chest-fly","lyingTricep":"dumbbell-skullcrusher","trapDL":"trap-bar-deadlift","slRDL":"single-leg-dumbbell-romanian-deadlift","hangClean":"hang-power-clean","saDBRow":"dumbbell-single-arm-row","lunges":"forward-lunge","frontPlank":"front-plank-on-elbows","sidePlank":"elbow-side-plank","sidePlank2":"elbow-side-plank","fullPlank":"hand-plank","crunches":"crunches","bicycles":"bicycle-crunches","vUp":"v-up","birdDog":"bird-dog","deadBug":"dead-bug","russianTwists":"bodyweight-russian-twist","squat5":"bodyweight-squat","backLunge":"bodyweight-reverse-lunge","sideLunge":"bodyweight-alternating-lateral-lunge","lungeTwist":"walking-lunge-with-twist","calfDown":"eccentric-calf-lowers","actBridge":"glute-bridge","bridge10":"glute-bridge","bridgeHold":"glute-bridge","monster":"banded-monster-walk","a4Hydrant":"fire-hydrants","hip9090":"90-90-hip-switches","squatJumps":"jump-squats"};
-  var TTF_SEGS = {};
-  SEGS.forEach(function (sg) { TTF_SEGS[sg.id] = sg.ids.some(function (id) { return !!TTF_MAP[id]; }); });
+  var RIG_MAP = {"a4CircBack":"a4CircB","a4CircFront":"a4CircF","a4Donkey":"donkey","a4Hinged":"a4Hinged","a4Straight":"a4Straight","aSkip":"aSkip","aSkipBack":"aSkipBack","bSkip":"bSkip","backPlank":"backPlank","bandClam":"standClam","bandKick":"kickback","bounding":"bounding","buttKick":"buttKick","calfRaise":"calfRaise","calfStretch":"calfStretch","clams":"clam","crossGrab":"crossGrab","elbowKnee":"elbowKnee","figureSkaters":"skaters","flutterKicks":"flutter","forearmToFull":"forearmToFull","gluteEngage":"glute","h2Back":"h2Back","h2Front":"h2Front","hPenguins":"hPenguin","hSideSkips":"hSide","hSingle":"hSingle","hamRope":"hamRope","heelWalk":"heelWalk","highKneeWalk":"highKneeWalk","hipHike":"hipHike","hipTwist":"hipTwist","hurdleHops":"hurdleHop","ickey":"ickey","ickeySide":"ickeySide","inOutHops":"inOutHops","ironCross":"ironCross","jumpShrug":"jumpShrug","kneeHug":"kneeHug","kneePull":"kneePull","lHold":"lHold","lLift":"lLift","ldInOuts":"inOuts","ldSideways":"ldSideways","ldSingle":"ldSingle","ldTwo":"ldTwo","legSwing":"legSwing","lemonSqueezers":"lemon","marching":"marching","overUnders":"overUnder","penguins":"penguins","popUps":"popUps","pushPress":"pushPress","quadPull":"quadPull","revClams":"revClam","rollOver":"rollOver","runnersArms":"runArms","scoops":"scoops","shoulderTaps":"taps","sideRaise":"sideRaise","sideRaiseIn":"sideRaise","sideRaiseOut":"sideRaise","sideRope":"sideRope","sideShuffle":"shuffle","sideSkip":"sideSkip","sideStepUp":"stepUp","sitRot":"sitRot","sixInches":"sixInches","skipsHeight":"skipHeight","slHopDiag":"slHopDiag","slHopFB":"slHopFB","slHopSS":"slHopSS","slPopUps":"slPopUps","slSide":"slSide","slStraighten":"slStraighten","straightKick":"toySoldier","straightLeg":"straightLeg","straightPop":"straightPop","toeVars":"toeVars","toeWalk":"toeWalk","walkingPlank":"walkPlank"};
+  var HAS3D_SEGS = {};
+  SEGS.forEach(function (sg) { HAS3D_SEGS[sg.id] = sg.ids.some(function (id) { return !!TTF_MAP[id] || !!RIG_MAP[id]; }); });
   var state = { seg: "act", idx: 0, view: "both", variant: "bw", planDay: todayDay(), playing: true, speed: 1, q: "", t: 0, label: "", active: 0 };
   var $ = function (id) { return document.getElementById(id); };
   var root = document.documentElement;
@@ -2123,6 +2132,9 @@ const todayDay = () => {
   var ttfMistake = null;
   var ttfWrong = true;
   var ttfSessionClassic = false;
+  var rigPlayer = null;
+  var rigMod = null;
+  var rigMode = false;
   function webglOk() {
     try {
       var c = document.createElement("canvas");
@@ -2130,25 +2142,28 @@ const todayDay = () => {
     } catch (e) { return false; }
   }
   function curExId() { var s = curSeg(); return s.ids[Math.min(state.idx, s.ids.length - 1)]; }
-  function segHasTtf() { return !!TTF_SEGS[state.seg]; }
   function exHasTtf() { return !!TTF_MAP[curExId()]; }
-  function want3d() { return segHasTtf() && exHasTtf() && animPref === "3d" && !ttfSessionClassic && webglOk(); }
+  function exHasRig() { return !!RIG_MAP[curExId()] && !TTF_MAP[curExId()]; }
+  function exHas3d() { return exHasTtf() || exHasRig(); }
+  function segHas3d() { return !!HAS3D_SEGS[state.seg]; }
+  function want3d() { return segHas3d() && exHas3d() && animPref === "3d" && !ttfSessionClassic && webglOk(); }
   function saveAnimPref(v) { animPref = v; ttfSessionClassic = false; try { localStorage.setItem("chd-anim-pref", v); } catch (x) {} }
+  function themeAccent() { return themeMode === "dark" ? "#FF5C70" : "#A70229"; }
+  function themeBg() { return themeMode === "dark" ? "#0B0B0C" : "#FFFFFF"; }
   function applyTheme() {
     root.setAttribute("data-theme", themeMode);
     var tm = document.querySelector('meta[name="theme-color"]');
     if (tm) tm.setAttribute("content", themeMode === "light" ? "#A70229" : "#0B0B0C");
     $("themeBtn").textContent = "Theme: " + themeMode.charAt(0).toUpperCase() + themeMode.slice(1);
-    if (ttfPlayer) {
-      ttfPlayer.setColors(themeMode === "dark" ? "#FF5C70" : "#A70229", themeMode === "dark" ? "#0B0B0C" : "#FFFFFF");
-    }
+    if (ttfPlayer) ttfPlayer.setColors(themeAccent(), themeBg());
+    if (rigPlayer) { rigPlayer.setColors(themeAccent(), themeBg()); try { rigPlayer.select(rigPlayer.muscle || 0); } catch (e) {} }
   }
   function paintAnimPref() {
     $("pref3d").classList.toggle("on", animPref === "3d");
     $("prefClassic").classList.toggle("on", animPref === "classic");
   }
   function paintViewToggle() {
-    var show = segHasTtf() && exHasTtf();
+    var show = segHas3d() && exHas3d();
     $("animToggle").hidden = !show;
     var showing3d = want3d();
     $("view3d").classList.toggle("on", showing3d);
@@ -2161,7 +2176,7 @@ const todayDay = () => {
   $("viewClassic").onclick = function () { saveAnimPref("classic"); paintAnimPref(); syncAnimMode(); };
   function cv(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
   function theme() { return { bg: { subtle: cv("--sub") }, text: { primary: cv("--text"), secondary: cv("--text2"), tertiary: cv("--text3") }, border: { default: cv("--bdef"), strong: cv("--bstrong") }, fill: { secondary: cv("--fill") }, dataviz: { categorical: [cv("--blue"), cv("--yellow")] } }; }
-  $("sum").textContent = "All " + SEGS.length + " segments and " + UNIQUE + " exercises from Coach Baker's program, in his order. Pick a segment or search, watch the move from the side and the front, then read what it targets, how to do it, and the common mistakes to fix. Prefer 3D or Classic for lifts that have a matching model.";
+  $("sum").textContent = "All " + SEGS.length + " segments and " + UNIQUE + " exercises from Coach Baker's program, in his order. Pick a segment or search, watch the move from the side and the front, then read what it targets, how to do it, and the common mistakes to fix. Prefer 3D or Classic wherever a model is available.";
   function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; }
   function curSeg() { return SEGS.filter(function (s) { return s.id === state.seg; })[0] || SEGS[0]; }
   function curEx() { var s = curSeg(); return EX[s.ids[Math.min(state.idx, s.ids.length - 1)]]; }
@@ -2173,6 +2188,10 @@ const todayDay = () => {
   }
   function disposeTtf() {
     if (ttfPlayer) { try { ttfPlayer.dispose(); } catch (e) {} ttfPlayer = null; }
+  }
+  function disposeRig() {
+    if (rigPlayer) { try { rigPlayer.dispose(); } catch (e) {} rigPlayer = null; }
+    rigMode = false;
   }
   function ensureCatalog() {
     if (ttfCatalog) return Promise.resolve(ttfCatalog);
@@ -2207,6 +2226,15 @@ const todayDay = () => {
   }
   function paintTtfMuscles() {
     var box = $("ttfMuscles"); box.innerHTML = "";
+    if (rigMode && rigPlayer) {
+      rigPlayer.muscleChips().forEach(function (m) {
+        var b = el("button", "chip" + (ttfMuscle === m.id ? " on" : ""), m.name);
+        b.type = "button";
+        b.onclick = function () { ttfMuscle = m.id; rigPlayer.select(m.id); paintTtfMuscles(); };
+        box.appendChild(b);
+      });
+      return;
+    }
     var tid = TTF_MAP[curExId()]; var meta = ttfCatalog && ttfCatalog[tid];
     if (!meta) return;
     var all = el("button", "chip" + (ttfMuscle === 0 ? " on" : ""), "All muscles");
@@ -2222,6 +2250,12 @@ const todayDay = () => {
   }
   function paintTtfMistakes() {
     var box = $("ttfMistakes"); box.innerHTML = "";
+    if (rigMode) {
+      $("ttfHint").textContent = "Drag to rotate. Scroll or pinch to zoom. Muscle chips highlight the primary working groups for this drill.";
+      $("rigPhase").textContent = (rigPlayer && rigPlayer.label) || "-";
+      return;
+    }
+    $("ttfHint").textContent = "Drag to rotate. Tap a muscle chip to isolate it. Open a mistake to compare wrong and correct form.";
     var tid = TTF_MAP[curExId()]; var meta = ttfCatalog && ttfCatalog[tid];
     if (!meta) return;
     var good = el("button", "chip" + (!ttfMistake ? " on" : ""), "Correct form");
@@ -2262,23 +2296,54 @@ const todayDay = () => {
     [0.25, 0.5, 1].forEach(function (v) {
       var b = el("button", "btn" + (ttfSpeed === v ? " on" : ""), v + "x");
       b.type = "button";
-      b.onclick = function () { ttfSpeed = v; if (ttfPlayer) ttfPlayer.speed = v; paintTtfControls(); };
+      b.onclick = function () {
+        ttfSpeed = v;
+        if (rigMode && rigPlayer) rigPlayer.speed = v;
+        else if (ttfPlayer) ttfPlayer.speed = v;
+        paintTtfControls();
+      };
       sp.appendChild(b);
     });
     var sx = $("ttfSex"); sx.innerHTML = "";
     [["male", "Male"], ["female", "Female"]].forEach(function (p) {
       var b = el("button", "btn" + (ttfSex === p[0] ? " on" : ""), p[1]);
       b.type = "button";
-      b.onclick = function () { ttfSex = p[0]; paintTtfControls(); loadTtfExercise(); };
+      b.onclick = function () { ttfSex = p[0]; paintTtfControls(); load3dExercise(); };
       sx.appendChild(b);
     });
-    $("ttfPlay").textContent = ttfPlayer && ttfPlayer.playing ? "Pause" : "Play";
+    var playing = rigMode ? (rigPlayer && rigPlayer.playing) : (ttfPlayer && ttfPlayer.playing);
+    $("ttfPlay").textContent = playing ? "Pause" : "Play";
+  }
+  function ensureRigPlayer() {
+    if (rigMod && rigPlayer) return Promise.resolve(rigPlayer);
+    return import("./hmrig/player.js").then(function (mod) {
+      rigMod = mod;
+      if (!rigPlayer) {
+        rigPlayer = new mod.RigPlayer($("ttfCanvas"), {
+          accent: themeAccent(),
+          background: themeBg(),
+          onMuscle: function (m) { ttfMuscle = m; paintTtfMuscles(); }
+        });
+      }
+      return rigPlayer;
+    });
+  }
+  function fallbackClassic() {
+    ttfSessionClassic = true;
+    disposeTtf();
+    disposeRig();
+    setTtfMsg("");
+    paintViewToggle();
+    $("player").classList.remove("is-3d");
+    $("ttfPanel").hidden = true;
   }
   function loadTtfExercise() {
-    if (!want3d()) return;
     var tid = TTF_MAP[curExId()];
     var token = ++ttfLoadToken;
+    rigMode = false;
+    disposeRig();
     setTtfMsg("Loading 3D model…");
+    $("rigPhase").textContent = "";
     Promise.all([ensureCatalog(), ensurePlayer()]).then(function (pair) {
       if (token !== ttfLoadToken) return;
       var meta = pair[0][tid];
@@ -2299,13 +2364,39 @@ const todayDay = () => {
       });
     }).catch(function () {
       if (token !== ttfLoadToken) return;
-      ttfSessionClassic = true;
-      disposeTtf();
-      setTtfMsg("");
-      paintViewToggle();
-      $("player").classList.remove("is-3d");
-      $("ttfPanel").hidden = true;
+      fallbackClassic();
     });
+  }
+  function loadRigExercise() {
+    var mid = RIG_MAP[curExId()];
+    var token = ++ttfLoadToken;
+    disposeTtf();
+    rigMode = true;
+    setTtfMsg("Loading anatomy model…");
+    ensureRigPlayer().then(function (player) {
+      if (token !== ttfLoadToken) return;
+      player.setColors(themeAccent(), themeBg());
+      player.speed = ttfSpeed;
+      ttfMuscle = 0;
+      return player.load(mid, ttfSex).then(function () {
+        if (token !== ttfLoadToken) return;
+        setTtfMsg("");
+        $("ttfName").textContent = curEx().n + " (anatomy rig)";
+        $("zone3d").textContent = ZL[curEx().z];
+        $("rigPhase").textContent = player.label || "-";
+        paintTtfControls();
+        paintTtfMuscles();
+        paintTtfMistakes();
+      });
+    }).catch(function () {
+      if (token !== ttfLoadToken) return;
+      fallbackClassic();
+    });
+  }
+  function load3dExercise() {
+    if (!want3d()) return;
+    if (exHasTtf()) loadTtfExercise();
+    else if (exHasRig()) loadRigExercise();
   }
   function syncAnimMode() {
     paintViewToggle();
@@ -2314,13 +2405,20 @@ const todayDay = () => {
     $("ttfPanel").hidden = !use3d;
     if (!use3d) {
       disposeTtf();
+      disposeRig();
       setTtfMsg("");
       return;
     }
     ttfSessionClassic = false;
-    loadTtfExercise();
+    load3dExercise();
   }
   $("ttfPlay").onclick = function () {
+    if (rigMode) {
+      if (!rigPlayer) return;
+      if (rigPlayer.playing) { rigPlayer.pause(); $("ttfPlay").textContent = "Play"; }
+      else { rigPlayer.play(); $("ttfPlay").textContent = "Pause"; }
+      return;
+    }
     if (!ttfPlayer) return;
     if (ttfPlayer.playing) { ttfPlayer.pause(); $("ttfPlay").textContent = "Play"; }
     else { ttfPlayer.play(); $("ttfPlay").textContent = "Pause"; }
@@ -2523,7 +2621,11 @@ const todayDay = () => {
   var last = performance.now();
   function loop(now) {
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if ($("player").classList.contains("is-3d")) { requestAnimationFrame(loop); return; }
+    if ($("player").classList.contains("is-3d")) {
+      if (rigMode && rigPlayer && $("rigPhase") && rigPlayer.label !== $("rigPhase").textContent) $("rigPhase").textContent = rigPlayer.label || "-";
+      requestAnimationFrame(loop);
+      return;
+    }
     var e = curEx(); var mo = M[e.m] || M.stand;
     if (state.playing) state.t += dt * state.speed / (LAD[e.m] ? LAD[e.m].dur : (mo.dur || 1.6));
     var th = theme(); VARIANT = state.variant;

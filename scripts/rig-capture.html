@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=390, initial-scale=1" />
+  <title>Rig capture</title>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    html, body { margin: 0; background: #0B0B0C; color: #f2f2f2; font: 14px/1.3 system-ui, sans-serif; }
+    #wrap { width: 390px; margin: 0 auto; padding: 12px; box-sizing: border-box; }
+    h1 { margin: 0 0 8px; font-size: 18px; font-weight: 650; }
+    #panel { width: 366px; height: 366px; border-radius: 12px; overflow: hidden; background: #121214; border: 1px solid #34343a; }
+    canvas { width: 100%; height: 100%; display: block; }
+    #meta { margin-top: 8px; color: #bdbdbd; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <h1 id="title">Loading…</h1>
+    <div id="panel"><canvas id="c"></canvas></div>
+    <div id="meta"></div>
+  </div>
+  <script type="module">
+    import { RigPlayer } from "../hmrig/player.js";
+
+    const params = new URLSearchParams(location.search);
+    const motion = params.get("m") || "bSkip";
+    const tFrac = parseFloat(params.get("t") || "0.45");
+    const sex = params.get("sex") || "male";
+    const labels = {
+      bSkip: "B skips",
+      carioca: "Carioca",
+      flutter: "Flutter kicks",
+      aSkip: "A skips",
+      bounding: "Bounding",
+      highKneeWalk: "High knee walks",
+      sideSkip: "Side skips",
+      buttKick: "Butt kicks",
+      straightLeg: "Straight leg",
+    };
+
+    const canvas = document.getElementById("c");
+    const player = new RigPlayer(canvas, {
+      background: "#121214",
+      accent: "#A70229",
+      sex,
+    });
+    window.__rigReady = false;
+    window.__rigError = null;
+    try {
+      await player.load(motion, sex);
+      player.pause();
+      const dur = player.clip.duration;
+      const t = Math.max(0, Math.min(dur * 0.98, dur * tFrac));
+      player.clock = t;
+      player._sample(t);
+      // force one render after layout
+      player._resize();
+      player._fitCameraToClip();
+      player.clock = t;
+      player._poseAt(t, false);
+      player._updateCamera(true);
+      player.renderer.render(player.scene, player.camera);
+      document.getElementById("title").textContent = labels[motion] || motion;
+      document.getElementById("meta").textContent =
+        `${motion} · t=${t.toFixed(2)}s / ${dur}s · view=${player.clip.view} · contact=${player.clip.contact} · ${player.label || ""}`;
+      window.__player = player;
+      window.__rigReady = true;
+    } catch (err) {
+      window.__rigError = String(err && err.stack || err);
+      document.getElementById("title").textContent = "Error";
+      document.getElementById("meta").textContent = window.__rigError;
+    }
+  </script>
+</body>
+</html>
