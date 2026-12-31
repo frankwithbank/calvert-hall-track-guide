@@ -21,3 +21,26 @@ copied into this repository; they load from the TalktoFit data CDN when an
 exercise needs them (for example incline dumbbell press).
 
 License text kept for compliance: [talktofit/gym3d-LICENSE.txt](talktofit/gym3d-LICENSE.txt)
+
+## human-muscle-rig
+
+Anatomy models for drills and lifts that do not have a TalktoFit match come from
+[human-muscle-rig](https://github.com/robin38n/human-muscle-rig) (v1.2.0).
+
+- Repository code (pipeline, viewer engine ideas used in `hmrig/player.js`):
+  MIT License. Copyright (c) 2026 Robin Neubauer.
+  Full text: [hmrig/LICENSE-MIT.txt](hmrig/LICENSE-MIT.txt)
+- Release assets (lite meshopt GLB files, metadata): Creative Commons
+  Attribution 4.0 International (CC BY 4.0).
+  Full text: [hmrig/LICENSE-CC-BY-4.0.txt](hmrig/LICENSE-CC-BY-4.0.txt)
+
+Required attribution (also in [hmrig/NOTICE.md](hmrig/NOTICE.md)):
+
+> human-muscle-rig © 2026 Robin Neubauer, licensed under CC BY 4.0
+> (https://creativecommons.org/licenses/by/4.0/). Adapted from BodyParts3D,
+> © The Database Center for Life Science licensed under CC Attribution 4.0
+> International (https://dbarchive.biosciencedbc.jp/en/bodyparts3d/).
+
+BodyParts3D source meshes are © The Database Center for Life Science
+(CC BY 4.0). See the upstream NOTICE for additional third-party force and
+fibre data credits (CC BY 4.0 and MIT).
