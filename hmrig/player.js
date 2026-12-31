@@ -11,7 +11,9 @@ const BASE = new URL(".", import.meta.url).href;
 const IDENTITY = new THREE.Quaternion();
 const _q = new THREE.Quaternion();
 const _v = new THREE.Vector3();
+const _v2 = new THREE.Vector3();
 const rad = THREE.MathUtils.degToRad;
+const SOLE = 0.03;
 
 function carriedBy(joints, q) {
   return joints.reduce((carried, j) => carried.multiply(q[j]), new THREE.Quaternion());
@@ -189,9 +191,12 @@ export class RigPlayer {
     this.muscle = 0;
     this._raf = 0;
     this._drag = null;
-    this._theta = 0.35;
-    this._phi = 0.4;
-    this._radius = 2.6;
+    this._theta = 0.45;
+    this._phi = 0.28;
+    this._radius = 2.8;
+    this._camTarget = new THREE.Vector3(0, 0.95, 0);
+    this._userOrbit = false;
+    this._followCamera = true;
     this._ready = null;
     this._bones = null;
     this._root = null;
@@ -240,7 +245,9 @@ export class RigPlayer {
     this.clipId = motionId;
     this.clock = 0;
     this.muscle = 0;
+    this._userOrbit = false;
     this._applyHighlight();
+    this._fitCameraToClip();
     this._sample(0);
     this.play();
     return true;
@@ -280,7 +287,7 @@ export class RigPlayer {
     this.renderer = renderer;
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(this.background);
-    this.camera = new THREE.PerspectiveCamera(35, 1, 0.05, 20);
+    this.camera = new THREE.PerspectiveCamera(32, 1, 0.05, 30);
     this._hemi = new THREE.HemisphereLight(this.accent, "#222222", 0.55);
     this.scene.add(this._hemi);
     const key = new THREE.DirectionalLight(0xffffff, 1.1);
@@ -290,7 +297,7 @@ export class RigPlayer {
     fill.position.set(-1.2, 1.0, -0.8);
     this.scene.add(fill);
     const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(1.2, 48),
+      new THREE.CircleGeometry(1.8, 48),
       new THREE.MeshBasicMaterial({ color: 0x151518, transparent: true, opacity: 0.9 })
     );
     floor.rotation.x = -Math.PI / 2;
@@ -312,8 +319,9 @@ export class RigPlayer {
       const dx = x - this._drag.x;
       const dy = y - this._drag.y;
       this._drag = { x, y };
+      this._userOrbit = true;
       this._theta -= dx * 0.005;
-      this._phi = Math.max(0.05, Math.min(1.4, this._phi + dy * 0.005));
+      this._phi = Math.max(0.08, Math.min(1.35, this._phi + dy * 0.005));
     };
     const onUp = () => {
       this._drag = null;
@@ -321,10 +329,15 @@ export class RigPlayer {
     el.addEventListener("pointerdown", onDown);
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
-    el.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      this._radius = Math.max(1.6, Math.min(4.5, this._radius + e.deltaY * 0.002));
-    }, { passive: false });
+    el.addEventListener(
+      "wheel",
+      (e) => {
+        e.preventDefault();
+        this._userOrbit = true;
+        this._radius = Math.max(1.4, Math.min(6.5, this._radius + e.deltaY * 0.002));
+      },
+      { passive: false }
+    );
     this._onResize = () => this._resize();
     window.addEventListener("resize", this._onResize);
   }
@@ -481,12 +494,11 @@ export class RigPlayer {
     });
   }
 
-  _sample(time) {
-    if (!this.clip || !this._rig || !this._bones) return;
+  _poseAt(time, updateCamera) {
+    if (!this.clip || !this._rig || !this._bones) return null;
     const keys = this.clip.keys;
     const dur = this.clip.duration || 2;
-    let t = time % dur;
-    if (t < 0) t += dur;
+    let t = ((time % dur) + dur) % dur;
     let i = 0;
     while (i < keys.length - 2 && keys[i + 1].t <= t) i++;
     const a = keys[i];
@@ -494,7 +506,8 @@ export class RigPlayer {
     const span = Math.max(1e-6, b.t - a.t);
     const u = ease(Math.min(1, Math.max(0, (t - a.t) / span)));
     const angles = lerpAngles(a.angles, b.angles, u);
-    const rootT = lerpVec3(a.rootTranslation || [0, 0.07, 0], b.rootTranslation || [0, 0.07, 0], u);
+    const rootT = lerpVec3(a.rootTranslation || [0, 0.073, 0], b.rootTranslation || [0, 0.073, 0], u);
+    const stance = (a.stance !== false) || (b.stance !== false);
     const q = this._rig.solve(angles);
     for (let j = 0; j < this._rig.joints.length; j++) {
       const bone = this._bones.get(this._rig.joints[j].name);
@@ -508,17 +521,203 @@ export class RigPlayer {
         this._rig.joints[0].offset.z + rootT[2]
       );
     }
+    this._root.updateMatrixWorld(true);
+    this._applyFloorContact(stance);
+    this._root.updateMatrixWorld(true);
     this._label = u < 0.5 ? a.label || "" : b.label || "";
-    this._lookAt(rootT);
+    if (updateCamera) this._updateCamera();
+    return { rootT, stance };
   }
 
-  _lookAt(rootT) {
-    const target = new THREE.Vector3(rootT[0], 0.95 + rootT[1] * 0.2, rootT[2]);
+  _soleY(side) {
+    const foot = this._bones.get("foot" + side);
+    if (!foot) return 0;
+    foot.getWorldPosition(_v);
+    return _v.y - SOLE;
+  }
+
+  _bodyPointY(name) {
+    const bone = this._bones.get(name);
+    if (!bone) return 0;
+    bone.getWorldPosition(_v);
+    return _v.y;
+  }
+
+  _applyFloorContact(stance) {
+    const rootBone = this._bones.get("root");
+    if (!rootBone) return;
+    const mode = this.clip.contact || "feet";
+    if (mode === "none") return;
+    if (mode === "back") {
+      const y = Math.min(this._bodyPointY("pelvis"), this._bodyPointY("spine_01"), this._bodyPointY("spine_02"));
+      rootBone.position.y += 0.03 - y;
+      return;
+    }
+    if (mode === "side") {
+      const y = Math.min(this._bodyPointY("pelvis"), this._soleY("_l"), this._soleY("_r"));
+      rootBone.position.y += 0.02 - y;
+      return;
+    }
+    const yr = this._soleY("_r");
+    const yl = this._soleY("_l");
+    const lowest = Math.min(yr, yl);
+    // Support foot is the lower sole. Always pin that to the floor during
+    // stance (and whenever any foot has sunk through), so a raised swing
+    // leg never yanks the plant foot underground.
+    if (stance || mode === "feetDual" || lowest < 0) rootBone.position.y -= lowest;
+  }
+
+  _worldBounds() {
+    // Bone points only. SkinnedMesh AABB is often stale/inflated and blows out framing.
+    const box = new THREE.Box3();
+    const names = [
+      "head", "neck", "pelvis", "spine_01", "spine_02", "spine_03", "spine_04", "spine_05",
+      "thigh_r", "thigh_l", "shin_r", "shin_l", "foot_r", "foot_l",
+      "upper_arm_r", "upper_arm_l", "forearm_r", "forearm_l", "hand_r", "hand_l",
+      "shoulder_r", "shoulder_l",
+    ];
+    for (const name of names) {
+      const bone = this._bones.get(name);
+      if (!bone) continue;
+      bone.getWorldPosition(_v);
+      box.expandByPoint(_v);
+    }
+    // Approximate crown and soles beyond joint centers.
+    const head = this._bones.get("head");
+    if (head) {
+      head.getWorldPosition(_v);
+      _v.y += 0.14;
+      box.expandByPoint(_v);
+    }
+    for (const side of ["_r", "_l"]) {
+      const foot = this._bones.get("foot" + side);
+      if (!foot) continue;
+      foot.getWorldPosition(_v);
+      const sole = _v.clone();
+      sole.y -= SOLE;
+      box.expandByPoint(sole);
+      // toes forward in foot local +Z-ish world
+      _v2.set(0, -SOLE, 0.08).applyQuaternion(foot.getWorldQuaternion(new THREE.Quaternion())).add(_v);
+      box.expandByPoint(_v2);
+    }
+    return box;
+  }
+
+  _fitCameraToClip() {
+    if (!this.clip) return;
+    const boxes = [];
+    const dur = this.clip.duration || 2;
+    const samples = 20;
+    let maxH = 0;
+    let maxW = 0;
+    for (let i = 0; i <= samples; i++) {
+      this._poseAt((i / samples) * dur, false);
+      const b = this._worldBounds();
+      if (b.isEmpty()) continue;
+      boxes.push(b.clone());
+      const s = b.getSize(new THREE.Vector3());
+      maxH = Math.max(maxH, s.y);
+      maxW = Math.max(maxW, Math.max(s.x, s.z));
+    }
+    if (!boxes.length) return;
+    // Mid-clip body for centering; full-ROM height/width for zoom.
+    const mid = boxes[Math.floor(boxes.length / 2)];
+    const center = mid.getCenter(new THREE.Vector3());
+    this._camTarget.copy(center);
+    const view = this.clip.view || "stand";
+    if (view === "lying") {
+      // Elevated oblique side view so a square canvas still shows both legs.
+      this._theta = Math.PI * 0.42;
+      this._phi = 0.78;
+    } else if (view === "lateral") {
+      // Front-quarter so square shoulders read clearly while traveling sideways.
+      this._theta = 0.48;
+      this._phi = 0.18;
+    } else if (view === "quad") {
+      this._theta = 0.55;
+      this._phi = 0.5;
+    } else {
+      this._theta = 0.35;
+      this._phi = 0.14;
+      // Bias framing slightly toward the feet so soles stay in a phone canvas.
+      this._camTarget.y -= maxH * 0.04;
+    }
+    const aspect = Math.max(this.camera.aspect || 1, 0.6);
+    const vFov = THREE.MathUtils.degToRad(this.camera.fov);
+    const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+    const padH = maxH * 1.12 + 0.1;
+    const padW = maxW * 1.12 + 0.1;
+    const fitH = padH / (2 * Math.tan(vFov / 2));
+    const fitW = padW / (2 * Math.tan(hFov / 2));
+    if (view === "lying") this._radius = Math.max(fitH, fitW) * 1.12;
+    else if (view === "lateral") this._radius = Math.max(fitH * 1.08, Math.min(fitW * 0.95, fitH * 1.3));
+    else this._radius = Math.max(fitH * 1.18, Math.min(fitW * 1.08, fitH * 1.4));
+    this._radius = Math.max(1.7, Math.min(this._radius, 4.8));
+    this._floor.scale.setScalar(Math.max(1.3, maxW * 0.85));
+    this._followCamera = true;
+    this._updateCamera(true);
+    this._ensureFrustumMargins();
+  }
+
+  _ensureFrustumMargins() {
+    if (!this.camera || !this._bones) return;
+    const points = [];
+    for (const [name, dy] of [
+      ["head", 0.16],
+      ["foot_r", -SOLE - 0.02],
+      ["foot_l", -SOLE - 0.02],
+      ["hand_r", 0],
+      ["hand_l", 0],
+    ]) {
+      const bone = this._bones.get(name);
+      if (!bone) continue;
+      bone.getWorldPosition(_v);
+      _v.y += dy;
+      points.push(_v.clone());
+    }
+    const worstOf = () => {
+      let worst = 0;
+      for (const p of points) {
+        _v2.copy(p).project(this.camera);
+        worst = Math.max(worst, Math.abs(_v2.x), Math.abs(_v2.y));
+      }
+      return worst;
+    };
+    for (let guard = 0; guard < 12; guard++) {
+      this._updateCamera(true);
+      if (worstOf() <= 0.86) break;
+      this._radius *= 1.06;
+    }
+    // Lying bodies are thin on a square canvas; nudge in until they fill it.
+    if ((this.clip.view || "stand") === "lying") {
+      for (let guard = 0; guard < 10; guard++) {
+        this._updateCamera(true);
+        const w = worstOf();
+        if (w >= 0.78) break;
+        this._radius *= 0.94;
+      }
+    }
+  }
+
+  _updateCamera(force = false) {
+    if ((this._followCamera || force) && !this._userOrbit && this._bones) {
+      const box = this._worldBounds();
+      if (!box.isEmpty()) {
+        box.getCenter(_v2);
+        if (force) this._camTarget.copy(_v2);
+        else this._camTarget.lerp(_v2, 0.25);
+      }
+    }
+    const target = this._camTarget;
     const x = target.x + this._radius * Math.sin(this._theta) * Math.cos(this._phi);
     const y = target.y + this._radius * Math.sin(this._phi);
     const z = target.z + this._radius * Math.cos(this._theta) * Math.cos(this._phi);
-    this.camera.position.set(x, y, z);
+    this.camera.position.set(x, Math.max(0.12, y), z);
     this.camera.lookAt(target);
+  }
+
+  _sample(time) {
+    this._poseAt(time, true);
   }
 
   _loop = () => {
